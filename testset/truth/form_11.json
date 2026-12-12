@@ -1,0 +1,36 @@
+{
+  "form": 11,
+  "customer_id": "sakura",
+  "writer": "builder",
+  "day": 1,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "生ビール樽10L ラガー",
+      "sku": "B-004",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "玉ねぎ",
+      "sku": "V-005",
+      "qty": 4,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "lemon box x1",
+      "sku": "F-001",
+      "qty": 1,
+      "unit": "case"
+    },
+    {
+      "row_type": "free",
+      "text": "ハイボール ×3",
+      "sku": "S-001",
+      "qty": 3,
+      "unit": null
+    }
+  ]
+}

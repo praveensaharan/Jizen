@@ -1,0 +1,230 @@
+[
+ {
+  "check": "health: memory graph + nebius",
+  "ok": true,
+  "detail": "{'ok': True, 'graph': 'memory', 'llm': 'nebius'}",
+  "ms": null
+ },
+ {
+  "check": "selftest: all probes ok/warn",
+  "ok": true,
+  "detail": "neo4j=ok; vector=ok; reader_a=ok; reader_b=ok; picker=ok",
+  "ms": 5755
+ },
+ {
+  "check": "page /",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /: 22 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /app",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /app: 11 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /upload",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /upload: 8 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /dashboard",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /dashboard: 7 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /architecture",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /architecture: 8 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "upload g01 → 201, 4 green, cif",
+  "ok": true,
+  "detail": "HTTP 201",
+  "ms": 110
+ },
+ {
+  "check": "upload without importer code → 422 importer_needed",
+  "ok": true,
+  "detail": "HTTP 422",
+  "ms": 36
+ },
+ {
+  "check": "same photo + importer_id=kirari → 201",
+  "ok": true,
+  "detail": "HTTP 201",
+  "ms": 43
+ },
+ {
+  "check": "HEIC phone photo → 201",
+  "ok": true,
+  "detail": "HTTP 201",
+  "ms": 68
+ },
+ {
+  "check": "EXIF-rotated JPEG → 201 all green",
+  "ok": true,
+  "detail": "HTTP 201",
+  "ms": 29
+ },
+ {
+  "check": "PDF / non-image → 400 bad_image",
+  "ok": true,
+  "detail": "HTTP 400 {\"detail\":{\"code\":\"bad_image\",\"message_ja\":\"画像を処理できません\",\"message_en\":\"cannot pro",
+  "ms": null
+ },
+ {
+  "check": "empty file → 413",
+  "ok": true,
+  "detail": "HTTP 413",
+  "ms": null
+ },
+ {
+  "check": "sample kirari-1207 → 4 green + 1 question",
+  "ok": true,
+  "detail": "HTTP 201 ['green', 'green', 'green', 'green', 'amber']",
+  "ms": 3815
+ },
+ {
+  "check": "live trace has reader events",
+  "ok": true,
+  "detail": "24 events",
+  "ms": null
+ },
+ {
+  "check": "confirm without answers → 400 not_ready",
+  "ok": true,
+  "detail": "['line 5', 'flag cif']",
+  "ms": null
+ },
+ {
+  "check": "confirm 1207 → learned Ceramic mug",
+  "ok": true,
+  "detail": "[{\"desc\": \"Ceramic mug\", \"hs\": \"6912.00\", \"importer\": \"kirari\", \"importer_name\": \"株式会社きらり雑貨\", \"appro",
+  "ms": 1
+ },
+ {
+  "check": "second confirm → already_confirmed",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "sample kirari-1214 after learning → all green",
+  "ok": true,
+  "detail": "['green', 'green', 'green']",
+  "ms": 53
+ },
+ {
+  "check": "sample minami-0388 → mould + free parts + cif",
+  "ok": true,
+  "detail": "['addon:free_parts', 'addon:mould', 'cif']",
+  "ms": 46
+ },
+ {
+  "check": "inbox lists the uploads",
+  "ok": true,
+  "detail": "7 items",
+  "ms": null
+ },
+ {
+  "check": "export csv",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "export entry",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "export json",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "declaration image is JPEG",
+  "ok": true,
+  "detail": "262332 bytes",
+  "ms": null
+ },
+ {
+  "check": "HS search (live embedding) finds 7318.15",
+  "ok": true,
+  "detail": "731811, 731812, 731813, 731814, 731815",
+  "ms": 9005
+ },
+ {
+  "check": "graph shows the learned edge",
+  "ok": true,
+  "detail": "35 nodes",
+  "ms": null
+ },
+ {
+  "check": "audit + team",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "history has the uploads (memory)",
+  "ok": true,
+  "detail": "count=7",
+  "ms": null
+ },
+ {
+  "check": "history summary keys",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "history CSV export with BOM",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "qr",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ }
+]

@@ -1,0 +1,60 @@
+<section class="page">
+  <div class="top">
+    <div class="title">
+      <h1>COMMERCIAL INVOICE</h1>
+      <div class="ja">商業送り状</div>
+    </div>
+    <div class="codebox">
+      <div class="lbl">Consignee code / 輸入者コード</div>
+      <div class="val num">$importer_code</div>
+    </div>
+  </div>
+
+  <div class="parties">
+    <div class="party">
+      <div class="lbl">Seller / Shipper <span class="ja">売主・荷送人</span></div>
+      <div class="name">$supplier_name</div>
+      <div class="addr">No. 12, Demo Street, $supplier_city<br>$supplier_country_name<br>TEL +00-000-0000</div>
+    </div>
+    <div class="party">
+      <div class="lbl">Buyer / Consignee <span class="ja">買主・荷受人</span></div>
+      <div class="name">$importer_name_en</div>
+      <div class="name-ja">$importer_name_ja</div>
+      <div class="addr">0-0-0 Demo-cho, Minato-ku, Tokyo, Japan<br>TEL 03-0000-0000</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div><div class="lbl">Invoice No. <span class="ja">送り状番号</span></div><div class="val num">$invoice_id</div></div>
+    <div><div class="lbl">Date <span class="ja">日付</span></div><div class="val num">$date</div></div>
+    <div><div class="lbl">Terms <span class="ja">取引条件</span></div><div class="val">$incoterms</div></div>
+    <div><div class="lbl">Currency <span class="ja">通貨</span></div><div class="val">$currency</div></div>
+    <div><div class="lbl">Country of origin <span class="ja">原産国</span></div><div class="val">$origin</div></div>
+    <div><div class="lbl">Payment <span class="ja">支払条件</span></div><div class="val">T/T 30 days</div></div>
+  </div>
+
+  <table class="lines">
+    <colgroup><col class="no"><col class="desc"><col class="hs"><col class="qty"><col class="unit"><col class="price"><col class="amt"></colgroup>
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Description of goods<span class="ja">品名</span></th>
+        <th>HS code<span class="ja">supplier's · 税番</span></th>
+        <th>Qty<span class="ja">数量</span></th>
+        <th>Unit<span class="ja">単位</span></th>
+        <th>Unit price ($currency)<span class="ja">単価</span></th>
+        <th>Amount ($currency)<span class="ja">金額</span></th>
+      </tr>
+    </thead>
+    <tbody>
+$rows
+$total_row
+    </tbody>
+  </table>
+
+  <div class="decl">We hereby certify that this invoice shows the actual price of the goods described, that all particulars are true and correct.</div>
+
+  <div class="sign"><div class="box">Signed: (fictional) for $supplier_name</div></div>
+
+  <div class="demo">DEMO — fictional companies / 架空の会社です · Jizen hackathon prop</div>
+</section>

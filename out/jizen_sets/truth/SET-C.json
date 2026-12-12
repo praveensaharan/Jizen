@@ -1,0 +1,116 @@
+{
+  "set": "SET-C",
+  "title_en": "Arithmetic error, plus costs paid outside the invoice (mould and free parts)",
+  "title_ja": "計算誤り／インボイス外の支払い（金型代金・無償提供部品）",
+  "invoice_no": "INV-SB-0412",
+  "incoterms": "CIF Tokyo",
+  "fx_rate": 150.0,
+  "lines": [
+    {
+      "idx": 0,
+      "desc": "USB-C cable 1m",
+      "printed_hs": "8544.42",
+      "jizen_status": "green",
+      "jizen_why": "approved before: 8544.42 (佐藤 2026-07-10)",
+      "hs6": "854442",
+      "code9": null,
+      "code9_options": [
+        "854442091",
+        "854442010"
+      ],
+      "question_en": null,
+      "question_ja": null,
+      "printed_amount": 2480.0,
+      "correct_amount": 2480.0,
+      "math_ok": true,
+      "planted": null,
+      "rate_mfn": 0.0,
+      "rate_epa": 0.0,
+      "taxable_value_jpy": 2172000,
+      "added_jpy": 1800000,
+      "duty_jpy": 0,
+      "duty_with_origin_proof_jpy": 0,
+      "unit1": "",
+      "unit2": "KG",
+      "net_kg": 120.0,
+      "other_laws": ""
+    },
+    {
+      "idx": 1,
+      "desc": "AC adapter 65W",
+      "printed_hs": "8504.40",
+      "jizen_status": "red",
+      "jizen_why": "qty × unit price ≠ amount",
+      "hs6": "850440",
+      "code9": null,
+      "code9_options": [
+        "850440090",
+        "850440010"
+      ],
+      "question_en": null,
+      "question_ja": null,
+      "printed_amount": 8700.0,
+      "correct_amount": 7800.0,
+      "math_ok": false,
+      "planted": "printed amount 8,700.00; 1,000 × 7.80 = 7,800.00 (digits transposed)",
+      "rate_mfn": 0.0,
+      "rate_epa": 0.0,
+      "taxable_value_jpy": 1490000,
+      "added_jpy": 320000,
+      "duty_jpy": 0,
+      "duty_with_origin_proof_jpy": 0,
+      "unit1": "NO",
+      "unit2": "KG",
+      "net_kg": 220.0,
+      "other_laws": "CR"
+    },
+    {
+      "idx": 2,
+      "desc": "LED module 12V",
+      "printed_hs": "8539.51",
+      "jizen_status": "green",
+      "jizen_why": "approved before: 8539.51 (佐藤 2026-09-18)",
+      "hs6": "853951",
+      "code9": "853951000",
+      "code9_options": null,
+      "question_en": null,
+      "question_ja": null,
+      "printed_amount": 1680.0,
+      "correct_amount": 1680.0,
+      "math_ok": true,
+      "planted": null,
+      "rate_mfn": 0.0,
+      "rate_epa": 0.0,
+      "taxable_value_jpy": 252000,
+      "added_jpy": 0,
+      "duty_jpy": 0,
+      "duty_with_origin_proof_jpy": 0,
+      "unit1": "NO",
+      "unit2": "KG",
+      "net_kg": 24.0,
+      "other_laws": ""
+    }
+  ],
+  "flags": [
+    {
+      "id": "addon:mould",
+      "answer": "add",
+      "why": "Tooling invoice TL-0781 / PO-7781: USD 12,000 = ¥1,800,000 paid 2026-10-20, outside the invoice (MOF post-clearance audit case: mould costs)."
+    },
+    {
+      "id": "addon:free_parts",
+      "answer": "add",
+      "why": "SHIP-1128: 2,000 PD controller ICs worth ¥320,000 sent free to the supplier for the AC adapters."
+    }
+  ],
+  "origin_proof": null,
+  "totals": {
+    "value_jpy": 3914000,
+    "duty_jpy": 0,
+    "duty_with_epa_jpy": 0,
+    "ctax_jpy": 391400,
+    "naive_value_jpy": 1929000,
+    "naive_ctax_jpy": 192900
+  },
+  "note": "Estimate: ignores customs rounding (value to ¥1,000, tax to ¥100). Consumption tax shown as 10% of value + duty."
+}

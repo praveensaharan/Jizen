@@ -1,0 +1,267 @@
+{
+ "updated": "2026-12-12",
+ "note": {
+  "en": "What breaks first when Jizen goes from 6 demo invoices to thousands of declarations a day, and what we would do about it.",
+  "ja": "デモの6枚から1日数千件の申告へ広げたとき、最初に壊れるものと、その対策。"
+ },
+ "sources": [
+  {
+   "id": "cyberport",
+   "title": "MLIT: Cyber Port NACCS link, 106 business codes incl. IDA/IDC; ¥6,600 per company per month from FY2026",
+   "url": "https://www.mlit.go.jp/report/press/content/001993582.pdf"
+  },
+  {
+   "id": "netnaccs",
+   "title": "NACCS 7th gen: netNACCS netAPI connection spec (WG, 2022-09)",
+   "url": "https://www.naccs.jp/archives/7g_naccs/wg/20220915/16godowg_shiryo06.pdf"
+  },
+  {
+   "id": "tariff",
+   "title": "実行関税率表 2026-12-03 (one of seven 2026 editions)",
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/index.htm"
+  },
+  {
+   "id": "hs2028",
+   "title": "WCO: HS 2028 amendments effective 2028-01-01",
+   "url": "https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2028-edition/amendments-effective-from-1-january-2028.aspx"
+  },
+  {
+   "id": "nebius",
+   "title": "Nebius Token Factory legal quick guide (regions, Zero Data Retention)",
+   "url": "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide"
+  },
+  {
+   "id": "tsukangyo",
+   "title": "通関業法 (Customs Brokerage Act)",
+   "url": "https://hourei.net/law/342AC0000000122"
+  },
+  {
+   "id": "cbp_h350722",
+   "title": "CBP HQ H350722 summary (vendor)",
+   "url": "https://ovrseas.io/blog/cbp-ai-ruling-automation-customs-business"
+  },
+  {
+   "id": "wto_cva",
+   "title": "WTO Customs Valuation Agreement (Article 8 additions)",
+   "url": "https://www.wto.org/english/tratop_e/cusval_e/cusval_info_e.htm"
+  },
+  {
+   "id": "hscodecomp",
+   "title": "HSCodeComp benchmark (632 expert items)",
+   "url": "https://huggingface.co/datasets/AIDC-AI/HSCodeComp/blame/main/README.md"
+  },
+  {
+   "id": "freee",
+   "title": "freee API: deals, OAuth 2.0 tokens",
+   "url": "https://www.issoh.co.jp/tech/details/19184/"
+  },
+  {
+   "id": "kawase",
+   "title": "Japan Customs weekly FX rates (CSV for the latest week)",
+   "url": "https://www.customs.go.jp/tetsuzuki/kawase/index.htm"
+  },
+  {
+   "id": "jcba",
+   "title": "日本通関業連合会 deck for MLIT (volume 6x since 2016, revenue flat)",
+   "url": "https://www.mlit.go.jp/seisakutokatsu/freight/content/001911628.pdf"
+  },
+  {
+   "id": "results",
+   "title": "Jizen live run, 2026-12-12: 105 documents incl. 29 real public photos, 314 lines, 0 wrong greens, 97.3% of numbers correct (AI-transcribed answer keys)",
+   "url": "/static/content/results.json"
+  }
+ ],
+ "challenges": [
+  {
+   "id": "data_residency",
+   "area": "security",
+   "icon": "shield-check",
+   "severity": "high",
+   "when": "now",
+   "title_en": "Invoices are confidential",
+   "title_ja": "インボイスは機密情報",
+   "problem_en": "Prices and supplier names leave Japan for model inference (Nebius runs in EU/US; we found no Japan region). Without Zero Data Retention, inputs are stored in Finland.",
+   "problem_ja": "価格や仕入先名が推論のため国外へ出る (NebiusはEU・米国。国内リージョンは確認できず)。ゼロデータ保持を有効にしないと入力はフィンランドに保存される。",
+   "mitigation_en": "Turn on Zero Data Retention now; offer a Japan-hosted option (Azure Japan East or self-hosted open models) for large brokers; sign DPAs.",
+   "mitigation_ja": "ゼロデータ保持を今すぐ有効化。大手向けに国内ホスティング (Azure東日本やオープンモデルの自社運用) を用意し、DPAを締結。",
+   "source_ids": [
+    "nebius"
+   ]
+  },
+  {
+   "id": "naccs",
+   "area": "integration",
+   "icon": "plug",
+   "severity": "high",
+   "when": "6m",
+   "title_en": "Filing into NACCS",
+   "title_ja": "NACCSへの申告連携",
+   "problem_en": "Brokers re-type our output into NACCS today, and re-typing is where the 84% of errors happen. A direct link needs each broker's NACCS user ID and connection tests.",
+   "problem_ja": "現在は出力をNACCSへ打ち直しており、そこが84%の誤りが生まれる工程。直接連携には各社のNACCS利用者IDと接続試験が必要。",
+   "mitigation_en": "Start with a file handoff to one pilot broker's software; then prepare IDA through the Cyber Port API (106 NACCS codes, ¥6,600 per company per month) and let the 通関士 send IDC.",
+   "mitigation_ja": "まずパイロット1社の通関ソフトへのファイル連携。次にサイバーポートAPI (106業務、月額6,600円/社) でIDAを作成し、IDCは通関士が送信。",
+   "source_ids": [
+    "cyberport",
+    "netnaccs"
+   ]
+  },
+  {
+   "id": "national_codes",
+   "area": "data",
+   "icon": "hash",
+   "severity": "med",
+   "when": "now",
+   "title_en": "National codes change several times a year",
+   "title_ja": "国内コードは年に何度も変わる",
+   "problem_en": "Japan's 9-digit codes and rates came in seven editions in 2026 alone; each country has its own digits (US 10, EU 8/10, IN 8).",
+   "problem_ja": "日本の9桁の統計品目番号と税率は2026年だけで7版。国ごとに桁数も違う (米国10、EU 8/10、インド8)。",
+   "mitigation_en": "Version every tariff edition by date in the graph (HS6 + national suffix), and re-check stored approvals when a code is split or closed.",
+   "mitigation_ja": "版ごとに日付つきでグラフに保存 (HS6 + 国内の枝番)。コードが分割・廃止されたら承認済みのものを再確認。",
+   "source_ids": [
+    "tariff"
+   ]
+  },
+  {
+   "id": "hs2028",
+   "area": "data",
+   "icon": "calendar-clock",
+   "severity": "med",
+   "when": "12m+",
+   "title_en": "HS 2028 re-maps every precedent",
+   "title_ja": "HS2028で全ての承認を再対応",
+   "problem_en": "HS 2028 takes effect on 2028-01-01. Every approved classification in every importer's memory must move to the new codes.",
+   "problem_ja": "HS2028は2028年1月1日に発効。すべての輸入者の承認済み分類を新コードへ移す必要がある。",
+   "mitigation_en": "Load the WCO correlation tables; 1:1 moves stay green, 1:n splits become one question per item. That re-check is itself a feature to sell.",
+   "mitigation_ja": "WCOの相関表を取り込み、1対1は緑のまま、分割は品目ごとに1つの質問に。この再確認自体が売れる機能。",
+   "source_ids": [
+    "hs2028"
+   ]
+  },
+  {
+   "id": "country_rules",
+   "area": "product",
+   "icon": "globe",
+   "severity": "high",
+   "when": "12m+",
+   "title_en": "Each country values goods differently",
+   "title_ja": "国ごとに課税価格の決め方が違う",
+   "problem_en": "CIF vs FOB, which commissions and royalties are added, deemed freight in India, assists rules in the US: the outside-invoice check must follow local law.",
+   "problem_ja": "CIFかFOBか、どの手数料・ロイヤルティを加算するか、インドのみなし運賃、米国のassist規定など、国ごとの法に合わせる必要がある。",
+   "mitigation_en": "Keep the WTO Article 8 core and put the differences in per-country profiles (basis, digits, law, filing system), reviewed by a local licensed broker.",
+   "mitigation_ja": "WTO第8条の共通部分を核に、違いを国別プロファイル (基準・桁数・法令・申告システム) に分け、現地の有資格者が確認。",
+   "source_ids": [
+    "wto_cva"
+   ]
+  },
+  {
+   "id": "legal_boundary",
+   "area": "legal",
+   "icon": "scale",
+   "severity": "high",
+   "when": "now",
+   "title_en": "Stay a tool, not a broker",
+   "title_ja": "通関業者ではなくツールに徹する",
+   "problem_en": "Preparing declarations for others is licensed work (通関業法; in the US, CBP H350722 says OCR deciding entry data is customs business).",
+   "problem_ja": "他人のための申告書作成は許可が必要な業務 (通関業法。米国でもCBP H350722はOCRで申告内容を決めることを通関業務と判断)。",
+   "mitigation_en": "Sell to licensed brokers and self-filing importers; the 通関士 reviews and signs every declaration; confirm the reading with counsel before launch.",
+   "mitigation_ja": "通関業者と自社申告の輸入者に販売。すべての申告を通関士が審査・記名。開始前に弁護士へ確認。",
+   "source_ids": [
+    "tsukangyo",
+    "cbp_h350722"
+   ]
+  },
+  {
+   "id": "tenant_isolation",
+   "area": "security",
+   "icon": "lock-keyhole",
+   "severity": "high",
+   "when": "6m",
+   "title_en": "One client's approvals must not leak to another",
+   "title_ja": "顧客の承認を他の顧客に漏らさない",
+   "problem_en": "Today a suggestion can come from 'another client's approval'. Across broker firms and their clients that could reveal what a competitor imports.",
+   "problem_ja": "現在は「他の顧客の承認」から候補を出せる。通関業者や顧客をまたぐと、競合の輸入品目が見えてしまう恐れがある。",
+   "mitigation_en": "Tenant per broker firm in the graph; cross-client hints only inside one firm and only as codes, never names; audit every read.",
+   "mitigation_ja": "通関業者ごとにテナントを分離。顧客をまたぐ候補は同じ社内だけ、コードのみ (名前は出さない)。すべての参照を記録。",
+   "source_ids": []
+  },
+  {
+   "id": "llm_cost",
+   "area": "operations",
+   "icon": "gauge",
+   "severity": "med",
+   "when": "6m",
+   "title_en": "Two readers per page costs time and money",
+   "title_ja": "1ページに2つの読み取り: 時間と費用",
+   "problem_en": "Every page is read by two vision models in parallel (about 10–15 s). Volume per broker has grown sixfold since 2016.",
+   "problem_ja": "毎ページを2つの視覚モデルで並行して読む (約10〜15秒)。通関業者あたりの件数は2016年から6倍。",
+   "mitigation_en": "Cache by image fingerprint, dedicated endpoints for steady latency, keep the second reader (it is the safety), and measure cost per declaration from day one.",
+   "mitigation_ja": "画像の指紋でキャッシュ、専用エンドポイントで遅延を安定化。2つ目の読み取りは安全装置なので残し、申告1件あたりの費用を初日から計測。",
+   "source_ids": [
+    "jcba"
+   ]
+  },
+  {
+   "id": "accuracy_proof",
+   "area": "trust",
+   "icon": "target",
+   "severity": "high",
+   "when": "now",
+   "title_en": "No accuracy number on real broker data yet",
+   "title_ja": "通関業者の実データでの精度はまだない",
+   "problem_en": "Our live run covers 105 documents, including 29 real public photos: 0 wrong greens in 314 lines and 97.3% of numbers correct. But the answer keys for those photos were transcribed by AI, and none of the invoices is a broker's own with verified answers.",
+   "problem_ja": "実測は105件 (うち公開されている実写真29枚): 314行で誤った緑0件、数値の97.3%が正確。ただし実写真の正解はAIが書き起こしたもので、通関業者自身の請求書を人が確認した正解データはまだない。",
+   "mitigation_en": "A pilot with 1–2 broker firms on their own invoices, with answers verified by their 通関士: track auto-rate, questions per declaration and add-ons caught. Add the public HSCodeComp benchmark for the model tier.",
+   "mitigation_ja": "1〜2社の通関業者と、自社の請求書・通関士が確認した正解でパイロット。自動化率・申告あたりの質問数・検出した加算要素を追跡。モデル部分は公開ベンチマークHSCodeCompでも測定。",
+   "source_ids": [
+    "results",
+    "hscodecomp"
+   ]
+  },
+  {
+   "id": "documents",
+   "area": "product",
+   "icon": "files",
+   "severity": "med",
+   "when": "6m",
+   "title_en": "Real invoices are messier",
+   "title_ja": "実際のインボイスはもっと複雑",
+   "problem_en": "Multi-page invoices, packing lists, PDFs from email, Chinese and Vietnamese text, stamps and handwriting.",
+   "problem_ja": "複数ページ、パッキングリスト、メールのPDF、中国語・ベトナム語、印鑑や手書き。",
+   "mitigation_en": "Multi-page and PDF intake, packing-list cross-check, and a regression set built from consenting brokers' real documents.",
+   "mitigation_ja": "複数ページ・PDFの受付、パッキングリストとの照合、同意を得た実書類で回帰テストを作る。",
+   "source_ids": []
+  },
+  {
+   "id": "accounting_link",
+   "area": "integration",
+   "icon": "link",
+   "severity": "med",
+   "when": "12m+",
+   "title_en": "The outside-invoice payments live in the importer's books",
+   "title_ja": "インボイス外の支払いは輸入者の帳簿にある",
+   "problem_en": "Mould costs and royalties are in the importer's accounting system, which a broker cannot read without consent.",
+   "problem_ja": "金型代やロイヤルティは輸入者の会計システムにあり、通関業者は同意なしに見られない。",
+   "mitigation_en": "OAuth links to freee and MoneyForward on the importer's side; candidate payments become questions the broker confirms, never automatic additions.",
+   "mitigation_ja": "輸入者側でfreee・マネーフォワードとOAuth連携。候補の支払いは自動加算せず、通関士が確認する質問に。",
+   "source_ids": [
+    "freee"
+   ]
+  },
+  {
+   "id": "fx_rates",
+   "area": "data",
+   "icon": "banknote",
+   "severity": "low",
+   "when": "now",
+   "title_en": "The demo uses a fixed exchange rate",
+   "title_ja": "デモは固定の為替レート",
+   "problem_en": "Customs values must use the weekly rate customs publishes for the declaration week.",
+   "problem_ja": "課税価格は申告週に税関が公示する週間レートで換算する必要がある。",
+   "mitigation_en": "Fetch the weekly CSV from Japan Customs and archive it (older weeks are PDF only).",
+   "mitigation_ja": "税関の週間CSVを毎週取得して保存 (過去分はPDFのみ)。",
+   "source_ids": [
+    "kawase"
+   ]
+  }
+ ]
+}

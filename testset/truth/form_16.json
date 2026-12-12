@@ -1,0 +1,43 @@
+{
+  "form": 16,
+  "customer_id": "sakura",
+  "writer": "builder",
+  "day": 1,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "瓶ビール中瓶",
+      "sku": "B-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "長ねぎ",
+      "sku": "V-003",
+      "qty": 1.5,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "edamame 2 bags",
+      "sku": "Z-004",
+      "qty": 2,
+      "unit": "bag"
+    },
+    {
+      "row_type": "free",
+      "text": "シロイノ 2",
+      "sku": "V-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "ポン酢 1ケース",
+      "sku": "G-032",
+      "qty": 1,
+      "unit": "case"
+    }
+  ]
+}

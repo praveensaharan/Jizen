@@ -1,0 +1,50 @@
+{
+  "form": 8,
+  "customer_id": "sakura",
+  "writer": "helper",
+  "day": 3,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "ハイボール原液 1.8L",
+      "sku": "S-001",
+      "qty": 1,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "冷凍唐揚げ",
+      "sku": "Z-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "キャベツ",
+      "sku": "V-004",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "白いの 2",
+      "sku": "V-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "レモン箱 1",
+      "sku": "F-001",
+      "qty": 1,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "シソ 2袋",
+      "sku": "V-041",
+      "qty": 2,
+      "unit": "bag"
+    }
+  ]
+}

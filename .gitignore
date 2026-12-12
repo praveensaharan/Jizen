@@ -1,0 +1,50 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Runtime output and logs (out/jizen_forms and out/jizen_sets are kept: synthetic demo documents)
+logs/
+*.log
+/out/*
+!/out/jizen_forms/
+!/out/jizen_sets/
+!/out/forms/
+
+# Caches: model readings keyed by image hash, embedding caches written at run time
+testset/jizen_cache/
+testset/cache/
+testset/jizen_regression/cache/
+testset/jizen_regression/cache_prompt_v1/
+.cache/
+/data/embeddings/
+
+# Real third-party photos and anything read from them (licences unclear)
+/all/
+testset/jizen_regression/real_truth/
+testset/jizen_regression/ipp_manifest_v1.json
+testset/jizen_regression/report.md
+testset/jizen_regression/report.json
+testset/jizen_regression/results.json
+testset/jizen_regression/results_offline.json
+testset/jizen_regression/golden.json
+testset/jizen_regression/summary.json
+testset/jizen_regression/findings.json
+testset/user_data/photos/
+testset/user_data/truth/
+
+# Tool folders
+.hallmark/
+.superpowers/
+
+# OS
+.DS_Store

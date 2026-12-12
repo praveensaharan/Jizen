@@ -1,0 +1,17 @@
+.env
+.env.*
+.venv
+.git
+**/__pycache__
+.pytest_cache
+.superpowers
+logs
+out
+data
+testset
+tests
+scripts
+templates
+*.md
+!jizen/**/*.md
+.hallmark

@@ -1,0 +1,43 @@
+{
+  "form": 12,
+  "customer_id": "sakura",
+  "writer": "builder",
+  "day": 2,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "瓶ビール中瓶",
+      "sku": "B-001",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "鶏もも",
+      "sku": "M-001",
+      "qty": 5,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "大根",
+      "sku": "V-002",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "green onion 2kg",
+      "sku": "V-003",
+      "qty": 2,
+      "unit": "kg"
+    },
+    {
+      "row_type": "free",
+      "text": "ウーロン茶 2ケース",
+      "sku": "B-020",
+      "qty": 2,
+      "unit": "case"
+    }
+  ]
+}

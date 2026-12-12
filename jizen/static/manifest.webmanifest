@@ -1,0 +1,22 @@
+{
+  "name": "Jizen 事前: the audit before customs' audit",
+  "short_name": "Jizen",
+  "description": "Checks an import declaration the way customs audits it, and remembers what the broker approved.",
+  "start_url": "/upload",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f2",
+  "theme_color": "#14212b",
+  "lang": "ja",
+  "icons": [
+    {"src": "/static/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/static/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Photograph an invoice", "url": "/upload"},
+    {"name": "Review", "url": "/app"},
+    {"name": "Dashboard", "url": "/dashboard"}
+  ]
+}

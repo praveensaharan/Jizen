@@ -1,0 +1,43 @@
+{
+  "form": 17,
+  "customer_id": "sakura",
+  "writer": "builder",
+  "day": 2,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "鶏もも",
+      "sku": "M-001",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "冷凍唐揚げ",
+      "sku": "Z-001",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "キャベツ",
+      "sku": "V-004",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "tonkatsu sauce x1",
+      "sku": "G-031",
+      "qty": 1,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "レモンバコ 2",
+      "sku": "F-001",
+      "qty": 2,
+      "unit": null
+    }
+  ]
+}

@@ -1,0 +1,1630 @@
+{
+ "declarations": [
+  {
+   "decl_id": "minami-20261212150640-d4e5f6",
+   "importer": {
+    "id": "minami",
+    "code": "IM-202",
+    "name_ja": "ミナミ電子工業株式会社",
+    "name_en": "Minami Denshi Kogyo Co., Ltd.",
+    "business": "small electronics maker"
+   },
+   "supplier": {
+    "id": "shenzhen_brightway",
+    "name": "Shenzhen Brightway Electronics Co., Ltd.",
+    "country": "CN",
+    "city": "Shenzhen",
+    "buyers": [
+     "minami"
+    ]
+   },
+   "invoice_no": "INV-SB-0388",
+   "currency": "USD",
+   "incoterms": "FOB Shenzhen",
+   "fx_rate": 150.0,
+   "total": 18900.0,
+   "received_at": "2026-12-12T15:06:40+09:00",
+   "lines": [
+    {
+     "idx": 0,
+     "aligned": {
+      "desc": "USB-C cable 1m",
+      "desc_b": null,
+      "qty": 5000,
+      "qty_b": 5000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "unit_price_b": 0.62,
+      "amount": 3100.0,
+      "amount_b": 3100.0,
+      "hs": "854442",
+      "origin": "CN",
+      "row": 1,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "854442",
+       "desc": "Insulated electric conductors; for a voltage not exceeding 1000 volts, fitted with connectors",
+       "path": [
+        {
+         "code": "85",
+         "desc": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+         "level": 2,
+         "section": "XVI"
+        },
+        {
+         "code": "8544",
+         "desc": "Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors",
+         "level": 4,
+         "section": "XVI"
+        },
+        {
+         "code": "854442",
+         "desc": "Insulated electric conductors; for a voltage not exceeding 1000 volts, fitted with connectors",
+         "level": 6,
+         "section": "XVI"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "佐藤",
+       "approved_at": "2026-07-10",
+       "n": 8,
+       "importer_id": "minami"
+      }
+     ],
+     "status": "green",
+     "question_ja": null,
+     "question_en": null,
+     "options": [],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 465000
+    },
+    {
+     "idx": 1,
+     "aligned": {
+      "desc": "AC adapter 65W",
+      "desc_b": null,
+      "qty": 1000,
+      "qty_b": 1000,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "unit_price_b": 7.8,
+      "amount": 7800.0,
+      "amount_b": 7800.0,
+      "hs": "850440",
+      "origin": "CN",
+      "row": 2,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "850440",
+       "desc": "Electrical static converters",
+       "path": [
+        {
+         "code": "85",
+         "desc": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+         "level": 2,
+         "section": "XVI"
+        },
+        {
+         "code": "8504",
+         "desc": "Electric transformers, static converters (e.g. rectifiers) and inductors",
+         "level": 4,
+         "section": "XVI"
+        },
+        {
+         "code": "850440",
+         "desc": "Electrical static converters",
+         "level": 6,
+         "section": "XVI"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "佐藤",
+       "approved_at": "2026-07-10",
+       "n": 6,
+       "importer_id": "minami"
+      }
+     ],
+     "status": "green",
+     "question_ja": null,
+     "question_en": null,
+     "options": [],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 1170000
+    },
+    {
+     "idx": 2,
+     "aligned": {
+      "desc": "Li-ion battery pack 3.7V 2000mAh",
+      "desc_b": null,
+      "qty": 2000,
+      "qty_b": 2000,
+      "unit": "pcs",
+      "unit_price": 2.95,
+      "unit_price_b": 2.95,
+      "amount": 5900.0,
+      "amount_b": 5900.0,
+      "hs": "850760",
+      "origin": "CN",
+      "row": 3,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "850760",
+       "desc": "Electric accumulators; lithium-ion, including separators, whether or not rectangular (including square)",
+       "path": [
+        {
+         "code": "85",
+         "desc": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+         "level": 2,
+         "section": "XVI"
+        },
+        {
+         "code": "8507",
+         "desc": "Electric accumulators, including separators therefor; whether or not rectangular (including square)",
+         "level": 4,
+         "section": "XVI"
+        },
+        {
+         "code": "850760",
+         "desc": "Electric accumulators; lithium-ion, including separators, whether or not rectangular (including square)",
+         "level": 6,
+         "section": "XVI"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "田中",
+       "approved_at": "2026-08-02",
+       "n": 4,
+       "importer_id": "minami"
+      }
+     ],
+     "status": "green",
+     "question_ja": null,
+     "question_en": null,
+     "options": [],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 885000
+    },
+    {
+     "idx": 3,
+     "aligned": {
+      "desc": "LED module 12V",
+      "desc_b": null,
+      "qty": 1500,
+      "qty_b": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "unit_price_b": 1.4,
+      "amount": 2100.0,
+      "amount_b": 2100.0,
+      "hs": "940542",
+      "origin": "CN",
+      "row": 4,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "853951",
+       "desc": "Lamps; light-emitting diode (LED) light sources, light-emitting diode (LED) modules",
+       "path": [
+        {
+         "code": "85",
+         "desc": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles",
+         "level": 2,
+         "section": "XVI"
+        },
+        {
+         "code": "8539",
+         "desc": "Lamps; electric filament or discharge lamps, including sealed beam lamp units and ultra-violet or infra-red lamps, arc lamps, light-emitting diode (LED) light sources",
+         "level": 4,
+         "section": "XVI"
+        },
+        {
+         "code": "853951",
+         "desc": "Lamps; light-emitting diode (LED) light sources, light-emitting diode (LED) modules",
+         "level": 6,
+         "section": "XVI"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "佐藤",
+       "approved_at": "2026-09-18",
+       "n": 3,
+       "importer_id": "minami"
+      },
+      {
+       "hs": "940542",
+       "desc": "Luminaires and light fittings; electric, designed for use solely with light-emitting diode (LED) light sources",
+       "path": [
+        {
+         "code": "94",
+         "desc": "Furniture; bedding, mattresses, mattress supports, cushions and similar stuffed furnishings; lamps and lighting fittings, n.e.c.; illuminated signs, illuminated name-plates and the like; prefabricated buildings",
+         "level": 2,
+         "section": "XX"
+        },
+        {
+         "code": "9405",
+         "desc": "Luminaires and light fittings; including searchlights, spotlights and parts thereof, n.e.c.; illuminated signs, name-plates and the like, having permanently fixed light source and parts thereof n.e.c. or included",
+         "level": 4,
+         "section": "XX"
+        },
+        {
+         "code": "940542",
+         "desc": "Luminaires and light fittings; electric, designed for use solely with light-emitting diode (LED) light sources",
+         "level": 6,
+         "section": "XX"
+        }
+       ],
+       "step": "printed",
+       "score": 0.5,
+       "reason": "仕入先がインボイスに記載 / printed by the supplier",
+       "approved_by": null,
+       "approved_at": null,
+       "n": 0,
+       "importer_id": null
+      }
+     ],
+     "status": "amber",
+     "question_ja": "仕入先は9405.42(LED照明器具)と記載。過去の承認は8539.51(LEDモジュール)。どちらで申告しますか？",
+     "question_en": "The supplier printed 9405.42 (LED luminaires). You approved 8539.51 (LED modules) before. Which one?",
+     "options": [
+      "853951",
+      "940542"
+     ],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      },
+      {
+       "id": "hs_conflict",
+       "ok": false,
+       "msg_ja": "仕入先のコード 9405.42 ≠ 承認済み 8539.51 (佐藤 09/18)",
+       "msg_en": "Supplier's code 9405.42 differs from your approved 8539.51 (佐藤, 09/18)"
+      }
+     ],
+     "value_jpy": 315000
+    }
+   ],
+   "flags": [
+    {
+     "id": "addon:mould",
+     "status": "amber",
+     "title_ja": "インボイス外の支払い: 金型代金",
+     "title_en": "Paid outside the invoice: mould cost",
+     "question_ja": "この仕入先に金型代金 ¥1,800,000 を別途支払っています (2026-10-20, PO-7781)。課税価格に加算しますか？",
+     "question_en": "You paid this supplier ¥1,800,000 (mould cost) outside the invoice (2026-10-20, PO-7781). Add it to the taxable value?",
+     "answers": [
+      {
+       "id": "add",
+       "ja": "加算する",
+       "en": "Add"
+      },
+      {
+       "id": "already",
+       "ja": "加算済み",
+       "en": "Already added"
+      },
+      {
+       "id": "unrelated",
+       "ja": "本件と無関係",
+       "en": "Not for these goods"
+      }
+     ],
+     "amount_jpy": 1800000,
+     "evidence": {
+      "ref": "PO-7781",
+      "paid_at": "2026-10-20",
+      "mof_case": "MOF 輸入事後調査 事例4 (金型代金等の申告漏れ)",
+      "note_ja": "USB-Cハウジング用金型。インボイスとは別に送金。",
+      "note_en": "USB-C housing mould, wired separately from the invoice."
+     }
+    },
+    {
+     "id": "addon:free_parts",
+     "status": "amber",
+     "title_ja": "インボイス外の支払い: 無償提供部品",
+     "title_en": "Paid outside the invoice: parts supplied free of charge",
+     "question_ja": "この仕入先に無償提供部品 ¥320,000 を別途支払っています (2026-11-28, SHIP-1128)。課税価格に加算しますか？",
+     "question_en": "You paid this supplier ¥320,000 (parts supplied free of charge) outside the invoice (2026-11-28, SHIP-1128). Add it to the taxable value?",
+     "answers": [
+      {
+       "id": "add",
+       "ja": "加算する",
+       "en": "Add"
+      },
+      {
+       "id": "already",
+       "ja": "加算済み",
+       "en": "Already added"
+      },
+      {
+       "id": "unrelated",
+       "ja": "本件と無関係",
+       "en": "Not for these goods"
+      }
+     ],
+     "amount_jpy": 320000,
+     "evidence": {
+      "ref": "SHIP-1128",
+      "paid_at": "2026-11-28",
+      "mof_case": "MOF 輸入事後調査 事例3 (無償提供部品の申告漏れ)",
+      "note_ja": "ICチップを仕入先へ無償で提供(ロットごと)。",
+      "note_en": "IC chips sent to the supplier free of charge for each lot."
+     }
+    },
+    {
+     "id": "cif",
+     "status": "amber",
+     "title_ja": "FOB条件: 運賃・保険料の加算",
+     "title_en": "FOB invoice: add freight and insurance",
+     "question_ja": "日本の課税価格はCIF基準です。運賃と保険料を加算しましたか？",
+     "question_en": "Japan values imports on a CIF basis. Have freight and insurance been added?",
+     "answers": [
+      {
+       "id": "added",
+       "ja": "加算済み",
+       "en": "Added"
+      },
+      {
+       "id": "na",
+       "ja": "該当なし",
+       "en": "Not applicable"
+      }
+     ],
+     "amount_jpy": null,
+     "evidence": {
+      "rule": "関税定率法 第4条 (CIF)"
+     }
+    }
+   ],
+   "source_hash": "d4e5f6a7b8c9",
+   "duplicate": false,
+   "readers_ok": 2,
+   "timings_ms": {
+    "read": 15800,
+    "resolve": 1900,
+    "total": 17900
+   }
+  },
+  {
+   "decl_id": "kirari-20261212150102-a1b2c3",
+   "importer": {
+    "id": "kirari",
+    "code": "IM-101",
+    "name_ja": "株式会社きらり雑貨",
+    "name_en": "Kirari Zakka Co., Ltd.",
+    "business": "homeware and tableware shops"
+   },
+   "supplier": {
+    "id": "hanoi_craft",
+    "name": "Hanoi Craft Ceramics JSC",
+    "country": "VN",
+    "city": "Hanoi",
+    "buyers": [
+     "kirari"
+    ]
+   },
+   "invoice_no": "INV-HC-1207",
+   "currency": "USD",
+   "incoterms": "FOB Haiphong",
+   "fx_rate": 150.0,
+   "total": null,
+   "received_at": "2026-12-12T15:01:02+09:00",
+   "lines": [
+    {
+     "idx": 0,
+     "aligned": {
+      "desc": "Stoneware mug 350ml",
+      "desc_b": null,
+      "qty": 400,
+      "qty_b": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "unit_price_b": 1.1,
+      "amount": 440.0,
+      "amount_b": 440.0,
+      "hs": "691200",
+      "origin": "VN",
+      "row": 1,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "691200",
+       "desc": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china",
+       "path": [
+        {
+         "code": "69",
+         "desc": "Ceramic products",
+         "level": 2,
+         "section": "XIII"
+        },
+        {
+         "code": "6912",
+         "desc": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china",
+         "level": 4,
+         "section": "XIII"
+        },
+        {
+         "code": "691200",
+         "desc": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china",
+         "level": 6,
+         "section": "XIII"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "田中",
+       "approved_at": "2026-08-21",
+       "n": 6,
+       "importer_id": "kirari"
+      }
+     ],
+     "status": "green",
+     "question_ja": null,
+     "question_en": null,
+     "options": [],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 66000
+    },
+    {
+     "idx": 1,
+     "aligned": {
+      "desc": "Porcelain dinner plate 25cm",
+      "desc_b": null,
+      "qty": 200,
+      "qty_b": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "unit_price_b": 2.4,
+      "amount": 480.0,
+      "amount_b": 480.0,
+      "hs": "691110",
+      "origin": "VN",
+      "row": 2,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "691110",
+       "desc": "Tableware and kitchenware; of porcelain or china",
+       "path": [
+        {
+         "code": "69",
+         "desc": "Ceramic products",
+         "level": 2,
+         "section": "XIII"
+        },
+        {
+         "code": "6911",
+         "desc": "Tableware, kitchenware, other household articles and toilet articles; of porcelain or china",
+         "level": 4,
+         "section": "XIII"
+        },
+        {
+         "code": "691110",
+         "desc": "Tableware and kitchenware; of porcelain or china",
+         "level": 6,
+         "section": "XIII"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "田中",
+       "approved_at": "2026-08-21",
+       "n": 4,
+       "importer_id": "kirari"
+      }
+     ],
+     "status": "green",
+     "question_ja": null,
+     "question_en": null,
+     "options": [],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 72000
+    },
+    {
+     "idx": 2,
+     "aligned": {
+      "desc": "Bamboo cutting board 30cm",
+      "desc_b": null,
+      "qty": 150,
+      "qty_b": 150,
+      "unit": "pcs",
+      "unit_price": 3.2,
+      "unit_price_b": 3.2,
+      "amount": 480.0,
+      "amount_b": 480.0,
+      "hs": "441911",
+      "origin": "VN",
+      "row": 3,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "441911",
+       "desc": "Tableware and kitchenware, of wood; of bamboo, bread boards, chopping boards and similar boards",
+       "path": [
+        {
+         "code": "44",
+         "desc": "Wood and articles of wood; wood charcoal",
+         "level": 2,
+         "section": "IX"
+        },
+        {
+         "code": "4419",
+         "desc": "Tableware and kitchenware, of wood",
+         "level": 4,
+         "section": "IX"
+        },
+        {
+         "code": "441911",
+         "desc": "Tableware and kitchenware, of wood; of bamboo, bread boards, chopping boards and similar boards",
+         "level": 6,
+         "section": "IX"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "佐藤",
+       "approved_at": "2026-09-03",
+       "n": 3,
+       "importer_id": "kirari"
+      }
+     ],
+     "status": "green",
+     "question_ja": null,
+     "question_en": null,
+     "options": [],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 72000
+    },
+    {
+     "idx": 3,
+     "aligned": {
+      "desc": "Glass tumbler 300ml",
+      "desc_b": null,
+      "qty": 300,
+      "qty_b": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "unit_price_b": 0.85,
+      "amount": 255.0,
+      "amount_b": 255.0,
+      "hs": "701337",
+      "origin": "VN",
+      "row": 4,
+      "handwritten": false,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "701337",
+       "desc": "Glassware; drinking glasses (not stemware), other than of lead crystal or glass-ceramics",
+       "path": [
+        {
+         "code": "70",
+         "desc": "Glass and glassware",
+         "level": 2,
+         "section": "XIII"
+        },
+        {
+         "code": "7013",
+         "desc": "Glassware of a kind used for table, kitchen, toilet, office, indoor decoration or similar purposes (other than of heading no. 7010 or 7018)",
+         "level": 4,
+         "section": "XIII"
+        },
+        {
+         "code": "701337",
+         "desc": "Glassware; drinking glasses (not stemware), other than of lead crystal or glass-ceramics",
+         "level": 6,
+         "section": "XIII"
+        }
+       ],
+       "step": "precedent",
+       "score": 1.0,
+       "reason": "",
+       "approved_by": "田中",
+       "approved_at": "2026-09-03",
+       "n": 5,
+       "importer_id": "kirari"
+      }
+     ],
+     "status": "green",
+     "question_ja": null,
+     "question_en": null,
+     "options": [],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 38250
+    },
+    {
+     "idx": 4,
+     "aligned": {
+      "desc": "Ceramic mug",
+      "desc_b": null,
+      "qty": 200,
+      "qty_b": 200,
+      "unit": "pcs",
+      "unit_price": 1.2,
+      "unit_price_b": 1.2,
+      "amount": 240.0,
+      "amount_b": 240.0,
+      "hs": null,
+      "origin": null,
+      "row": 5,
+      "handwritten": true,
+      "num_agree": true,
+      "word_agree": true
+     },
+     "candidates": [
+      {
+       "hs": "691200",
+       "desc": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china",
+       "path": [
+        {
+         "code": "69",
+         "desc": "Ceramic products",
+         "level": 2,
+         "section": "XIII"
+        },
+        {
+         "code": "6912",
+         "desc": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china",
+         "level": 4,
+         "section": "XIII"
+        },
+        {
+         "code": "691200",
+         "desc": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china",
+         "level": 6,
+         "section": "XIII"
+        }
+       ],
+       "step": "other_importer",
+       "score": 0.86,
+       "reason": "別の顧客が「Ceramic coffee cup」を6912.00で承認 / another client's 'Ceramic coffee cup' was approved as 6912.00",
+       "approved_by": "佐藤",
+       "approved_at": "2026-09-30",
+       "n": 3,
+       "importer_id": "aoba"
+      },
+      {
+       "hs": "691110",
+       "desc": "Tableware and kitchenware; of porcelain or china",
+       "path": [
+        {
+         "code": "69",
+         "desc": "Ceramic products",
+         "level": 2,
+         "section": "XIII"
+        },
+        {
+         "code": "6911",
+         "desc": "Tableware, kitchenware, other household articles and toilet articles; of porcelain or china",
+         "level": 4,
+         "section": "XIII"
+        },
+        {
+         "code": "691110",
+         "desc": "Tableware and kitchenware; of porcelain or china",
+         "level": 6,
+         "section": "XIII"
+        }
+       ],
+       "step": "vector",
+       "score": 0.81,
+       "reason": "磁器(ポーセリン)製なら6911.10 / if it is porcelain or china",
+       "approved_by": null,
+       "approved_at": null,
+       "n": 0,
+       "importer_id": null
+      },
+      {
+       "hs": "392410",
+       "desc": "Plastics; tableware and kitchenware",
+       "path": [
+        {
+         "code": "39",
+         "desc": "Plastics and articles thereof",
+         "level": 2,
+         "section": "VII"
+        },
+        {
+         "code": "3924",
+         "desc": "Tableware, kitchenware, other household articles and hygienic or toilet articles, of plastics",
+         "level": 4,
+         "section": "VII"
+        },
+        {
+         "code": "392410",
+         "desc": "Plastics; tableware and kitchenware",
+         "level": 6,
+         "section": "VII"
+        }
+       ],
+       "step": "vector",
+       "score": 0.55,
+       "reason": "プラスチック製なら / if it were plastic",
+       "approved_by": null,
+       "approved_at": null,
+       "n": 0,
+       "importer_id": null
+      }
+     ],
+     "status": "amber",
+     "question_ja": "磁器製ですか、それ以外の陶磁器(炻器・陶器)ですか？",
+     "question_en": "Is it porcelain/china, or other ceramic (stoneware, earthenware)?",
+     "options": [
+      "691200",
+      "691110"
+     ],
+     "checks": [
+      {
+       "id": "math",
+       "ok": true,
+       "msg_ja": "数量×単価=金額",
+       "msg_en": "qty × price = amount"
+      }
+     ],
+     "value_jpy": 36000
+    }
+   ],
+   "flags": [
+    {
+     "id": "cif",
+     "status": "amber",
+     "title_ja": "FOB条件: 運賃・保険料の加算",
+     "title_en": "FOB invoice: add freight and insurance",
+     "question_ja": "日本の課税価格はCIF基準です。運賃と保険料を加算しましたか？",
+     "question_en": "Japan values imports on a CIF basis. Have freight and insurance been added?",
+     "answers": [
+      {
+       "id": "added",
+       "ja": "加算済み",
+       "en": "Added"
+      },
+      {
+       "id": "na",
+       "ja": "該当なし",
+       "en": "Not applicable"
+      }
+     ],
+     "amount_jpy": null,
+     "evidence": {
+      "rule": "関税定率法 第4条 (CIF)"
+     }
+    }
+   ],
+   "source_hash": "a1b2c3d4e5f6",
+   "duplicate": false,
+   "readers_ok": 2,
+   "timings_ms": {
+    "read": 14200,
+    "resolve": 2100,
+    "total": 16500
+   }
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "imp:kirari",
+    "label": "きらり雑貨\nKirari Zakka",
+    "group": "importer",
+    "title": "Kirari Zakka Co., Ltd."
+   },
+   {
+    "id": "imp:minami",
+    "label": "ミナミ電子工業\nMinami Denshi Kogyo",
+    "group": "importer",
+    "title": "Minami Denshi Kogyo Co., Ltd."
+   },
+   {
+    "id": "imp:aoba",
+    "label": "あおば商店\nAoba Shoten",
+    "group": "importer",
+    "title": "Aoba Shoten Co., Ltd."
+   },
+   {
+    "id": "sup:hanoi_craft",
+    "label": "Hanoi Craft Ceramics",
+    "group": "supplier",
+    "title": "Hanoi Craft Ceramics JSC"
+   },
+   {
+    "id": "sup:shenzhen_brightway",
+    "label": "Shenzhen Brightway Electronics",
+    "group": "supplier",
+    "title": "Shenzhen Brightway Electronics Co., Ltd."
+   },
+   {
+    "id": "sup:ningbo_evergreen",
+    "label": "Ningbo Evergreen Housewares",
+    "group": "supplier",
+    "title": "Ningbo Evergreen Housewares Co., Ltd."
+   },
+   {
+    "id": "desc:kirari:Stoneware mug 350ml",
+    "label": "Stoneware mug 350ml",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:691200",
+    "label": "6912.00",
+    "group": "hs6",
+    "title": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china"
+   },
+   {
+    "id": "hs:6912",
+    "label": "6912",
+    "group": "hs4",
+    "title": "Ceramic tableware, kitchenware, other household articles and toilet articles; other than of porcelain or china"
+   },
+   {
+    "id": "hs:69",
+    "label": "Ch.69",
+    "group": "hs2",
+    "title": "Ceramic products"
+   },
+   {
+    "id": "desc:kirari:Porcelain dinner plate 25cm",
+    "label": "Porcelain dinner plate 25cm",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:691110",
+    "label": "6911.10",
+    "group": "hs6",
+    "title": "Tableware and kitchenware; of porcelain or china"
+   },
+   {
+    "id": "hs:6911",
+    "label": "6911",
+    "group": "hs4",
+    "title": "Tableware, kitchenware, other household articles and toilet articles; of porcelain or china"
+   },
+   {
+    "id": "desc:kirari:Bamboo cutting board 30cm",
+    "label": "Bamboo cutting board 30cm",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:441911",
+    "label": "4419.11",
+    "group": "hs6",
+    "title": "Tableware and kitchenware, of wood; of bamboo, bread boards, chopping boards and similar boards"
+   },
+   {
+    "id": "hs:4419",
+    "label": "4419",
+    "group": "hs4",
+    "title": "Tableware and kitchenware, of wood"
+   },
+   {
+    "id": "hs:44",
+    "label": "Ch.44",
+    "group": "hs2",
+    "title": "Wood and articles of wood; wood charcoal"
+   },
+   {
+    "id": "desc:kirari:Glass tumbler 300ml",
+    "label": "Glass tumbler 300ml",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:701337",
+    "label": "7013.37",
+    "group": "hs6",
+    "title": "Glassware; drinking glasses (not stemware), other than of lead crystal or glass-ceramics"
+   },
+   {
+    "id": "hs:7013",
+    "label": "7013",
+    "group": "hs4",
+    "title": "Glassware of a kind used for table, kitchen, toilet, office, indoor decoration or similar purposes (other than of heading no. 7010 or 7018)"
+   },
+   {
+    "id": "hs:70",
+    "label": "Ch.70",
+    "group": "hs2",
+    "title": "Glass and glassware"
+   },
+   {
+    "id": "desc:kirari:Stainless vacuum bottle 500ml",
+    "label": "Stainless vacuum bottle 500ml",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:961700",
+    "label": "9617.00",
+    "group": "hs6",
+    "title": "Vacuum flasks and other vacuum vessels, complete with cases; parts thereof other than glass inners"
+   },
+   {
+    "id": "hs:9617",
+    "label": "9617",
+    "group": "hs4",
+    "title": "Vacuum flasks and other vacuum vessels, complete with cases; parts thereof other than glass inners"
+   },
+   {
+    "id": "hs:96",
+    "label": "Ch.96",
+    "group": "hs2",
+    "title": "Miscellaneous manufactured articles"
+   },
+   {
+    "id": "desc:kirari:Cotton tote bag",
+    "label": "Cotton tote bag",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:420222",
+    "label": "4202.22",
+    "group": "hs6",
+    "title": "Cases and containers; handbags (whether or not with shoulder strap and including those without handle), with outer surface of sheeting of plastics or of textile materials"
+   },
+   {
+    "id": "hs:4202",
+    "label": "4202",
+    "group": "hs4",
+    "title": "Trunks; suit, camera, jewellery, cutlery cases; travel, tool, similar bags; wholly or mainly covered by leather, composition leather, plastic sheeting, textile materials, vulcanised fibre, paperboard"
+   },
+   {
+    "id": "hs:42",
+    "label": "Ch.42",
+    "group": "hs2",
+    "title": "Articles of leather; saddlery and harness; travel goods, handbags and similar containers; articles of animal gut (other than silk-worm gut)"
+   },
+   {
+    "id": "desc:kirari:Cotton tea towel",
+    "label": "Cotton tea towel",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:630291",
+    "label": "6302.91",
+    "group": "hs6",
+    "title": "Toilet and kitchen linen; of cotton, excluding terry towelling or similar terry fabrics"
+   },
+   {
+    "id": "hs:6302",
+    "label": "6302",
+    "group": "hs4",
+    "title": "Bed linen, table linen, toilet linen and kitchen linen"
+   },
+   {
+    "id": "hs:63",
+    "label": "Ch.63",
+    "group": "hs2",
+    "title": "Textiles, made up articles; sets; worn clothing and worn textile articles; rags"
+   },
+   {
+    "id": "desc:kirari:Silicone baking mat",
+    "label": "Silicone baking mat",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:392410",
+    "label": "3924.10",
+    "group": "hs6",
+    "title": "Plastics; tableware and kitchenware"
+   },
+   {
+    "id": "hs:3924",
+    "label": "3924",
+    "group": "hs4",
+    "title": "Tableware, kitchenware, other household articles and hygienic or toilet articles, of plastics"
+   },
+   {
+    "id": "hs:39",
+    "label": "Ch.39",
+    "group": "hs2",
+    "title": "Plastics and articles thereof"
+   },
+   {
+    "id": "desc:minami:USB-C cable 1m",
+    "label": "USB-C cable 1m",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:854442",
+    "label": "8544.42",
+    "group": "hs6",
+    "title": "Insulated electric conductors; for a voltage not exceeding 1000 volts, fitted with connectors"
+   },
+   {
+    "id": "hs:8544",
+    "label": "8544",
+    "group": "hs4",
+    "title": "Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors"
+   },
+   {
+    "id": "hs:85",
+    "label": "Ch.85",
+    "group": "hs2",
+    "title": "Electrical machinery and equipment and parts thereof; sound recorders and reproducers; television image and sound recorders and reproducers, parts and accessories of such articles"
+   },
+   {
+    "id": "desc:minami:AC adapter 65W",
+    "label": "AC adapter 65W",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:850440",
+    "label": "8504.40",
+    "group": "hs6",
+    "title": "Electrical static converters"
+   },
+   {
+    "id": "hs:8504",
+    "label": "8504",
+    "group": "hs4",
+    "title": "Electric transformers, static converters (e.g. rectifiers) and inductors"
+   },
+   {
+    "id": "desc:minami:Li-ion battery pack 3.7V 2000mAh",
+    "label": "Li-ion battery pack 3.7V 2000mAh",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:850760",
+    "label": "8507.60",
+    "group": "hs6",
+    "title": "Electric accumulators; lithium-ion, including separators, whether or not rectangular (including square)"
+   },
+   {
+    "id": "hs:8507",
+    "label": "8507",
+    "group": "hs4",
+    "title": "Electric accumulators, including separators therefor; whether or not rectangular (including square)"
+   },
+   {
+    "id": "desc:minami:LED module 12V",
+    "label": "LED module 12V",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:853951",
+    "label": "8539.51",
+    "group": "hs6",
+    "title": "Lamps; light-emitting diode (LED) light sources, light-emitting diode (LED) modules"
+   },
+   {
+    "id": "hs:8539",
+    "label": "8539",
+    "group": "hs4",
+    "title": "Lamps; electric filament or discharge lamps, including sealed beam lamp units and ultra-violet or infra-red lamps, arc lamps, light-emitting diode (LED) light sources"
+   },
+   {
+    "id": "desc:minami:Bluetooth module",
+    "label": "Bluetooth module",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:851762",
+    "label": "8517.62",
+    "group": "hs6",
+    "title": "Communication apparatus (excluding telephone sets or base stations); machines for the reception, conversion and transmission or regeneration of voice, images or other data, including switching and routing apparatus"
+   },
+   {
+    "id": "hs:8517",
+    "label": "8517",
+    "group": "hs4",
+    "title": "Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528"
+   },
+   {
+    "id": "desc:aoba:Ceramic coffee cup",
+    "label": "Ceramic coffee cup",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "desc:aoba:Porcelain espresso cup",
+    "label": "Porcelain espresso cup",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "desc:aoba:Paper cup 8oz",
+    "label": "Paper cup 8oz",
+    "group": "desc",
+    "title": "書かれた言葉 / words on the invoice"
+   },
+   {
+    "id": "hs:482369",
+    "label": "4823.69",
+    "group": "hs6",
+    "title": "Paper and paperboard; trays, dishes, plates, cups and the like, of paper or paperboard other than of bamboo"
+   },
+   {
+    "id": "hs:4823",
+    "label": "4823",
+    "group": "hs4",
+    "title": "Paper, paperboard, cellulose wadding and webs of cellulose fibres; cut to size or shape, articles of paper pulp, paper and paper-board, cellulose wadding or webs of cellulose fibres, n.e.c. in chapter 48"
+   },
+   {
+    "id": "hs:48",
+    "label": "Ch.48",
+    "group": "hs2",
+    "title": "Paper and paperboard; articles of paper pulp, of paper or paperboard"
+   },
+   {
+    "id": "addon:minami:mould",
+    "label": "金型代金\n¥1,800,000",
+    "group": "addon",
+    "title": "USB-C housing mould, wired separately from the invoice."
+   },
+   {
+    "id": "addon:minami:free_parts",
+    "label": "無償提供部品\n¥320,000",
+    "group": "addon",
+    "title": "IC chips sent to the supplier free of charge for each lot."
+   }
+  ],
+  "edges": [
+   {
+    "from": "imp:kirari",
+    "to": "sup:hanoi_craft",
+    "label": "仕入先"
+   },
+   {
+    "from": "imp:minami",
+    "to": "sup:shenzhen_brightway",
+    "label": "仕入先"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "sup:ningbo_evergreen",
+    "label": "仕入先"
+   },
+   {
+    "from": "imp:aoba",
+    "to": "sup:ningbo_evergreen",
+    "label": "仕入先"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Stoneware mug 350ml",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Stoneware mug 350ml",
+    "to": "hs:691200",
+    "label": "n=6 · 田中 · 08/21"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Porcelain dinner plate 25cm",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Porcelain dinner plate 25cm",
+    "to": "hs:691110",
+    "label": "n=4 · 田中 · 08/21"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Bamboo cutting board 30cm",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Bamboo cutting board 30cm",
+    "to": "hs:441911",
+    "label": "n=3 · 佐藤 · 09/03"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Glass tumbler 300ml",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Glass tumbler 300ml",
+    "to": "hs:701337",
+    "label": "n=5 · 田中 · 09/03"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Stainless vacuum bottle 500ml",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Stainless vacuum bottle 500ml",
+    "to": "hs:961700",
+    "label": "n=2 · 佐藤 · 10/02"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Cotton tote bag",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Cotton tote bag",
+    "to": "hs:420222",
+    "label": "n=2 · 田中 · 10/02"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Cotton tea towel",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Cotton tea towel",
+    "to": "hs:630291",
+    "label": "n=3 · 佐藤 · 10/15"
+   },
+   {
+    "from": "imp:kirari",
+    "to": "desc:kirari:Silicone baking mat",
+    "label": ""
+   },
+   {
+    "from": "desc:kirari:Silicone baking mat",
+    "to": "hs:392410",
+    "label": "n=1 · 田中 · 11/05"
+   },
+   {
+    "from": "imp:minami",
+    "to": "desc:minami:USB-C cable 1m",
+    "label": ""
+   },
+   {
+    "from": "desc:minami:USB-C cable 1m",
+    "to": "hs:854442",
+    "label": "n=8 · 佐藤 · 07/10"
+   },
+   {
+    "from": "imp:minami",
+    "to": "desc:minami:AC adapter 65W",
+    "label": ""
+   },
+   {
+    "from": "desc:minami:AC adapter 65W",
+    "to": "hs:850440",
+    "label": "n=6 · 佐藤 · 07/10"
+   },
+   {
+    "from": "imp:minami",
+    "to": "desc:minami:Li-ion battery pack 3.7V 2000mAh",
+    "label": ""
+   },
+   {
+    "from": "desc:minami:Li-ion battery pack 3.7V 2000mAh",
+    "to": "hs:850760",
+    "label": "n=4 · 田中 · 08/02"
+   },
+   {
+    "from": "imp:minami",
+    "to": "desc:minami:LED module 12V",
+    "label": ""
+   },
+   {
+    "from": "desc:minami:LED module 12V",
+    "to": "hs:853951",
+    "label": "n=3 · 佐藤 · 09/18"
+   },
+   {
+    "from": "imp:minami",
+    "to": "desc:minami:Bluetooth module",
+    "label": ""
+   },
+   {
+    "from": "desc:minami:Bluetooth module",
+    "to": "hs:851762",
+    "label": "n=2 · 田中 · 10/11"
+   },
+   {
+    "from": "imp:aoba",
+    "to": "desc:aoba:Ceramic coffee cup",
+    "label": ""
+   },
+   {
+    "from": "desc:aoba:Ceramic coffee cup",
+    "to": "hs:691200",
+    "label": "n=3 · 佐藤 · 09/30"
+   },
+   {
+    "from": "imp:aoba",
+    "to": "desc:aoba:Porcelain espresso cup",
+    "label": ""
+   },
+   {
+    "from": "desc:aoba:Porcelain espresso cup",
+    "to": "hs:691110",
+    "label": "n=2 · 佐藤 · 09/30"
+   },
+   {
+    "from": "imp:aoba",
+    "to": "desc:aoba:Paper cup 8oz",
+    "label": ""
+   },
+   {
+    "from": "desc:aoba:Paper cup 8oz",
+    "to": "hs:482369",
+    "label": "n=4 · 田中 · 10/20"
+   },
+   {
+    "from": "hs:853951",
+    "to": "hs:8539",
+    "label": ""
+   },
+   {
+    "from": "hs:854442",
+    "to": "hs:8544",
+    "label": ""
+   },
+   {
+    "from": "hs:850440",
+    "to": "hs:8504",
+    "label": ""
+   },
+   {
+    "from": "hs:392410",
+    "to": "hs:3924",
+    "label": ""
+   },
+   {
+    "from": "hs:691200",
+    "to": "hs:6912",
+    "label": ""
+   },
+   {
+    "from": "hs:850760",
+    "to": "hs:8507",
+    "label": ""
+   },
+   {
+    "from": "hs:482369",
+    "to": "hs:4823",
+    "label": ""
+   },
+   {
+    "from": "hs:701337",
+    "to": "hs:7013",
+    "label": ""
+   },
+   {
+    "from": "hs:851762",
+    "to": "hs:8517",
+    "label": ""
+   },
+   {
+    "from": "hs:691110",
+    "to": "hs:6911",
+    "label": ""
+   },
+   {
+    "from": "hs:420222",
+    "to": "hs:4202",
+    "label": ""
+   },
+   {
+    "from": "hs:630291",
+    "to": "hs:6302",
+    "label": ""
+   },
+   {
+    "from": "hs:961700",
+    "to": "hs:9617",
+    "label": ""
+   },
+   {
+    "from": "hs:441911",
+    "to": "hs:4419",
+    "label": ""
+   },
+   {
+    "from": "hs:8544",
+    "to": "hs:85",
+    "label": ""
+   },
+   {
+    "from": "hs:4202",
+    "to": "hs:42",
+    "label": ""
+   },
+   {
+    "from": "hs:7013",
+    "to": "hs:70",
+    "label": ""
+   },
+   {
+    "from": "hs:6912",
+    "to": "hs:69",
+    "label": ""
+   },
+   {
+    "from": "hs:4419",
+    "to": "hs:44",
+    "label": ""
+   },
+   {
+    "from": "hs:3924",
+    "to": "hs:39",
+    "label": ""
+   },
+   {
+    "from": "hs:6302",
+    "to": "hs:63",
+    "label": ""
+   },
+   {
+    "from": "hs:4823",
+    "to": "hs:48",
+    "label": ""
+   },
+   {
+    "from": "hs:8517",
+    "to": "hs:85",
+    "label": ""
+   },
+   {
+    "from": "hs:8504",
+    "to": "hs:85",
+    "label": ""
+   },
+   {
+    "from": "hs:8507",
+    "to": "hs:85",
+    "label": ""
+   },
+   {
+    "from": "hs:9617",
+    "to": "hs:96",
+    "label": ""
+   },
+   {
+    "from": "hs:6911",
+    "to": "hs:69",
+    "label": ""
+   },
+   {
+    "from": "hs:8539",
+    "to": "hs:85",
+    "label": ""
+   },
+   {
+    "from": "imp:minami",
+    "to": "addon:minami:mould",
+    "label": "インボイス外 / outside invoice",
+    "dashes": true
+   },
+   {
+    "from": "addon:minami:mould",
+    "to": "sup:shenzhen_brightway",
+    "label": "10/20",
+    "dashes": true
+   },
+   {
+    "from": "imp:minami",
+    "to": "addon:minami:free_parts",
+    "label": "インボイス外 / outside invoice",
+    "dashes": true
+   },
+   {
+    "from": "addon:minami:free_parts",
+    "to": "sup:shenzhen_brightway",
+    "label": "11/28",
+    "dashes": true
+   }
+  ]
+ },
+ "importers": [
+  {
+   "id": "kirari",
+   "code": "IM-101",
+   "name_ja": "株式会社きらり雑貨",
+   "name_en": "Kirari Zakka Co., Ltd.",
+   "business": "homeware and tableware shops"
+  },
+  {
+   "id": "minami",
+   "code": "IM-202",
+   "name_ja": "ミナミ電子工業株式会社",
+   "name_en": "Minami Denshi Kogyo Co., Ltd.",
+   "business": "small electronics maker"
+  },
+  {
+   "id": "aoba",
+   "code": "IM-303",
+   "name_ja": "株式会社あおば商店",
+   "name_en": "Aoba Shoten Co., Ltd.",
+   "business": "café and lifestyle goods"
+  }
+ ]
+}

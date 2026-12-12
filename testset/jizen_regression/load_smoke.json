@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "n": 6,
+  "ok": 6,
+  "wall_ms": 19997,
+  "max_ms": 19995,
+  "median_ms": 14065,
+  "one_reader": 0
+ },
+ "uploads": [
+  {
+   "i": 0,
+   "image": "g01_kirari_all_green.png",
+   "http": 201,
+   "client_ms": 9637,
+   "timings_ms": {
+    "read": 9512,
+    "resolve": 1,
+    "total": 9513
+   },
+   "readers_ok": 2,
+   "counts": {
+    "green": 4,
+    "amber": 0,
+    "red": 0
+   },
+   "error": null
+  },
+  {
+   "i": 1,
+   "image": "g05_minami_conflict_addons.png",
+   "http": 201,
+   "client_ms": 8637,
+   "timings_ms": {
+    "read": 8552,
+    "resolve": 1,
+    "total": 8554
+   },
+   "readers_ok": 2,
+   "counts": {
+    "green": 2,
+    "amber": 1,
+    "red": 0
+   },
+   "error": null
+  },
+  {
+   "i": 2,
+   "image": "g08_handwritten_new.png",
+   "http": 201,
+   "client_ms": 14065,
+   "timings_ms": {
+    "read": 8396,
+    "resolve": 5619,
+    "total": 14016
+   },
+   "readers_ok": 2,
+   "counts": {
+    "green": 2,
+    "amber": 1,
+    "red": 0
+   },
+   "error": null
+  },
+  {
+   "i": 3,
+   "image": "v_g01_combo.jpg",
+   "http": 201,
+   "client_ms": 8446,
+   "timings_ms": {
+    "read": 8258,
+    "resolve": 61,
+    "total": 8320
+   },
+   "readers_ok": 2,
+   "counts": {
+    "green": 4,
+    "amber": 0,
+    "red": 0
+   },
+   "error": null
+  },
+  {
+   "i": 4,
+   "image": "g15_many_lines.png",
+   "http": 201,
+   "client_ms": 19995,
+   "timings_ms": {
+    "read": 12096,
+    "resolve": 7774,
+    "total": 19870
+   },
+   "readers_ok": 2,
+   "counts": {
+    "green": 8,
+    "amber": 4,
+    "red": 0
+   },
+   "error": null
+  },
+  {
+   "i": 5,
+   "image": "v_g08_shadow.jpg",
+   "http": 201,
+   "client_ms": 15680,
+   "timings_ms": {
+    "read": 9906,
+    "resolve": 5720,
+    "total": 15626
+   },
+   "readers_ok": 2,
+   "counts": {
+    "green": 2,
+    "amber": 1,
+    "red": 0
+   },
+   "error": null
+  }
+ ]
+}

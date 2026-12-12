@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jizen architecture: how the data flows</title>
+<meta name="description" content="How Jizen works: two Nebius vision models read the invoice, Neo4j remembers each importer's approvals and payments outside the invoice, code checks the money, and the broker decides.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="theme-color" content="#14212b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/home.css">
+<link rel="stylesheet" href="/static/arch.css">
+<script>document.documentElement.classList.add('js'); try { if (localStorage.getItem('jizen-lang') === 'ja') document.documentElement.lang = 'ja'; } catch (e) {}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-row">
+    <a class="wordmark" href="/" aria-label="Jizen home"><span class="seal" lang="ja">事前</span><span>Jizen</span></a>
+    <nav aria-label="Pages">
+      <a href="/"><i data-lucide="house"></i><span class="t" lang="en">Home</span><span class="t" lang="ja">ホーム</span></a>
+      <a href="/architecture" aria-current="page"><i data-lucide="workflow"></i><span class="t" lang="en">Architecture</span><span class="t" lang="ja">仕組み</span></a>
+      <a href="/dashboard"><i data-lucide="layout-dashboard"></i><span class="t" lang="en">Dashboard</span><span class="t" lang="ja">ダッシュボード</span></a>
+      <a href="/market"><i data-lucide="telescope"></i><span class="t" lang="en">Market</span><span class="t" lang="ja">市場</span></a>
+    </nav>
+    <a class="nav-icon" href="/" aria-label="Home"><i data-lucide="house"></i></a>
+    <a class="nav-icon" href="/dashboard" aria-label="Dashboard"><i data-lucide="layout-dashboard"></i></a>
+    <button class="lang-toggle" type="button" id="lang-toggle"><i data-lucide="languages"></i><span class="t" lang="en">日本語</span><span class="t" lang="ja">English</span></button>
+    <a class="btn btn--nav" href="/app"><i data-lucide="scan-line"></i><span class="t" lang="en">Open the review app</span><span class="t" lang="ja">審査画面へ</span></a>
+  </div>
+</header>
+<main>
+  <section class="sec arch-page">
+    <div class="container">
+      <div class="head split-head reveal">
+        <h2><span class="t" lang="en">How the data flows</span><span class="t" lang="ja">データの流れ</span><span class="h2-2" lang="ja">モデルが提案し、グラフが記憶し、コードが検証し、人が決める</span></h2>
+        <p class="lead"><span class="t" lang="en">Press Play to follow one real scan. Click any part to see what it does, which model or query runs it, and what breaks without it.</span><span class="t" lang="ja">「再生」で実際の1回のスキャンを追えます。各部分をクリックすると、役割・使うモデルやクエリ・外したときの影響が分かります。</span></p>
+      </div>
+      <div data-arch></div>
+      <div class="arch-notes reveal">
+        <article><h3><i data-lucide="cpu"></i><span class="t" lang="en">Nebius Token Factory</span><span class="t" lang="ja">Nebius Token Factory</span></h3>
+          <p><span class="t" lang="en">Two vision readers from different model families read the same photo in parallel; an embedding model and gpt-oss-120b search the 5,613 HS subheadings. Models only propose.</span><span class="t" lang="ja">別系統の2つの視覚モデルが同じ写真を並行して読み、埋め込みモデルと gpt-oss-120b が5,613のHS小項目を探す。モデルは提案するだけ。</span></p></article>
+        <article><h3><i data-lucide="share-2"></i>Neo4j Aura</h3>
+          <p><span class="t" lang="en">The source of truth: the HS tree with a vector index, every approval with who and when, payments made outside invoices, and every declaration for the dashboard.</span><span class="t" lang="ja">正本: ベクトル索引つきのHSの木、誰がいつ承認したか、インボイス外の支払い、ダッシュボード用のすべての申告。</span></p></article>
+        <article><h3><i data-lucide="code-xml"></i><span class="t" lang="en">Code, then a person</span><span class="t" lang="ja">コード、そして人</span></h3>
+          <p><span class="t" lang="en">Python checks the arithmetic, totals and terms the same way every time. The licensed 通関士 answers the questions, and the answer is written back to the graph.</span><span class="t" lang="ja">Python が計算・合計・条件を毎回同じように検証。資格を持つ通関士が質問に答え、その答えがグラフに書き戻される。</span></p></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="container foot-grid">
+    <div><a class="wordmark wordmark--foot" href="/" aria-label="Jizen home"><span class="seal" lang="ja">事前</span><span>Jizen</span></a>
+      <p class="foot-line"><span class="t" lang="en">+81Builders, Tokyo, 2026. Companies shown are fictional.</span><span class="t" lang="ja">+81Builders 東京 2026。登場する会社はすべて架空です。</span></p></div>
+    <p class="foot-links"><a href="/">Home</a><a href="/market"><span class="t" lang="en">Market</span><span class="t" lang="ja">市場</span></a><a href="/app"><span class="t" lang="en">Review app</span><span class="t" lang="ja">審査画面</span></a><a href="/dashboard"><span class="t" lang="en">Dashboard</span><span class="t" lang="ja">ダッシュボード</span></a><a href="/upload"><span class="t" lang="en">Phone camera</span><span class="t" lang="ja">スマホ撮影</span></a></p>
+  </div>
+</footer>
+<script src="/static/vendor/lucide.min.js"></script>
+<script>
+(function () {
+  const b = document.getElementById("lang-toggle");
+  const ja = () => document.documentElement.lang === "ja";
+  b.setAttribute("aria-pressed", String(ja()));
+  b.addEventListener("click", () => { document.documentElement.lang = ja() ? "en" : "ja"; b.setAttribute("aria-pressed", String(ja())); try { localStorage.setItem("jizen-lang", document.documentElement.lang); } catch (e) {} });
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 }) : null;
+  document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
+})();
+</script>
+<script src="/static/arch.js"></script>
+<script>if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.75 } });</script>
+</body>
+</html>

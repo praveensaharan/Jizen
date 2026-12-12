@@ -1,0 +1,36 @@
+{
+  "form": 13,
+  "customer_id": "sakura",
+  "writer": "builder",
+  "day": 3,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "冷凍唐揚げ",
+      "sku": "Z-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "キャベツ",
+      "sku": "V-004",
+      "qty": 4,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "pork belly 1.5kg",
+      "sku": "M-012",
+      "qty": 1.5,
+      "unit": "kg"
+    },
+    {
+      "row_type": "free",
+      "text": "ジンジャーエール 1ケース",
+      "sku": "B-019",
+      "qty": 1,
+      "unit": "case"
+    }
+  ]
+}

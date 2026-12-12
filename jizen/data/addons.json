@@ -1,0 +1,12 @@
+[
+  {"importer_id": "minami", "supplier_id": "shenzhen_brightway", "kind": "mould",
+   "label_ja": "金型代金", "label_en": "mould cost",
+   "amount_jpy": 1800000, "paid_at": "2026-10-20", "ref": "PO-7781",
+   "note_ja": "USB-Cハウジング用金型。インボイスとは別に送金。", "note_en": "USB-C housing mould, wired separately from the invoice.",
+   "mof_case": "MOF 輸入事後調査 事例4 (金型代金等の申告漏れ)"},
+  {"importer_id": "minami", "supplier_id": "shenzhen_brightway", "kind": "free_parts",
+   "label_ja": "無償提供部品", "label_en": "parts supplied free of charge",
+   "amount_jpy": 320000, "paid_at": "2026-11-28", "ref": "SHIP-1128",
+   "note_ja": "ICチップを仕入先へ無償で提供(ロットごと)。", "note_en": "IC chips sent to the supplier free of charge for each lot.",
+   "mof_case": "MOF 輸入事後調査 事例3 (無償提供部品の申告漏れ)"}
+]

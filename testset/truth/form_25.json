@@ -1,0 +1,43 @@
+{
+  "form": 25,
+  "customer_id": "sakura",
+  "writer": "rendered",
+  "day": 5,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "鶏もも",
+      "sku": "M-001",
+      "qty": 4,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "玉ねぎ",
+      "sku": "V-005",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "長ねぎ",
+      "sku": "V-003",
+      "qty": 1.5,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "から揚げ 3",
+      "sku": "Z-001",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "ポテト 2",
+      "sku": "Z-003",
+      "qty": 2,
+      "unit": null
+    }
+  ]
+}

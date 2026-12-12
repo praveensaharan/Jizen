@@ -1,0 +1,122 @@
+{
+  "fx_rate": 150.0,
+  "consumption_tax": 0.10,
+  "tare_kg_per_carton": 0.8,
+  "new_suppliers": [
+    {"id": "dongguan_hengli", "name": "Dongguan Hengli Hardware Co., Ltd.", "country": "CN", "city": "Dongguan", "buyers": ["minami"]},
+    {"id": "haiphong_precision", "name": "Haiphong Precision Components Co., Ltd.", "country": "VN", "city": "Haiphong", "buyers": ["minami"]}
+  ],
+  "sets": [
+    {
+      "id": "SET-A",
+      "title_en": "FOB invoice: freight and insurance are not in the value",
+      "title_ja": "FOB条件: 運賃・保険料が課税価格に入っていない",
+      "invoice": {
+        "id": "INV-HL-2291", "importer_id": "minami", "supplier_id": "dongguan_hengli",
+        "date": "2026-12-03", "incoterms": "FOB Shenzhen", "currency": "USD", "origin": "China", "origin_code": "CN",
+        "lines": [
+          {"desc": "Stainless hex bolt M6x20", "qty": 20000, "unit": "pcs", "unit_price": 0.045, "amount": 900.00, "hs": "7318.15",
+           "cartons": 13, "net_kg": 130.0, "code9": "731815011"},
+          {"desc": "Stainless hex nut M6", "qty": 20000, "unit": "pcs", "unit_price": 0.018, "amount": 360.00, "hs": "7318.16",
+           "cartons": 5, "net_kg": 50.0, "code9": "731816010"},
+          {"desc": "Stainless spring lock washer M6", "qty": 20000, "unit": "pcs", "unit_price": 0.009, "amount": 180.00, "hs": "7318.21",
+           "cartons": 1, "net_kg": 10.0, "code9": "731821000"},
+          {"desc": "Steel screw M3x8, zinc plated", "qty": 50000, "unit": "pcs", "unit_price": 0.006, "amount": 300.00, "hs": "",
+           "cartons": 3, "net_kg": 30.0, "code9_options": ["731814000", "731815090"],
+           "question_en": "Self-tapping (cuts its own thread) or a machine screw?", "question_ja": "タッピンねじですか、小ねじ（機械ねじ）ですか？"},
+          {"desc": "USB-C cable 1m", "qty": 2000, "unit": "pcs", "unit_price": 0.62, "amount": 1240.00, "hs": "8544.42",
+           "cartons": 4, "net_kg": 60.0, "code9_options": ["854442091", "854442010"],
+           "question_en": "9-digit split: of a kind used for telecommunication, or other (80 V or less)?", "question_ja": "9桁: 電気通信用か、その他（80V以下）か？"}
+        ],
+        "print_total": true
+      },
+      "shipment": {"bl_no": "DOLU-YTN-2612-0417", "vessel": "DEMO STAR", "voyage": "V.112E", "pol": "Yantian, Shenzhen, China", "pod": "Tokyo, Japan",
+                   "on_board": "2026-12-05", "freight": "COLLECT", "cbm": 1.25, "marks": ["MINAMI", "TOKYO", "C/NO. 1-26", "MADE IN CHINA"]},
+      "docs": [
+        {"kind": "freight_invoice", "no": "DL-FI-26120931", "date": "2026-12-09", "issuer": "Demo Logistics K.K.", "issuer_ja": "デモ・ロジスティクス株式会社",
+         "items": [
+           {"desc": "Ocean freight, LCL 1.25 CBM, Yantian → Tokyo", "desc_ja": "海上運賃（LCL）", "usd": 145.00, "add_to_value": true},
+           {"desc": "Marine cargo insurance premium", "desc_ja": "海上保険料", "jpy": 1350, "add_to_value": true},
+           {"desc": "Terminal handling charge, Tokyo", "desc_ja": "THC（東京）", "jpy": 12000, "add_to_value": false, "domestic": true},
+           {"desc": "Delivery order fee", "desc_ja": "D/O発行料", "jpy": 5500, "add_to_value": false, "domestic": true},
+           {"desc": "Customs clearance fee", "desc_ja": "通関料", "jpy": 11800, "add_to_value": false, "domestic": true}
+         ]}
+      ],
+      "origin_proof": null,
+      "expected_flags": [
+        {"id": "cif", "answer": "added", "why": "FOB invoice. Add ocean freight USD 145.00 and insurance ¥1,350 from the freight invoice. THC, D/O and clearance fees arise after arrival and are not added (verify THC)."},
+        {"id": "supplier_new", "answer": "none", "why": "Dongguan Hengli is not in jizen/data/suppliers.json (first shipment). Nothing was paid outside the invoice."}
+      ]
+    },
+    {
+      "id": "SET-B",
+      "title_en": "The supplier's code disagrees with your approved one, and an EPA rate is claimed with no proof of origin",
+      "title_ja": "仕入先の税番が承認済みの税番と違う／原産地証明なしでEPA税率を希望",
+      "invoice": {
+        "id": "INV-HP-0954", "importer_id": "minami", "supplier_id": "haiphong_precision",
+        "date": "2026-12-06", "incoterms": "CIF Tokyo", "currency": "USD", "origin": "Viet Nam", "origin_code": "VN",
+        "remarks": "Preferential tariff treatment requested (RCEP / Japan–Viet Nam EPA). Certificate of origin: to follow by courier.",
+        "lines": [
+          {"desc": "Bluetooth module", "qty": 3000, "unit": "pcs", "unit_price": 2.10, "amount": 6300.00, "hs": "8542.31",
+           "cartons": 2, "net_kg": 9.0, "code9": "851762090", "precedent_hs6": "851762"},
+          {"desc": "Li-ion battery pack 3.7V 2000mAh", "qty": 1000, "unit": "pcs", "unit_price": 2.95, "amount": 2950.00, "hs": "8507.60",
+           "cartons": 4, "net_kg": 40.0, "code9": "850760000", "precedent_hs6": "850760"},
+          {"desc": "Stainless hex bolt M6x20", "qty": 50000, "unit": "pcs", "unit_price": 0.045, "amount": 2250.00, "hs": "7318.15",
+           "cartons": 17, "net_kg": 325.0, "code9": "731815011"},
+          {"desc": "Stainless hex nut M6", "qty": 50000, "unit": "pcs", "unit_price": 0.018, "amount": 900.00, "hs": "7318.16",
+           "cartons": 7, "net_kg": 125.0, "code9": "731816010"}
+        ],
+        "print_total": true
+      },
+      "shipment": {"bl_no": "DOLU-HPH-2612-0233", "vessel": "DEMO HARMONY", "voyage": "V.048N", "pol": "Haiphong, Viet Nam", "pod": "Tokyo, Japan",
+                   "on_board": "2026-12-08", "freight": "PREPAID", "cbm": 0.95, "marks": ["MINAMI", "TOKYO", "C/NO. 1-30", "MADE IN VIET NAM"],
+                   "dg_note": "Contains lithium-ion batteries UN3480, Class 9 (C/NO. 3-6)"},
+      "docs": [
+        {"kind": "precedent_excerpt", "issuer": "Demo Customs Brokerage", "issuer_ja": "デモ通関株式会社", "date": "2026-12-11",
+         "rows": [
+           {"desc": "USB-C cable 1m", "hs6": "8544.42", "approved_by": "佐藤", "approved_at": "2026-07-10", "n": 8},
+           {"desc": "Li-ion battery pack 3.7V 2000mAh", "hs6": "8507.60", "approved_by": "田中", "approved_at": "2026-08-02", "n": 4},
+           {"desc": "Bluetooth module", "hs6": "8517.62", "approved_by": "田中", "approved_at": "2026-10-11", "n": 2}
+         ]}
+      ],
+      "origin_proof": "missing",
+      "expected_flags": [
+        {"id": "origin_proof (not built in Jizen yet)", "answer": "hold EPA claim", "why": "The invoice asks for the EPA/RCEP rate but no certificate of origin or origin declaration is in the set. Without it the WTO rate (2.8%) applies to the bolts and nuts."},
+        {"id": "supplier_new", "answer": "none", "why": "Haiphong Precision is not in jizen/data/suppliers.json. Nothing was paid outside the invoice."}
+      ]
+    },
+    {
+      "id": "SET-C",
+      "title_en": "Arithmetic error, plus costs paid outside the invoice (mould and free parts)",
+      "title_ja": "計算誤り／インボイス外の支払い（金型代金・無償提供部品）",
+      "invoice": {
+        "id": "INV-SB-0412", "importer_id": "minami", "supplier_id": "shenzhen_brightway",
+        "date": "2026-12-10", "incoterms": "CIF Tokyo", "currency": "USD", "origin": "China", "origin_code": "CN",
+        "lines": [
+          {"desc": "USB-C cable 1m", "qty": 4000, "unit": "pcs", "unit_price": 0.62, "amount": 2480.00, "hs": "8544.42",
+           "cartons": 8, "net_kg": 120.0, "code9_options": ["854442091", "854442010"], "precedent_hs6": "854442"},
+          {"desc": "AC adapter 65W", "qty": 1000, "unit": "pcs", "unit_price": 7.80, "amount": 8700.00, "hs": "8504.40",
+           "cartons": 20, "net_kg": 220.0, "code9_options": ["850440090", "850440010"], "precedent_hs6": "850440",
+           "planted": "printed amount 8,700.00; 1,000 × 7.80 = 7,800.00 (digits transposed)"},
+          {"desc": "LED module 12V", "qty": 1200, "unit": "pcs", "unit_price": 1.40, "amount": 1680.00, "hs": "8539.51",
+           "cartons": 3, "net_kg": 24.0, "code9": "853951000", "precedent_hs6": "853951"}
+        ],
+        "print_total": true
+      },
+      "shipment": {"bl_no": "DOLU-SHK-2612-0588", "vessel": "DEMO STAR", "voyage": "V.113E", "pol": "Shekou, Shenzhen, China", "pod": "Tokyo, Japan",
+                   "on_board": "2026-12-11", "freight": "PREPAID", "cbm": 2.10, "marks": ["MINAMI", "TOKYO", "C/NO. 1-31", "MADE IN CHINA"]},
+      "docs": [
+        {"kind": "tooling_invoice", "no": "TL-0781", "po": "PO-7781", "date": "2026-10-15", "paid_at": "2026-10-20",
+         "desc": "Injection mould for USB-C connector housing, 2 cavities, P20 steel. Mould owned by the buyer; kept at the seller's factory for production.",
+         "usd": 12000.00, "applies_to": "USB-C cable 1m"},
+        {"kind": "foc_note", "no": "SHIP-1128", "date": "2026-11-28",
+         "desc": "PD controller IC (for AC adapter 65W)", "qty": 2000, "unit_jpy": 160, "applies_to": "AC adapter 65W"}
+      ],
+      "origin_proof": null,
+      "expected_flags": [
+        {"id": "addon:mould", "answer": "add", "why": "Tooling invoice TL-0781 / PO-7781: USD 12,000 = ¥1,800,000 paid 2026-10-20, outside the invoice (MOF post-clearance audit case: mould costs)."},
+        {"id": "addon:free_parts", "answer": "add", "why": "SHIP-1128: 2,000 PD controller ICs worth ¥320,000 sent free to the supplier for the AC adapters."}
+      ]
+    }
+  ]
+}

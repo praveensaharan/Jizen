@@ -1,0 +1,50 @@
+{
+  "form": 2,
+  "customer_id": "sakura",
+  "writer": "helper",
+  "day": 2,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "鶏もも",
+      "sku": "M-001",
+      "qty": 5,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "玉ねぎ",
+      "sku": "V-005",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "レモン(箱)",
+      "sku": "F-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "ウーロン茶 缶",
+      "sku": "B-020",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "キャベ 4玉",
+      "sku": "V-004",
+      "qty": 4,
+      "unit": "piece"
+    },
+    {
+      "row_type": "free",
+      "text": "ナンコツ 2",
+      "sku": "M-017",
+      "qty": 2,
+      "unit": null
+    }
+  ]
+}

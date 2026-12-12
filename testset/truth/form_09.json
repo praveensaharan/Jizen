@@ -1,0 +1,50 @@
+{
+  "form": 9,
+  "customer_id": "sakura",
+  "writer": "helper",
+  "day": 4,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "瓶ビール中瓶",
+      "sku": "B-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "鶏もも",
+      "sku": "M-001",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "玉ねぎ",
+      "sku": "V-005",
+      "qty": 4,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "レモン(箱)",
+      "sku": "F-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "氷 2",
+      "sku": "Z-029",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "上撰 2",
+      "sku": "S-017",
+      "qty": 2,
+      "unit": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "form": 6,
+  "customer_id": "sakura",
+  "writer": "helper",
+  "day": 1,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "鶏もも",
+      "sku": "M-001",
+      "qty": 6,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "玉ねぎ",
+      "sku": "V-005",
+      "qty": 5,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "白いの 4",
+      "sku": "V-001",
+      "qty": 4,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "だいこん 2",
+      "sku": "V-002",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "ほたて 1kg",
+      "sku": "M-036",
+      "qty": 1,
+      "unit": "kg"
+    }
+  ]
+}

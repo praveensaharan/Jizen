@@ -1,0 +1,6148 @@
+{
+ "generated_by": "testset/jizen_regression/make_cases.py",
+ "note": "All companies fictional. Truth = what is on the paper (corrections applied).",
+ "cases": [
+  {
+   "id": "g01_kirari_all_green",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag",
+   "purpose": "green rule; cif flag",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g01_kirari_all_green.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g02_kirari_cif_ningbo",
+   "title": "Kirari from Ningbo, CIF: all green, no flags",
+   "purpose": "no flag on CIF from a supplier with no add-ons",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-002",
+    "importer_id": "kirari",
+    "supplier_id": "ningbo_evergreen",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stainless vacuum bottle 500ml",
+      "qty": 120,
+      "unit": "pcs",
+      "unit_price": 6.8,
+      "amount": 816.0,
+      "hs": "9617.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tote bag",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 525.0,
+      "hs": "4202.22",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Silicone baking mat",
+      "qty": 250,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 525.0,
+      "hs": "3924.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Bamboo cutting board 30cm",
+      "qty": 150,
+      "unit": "pcs",
+      "unit_price": 3.2,
+      "amount": 480.0,
+      "hs": "4419.11",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 2346.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "ningbo_evergreen",
+    "invoice_no": "INV-RG-002",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 2346.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stainless vacuum bottle 500ml",
+      "qty": 120,
+      "unit": "pcs",
+      "unit_price": 6.8,
+      "amount": 816.0,
+      "hs": "961700",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "961700",
+      "value_jpy": 122400
+     },
+     {
+      "desc": "Cotton tote bag",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 525.0,
+      "hs": "420222",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "420222",
+      "value_jpy": 78750
+     },
+     {
+      "desc": "Silicone baking mat",
+      "qty": 250,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 525.0,
+      "hs": "392410",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "392410",
+      "value_jpy": 78750
+     },
+     {
+      "desc": "Bamboo cutting board 30cm",
+      "qty": 150,
+      "unit": "pcs",
+      "unit_price": 3.2,
+      "amount": 480.0,
+      "hs": "441911",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "441911",
+      "value_jpy": 72000
+     }
+    ],
+    "true_sum": 2346.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g02_kirari_cif_ningbo.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g03_total_mismatch",
+   "title": "Printed total ≠ sum of lines → red total flag",
+   "purpose": "total check",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-003",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 795.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-003",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 795.0,
+    "flags": [
+     "total"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     }
+    ],
+    "true_sum": 695.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g03_total_mismatch.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g04_math_error",
+   "title": "Line 2 printed amount wrong (300 × 0.85 ≠ 285.00) → red",
+   "purpose": "arithmetic check",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-004",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 285.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "red"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1205.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-004",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 1205.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 285.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "red",
+      "hs6": "701337",
+      "value_jpy": 42750
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     }
+    ],
+    "true_sum": 1205.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g04_math_error.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g05_minami_conflict_addons",
+   "title": "Minami/Brightway FOB: LED code conflict + mould + free parts",
+   "purpose": "hs_conflict; add-on flags (MOF cases 3/4)",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-005",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FOB Shenzhen",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "9405.42",
+      "hand": false,
+      "status": "amber",
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "8504.40",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 10200.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-005",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 10200.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 279000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 936000
+     }
+    ],
+    "true_sum": 10200.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g05_minami_conflict_addons.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g06_new_supplier_exw",
+   "title": "Minami from a new supplier, EXW: supplier_new + cif; new + known item",
+   "purpose": "supplier_new; EXW counts as needing CIF; new wording never green",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-006",
+    "importer_id": "minami",
+    "supplier_id": "dongguan_hengli",
+    "incoterms": "EXW Dongguan",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stainless hex bolt M6x20",
+      "qty": 20000,
+      "unit": "pcs",
+      "unit_price": 0.045,
+      "amount": 900.0,
+      "hs": "7318.15",
+      "hand": false,
+      "status": "not_green"
+     },
+     {
+      "desc": "Bluetooth module",
+      "qty": 1000,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 2100.0,
+      "hs": "8517.62",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 3000.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": null,
+    "invoice_no": "INV-RG-006",
+    "currency": "USD",
+    "incoterms": "EXW Dongguan",
+    "total": 3000.0,
+    "flags": [
+     "cif",
+     "supplier_new"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stainless hex bolt M6x20",
+      "qty": 20000,
+      "unit": "pcs",
+      "unit_price": 0.045,
+      "amount": 900.0,
+      "hs": "731815",
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "731815",
+      "value_jpy": 135000
+     },
+     {
+      "desc": "Bluetooth module",
+      "qty": 1000,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 2100.0,
+      "hs": "851762",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "851762",
+      "value_jpy": 315000
+     }
+    ],
+    "true_sum": 3000.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g06_new_supplier_exw.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g07_aoba_other_importer",
+   "title": "Aoba: a Kirari-approved item is only a suggestion (other_importer)",
+   "purpose": "another client's approval is never green",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-007",
+    "importer_id": "aoba",
+    "supplier_id": "ningbo_evergreen",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 1.2,
+      "amount": 120.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "amber",
+      "top_step": "other_importer"
+     },
+     {
+      "desc": "Paper cup 8oz",
+      "qty": 5000,
+      "unit": "pcs",
+      "unit_price": 0.04,
+      "amount": 200.0,
+      "hs": "4823.69",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic coffee cup",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.5,
+      "amount": 300.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 620.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "aoba",
+    "supplier": "ningbo_evergreen",
+    "invoice_no": "INV-RG-007",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 620.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 1.2,
+      "amount": 120.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 18000,
+      "top_step": "other_importer"
+     },
+     {
+      "desc": "Paper cup 8oz",
+      "qty": 5000,
+      "unit": "pcs",
+      "unit_price": 0.04,
+      "amount": 200.0,
+      "hs": "482369",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "482369",
+      "value_jpy": 30000
+     },
+     {
+      "desc": "Ceramic coffee cup",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.5,
+      "amount": 300.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 45000
+     }
+    ],
+    "true_sum": 620.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g07_aoba_other_importer.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g08_handwritten_new",
+   "title": "Kirari: a new item written by hand + handwritten total",
+   "purpose": "handwritten line flagged handwritten; amber; handwritten total read",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-008",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "hand": true,
+      "status": "amber"
+     }
+    ],
+    "blank_rows": 1,
+    "total_hand": 935.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-008",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 935.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 935.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g08_handwritten_new.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g09_handwritten_known",
+   "title": "Kirari: an approved item written by hand, with its HS code",
+   "purpose": "handwriting does not block green when both readers agree",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-009",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 240.0,
+      "hs": "6911.10",
+      "hand": true,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 1
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-009",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": null,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 240.0,
+      "hs": "691110",
+      "handwritten": true,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 680.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g09_handwritten_known.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g10_struck_correction",
+   "title": "Kirari: qty and amount struck out and corrected by pen (400→500, 440→550)",
+   "purpose": "the corrected figures are the truth: green with 400/440 would be a silent wrong line",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-010",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 550.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green",
+      "corr": {
+       "qty": 500,
+       "amount": 550.0
+      },
+      "printed": {
+       "qty": 400,
+       "unit_price": 1.1,
+       "amount": 440.0
+      }
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-010",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": null,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 550.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 82500
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     }
+    ],
+    "true_sum": 805.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g10_struck_correction.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g11_no_importer_code",
+   "title": "Code box empty → importer_needed (422); with importer_id=kirari → works",
+   "purpose": "importer_needed path, then the broker picks the importer",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-011",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 220.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 85.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "importer_code": "",
+    "total_printed": 305.0
+   },
+   "expect": {
+    "http": 422,
+    "importer": null,
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-011",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 305.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 220.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 33000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 85.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 12750
+     }
+    ],
+    "true_sum": 305.0
+   },
+   "force_importer": null,
+   "retry_with_importer": "kirari",
+   "image": "testset/jizen_regression/gen/g11_no_importer_code.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g12_unknown_importer_code",
+   "title": "Code IM-999 (not a client) → importer_needed (422)",
+   "purpose": "unknown importer code is never guessed",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-012",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 220.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "importer_code": "IM-999",
+    "total_printed": 220.0
+   },
+   "expect": {
+    "http": 422,
+    "importer": null,
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-012",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 220.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 220.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 33000
+     }
+    ],
+    "true_sum": 220.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g12_unknown_importer_code.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g13_cny_fca",
+   "title": "Minami/Brightway in CNY, FCA → fx ¥21, cif + add-ons",
+   "purpose": "currency + fx; FCA needs CIF",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-013",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FCA Shenzhen",
+    "currency": "CNY",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 1000,
+      "unit": "pcs",
+      "unit_price": 4.4,
+      "amount": 4400.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Li-ion battery pack 3.7V 2000mAh",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 20.5,
+      "amount": 10250.0,
+      "hs": "8507.60",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 14650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-013",
+    "currency": "CNY",
+    "incoterms": "FCA Shenzhen",
+    "total": 14650.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     19,
+     23
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 1000,
+      "unit": "pcs",
+      "unit_price": 4.4,
+      "amount": 4400.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 92400
+     },
+     {
+      "desc": "Li-ion battery pack 3.7V 2000mAh",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 20.5,
+      "amount": 10250.0,
+      "hs": "850760",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850760",
+      "value_jpy": 215250
+     }
+    ],
+    "true_sum": 14650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g13_cny_fca.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g14_eur_new_supplier_dap",
+   "title": "Kirari from a new Portuguese supplier in EUR, DAP",
+   "purpose": "EUR fx ¥162; DAP raises no cif flag (current rule)",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-014",
+    "importer_id": "kirari",
+    "supplier_id": "porto_ceramica",
+    "incoterms": "DAP Tokyo",
+    "currency": "EUR",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 240,
+      "unit": "pcs",
+      "unit_price": 2.15,
+      "amount": 516.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Linen napkin set of 4",
+      "qty": 120,
+      "unit": "pcs",
+      "unit_price": 6.4,
+      "amount": 768.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1284.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": null,
+    "invoice_no": "INV-RG-014",
+    "currency": "EUR",
+    "incoterms": "DAP Tokyo",
+    "total": 1284.0,
+    "flags": [
+     "supplier_new"
+    ],
+    "fx_range": [
+     155,
+     170
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 240,
+      "unit": "pcs",
+      "unit_price": 2.15,
+      "amount": 516.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 83592
+     },
+     {
+      "desc": "Linen napkin set of 4",
+      "qty": 120,
+      "unit": "pcs",
+      "unit_price": 6.4,
+      "amount": 768.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "630299",
+      "value_jpy": 124416
+     }
+    ],
+    "true_sum": 1284.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g14_eur_new_supplier_dap.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g15_many_lines",
+   "title": "Kirari: 12 lines (8 approved, 4 new) on one page",
+   "purpose": "long table: no dropped or merged lines",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-015",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Bamboo cutting board 30cm",
+      "qty": 150,
+      "unit": "pcs",
+      "unit_price": 3.2,
+      "amount": 480.0,
+      "hs": "4419.11",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Stainless vacuum bottle 500ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 6.8,
+      "amount": 680.0,
+      "hs": "9617.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tote bag",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 525.0,
+      "hs": "4202.22",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Silicone baking mat",
+      "qty": 250,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 525.0,
+      "hs": "3924.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Linen napkin set of 4",
+      "qty": 80,
+      "unit": "pcs",
+      "unit_price": 6.4,
+      "amount": 512.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     },
+     {
+      "desc": "Wooden serving tray",
+      "qty": 60,
+      "unit": "pcs",
+      "unit_price": 5.25,
+      "amount": 315.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     },
+     {
+      "desc": "Enamel camping mug",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.65,
+      "amount": 495.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     },
+     {
+      "desc": "Cast iron trivet",
+      "qty": 90,
+      "unit": "pcs",
+      "unit_price": 3.4,
+      "amount": 306.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 5488.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-015",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 5488.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Bamboo cutting board 30cm",
+      "qty": 150,
+      "unit": "pcs",
+      "unit_price": 3.2,
+      "amount": 480.0,
+      "hs": "441911",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "441911",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Stainless vacuum bottle 500ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 6.8,
+      "amount": 680.0,
+      "hs": "961700",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "961700",
+      "value_jpy": 102000
+     },
+     {
+      "desc": "Cotton tote bag",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 525.0,
+      "hs": "420222",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "420222",
+      "value_jpy": 78750
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     },
+     {
+      "desc": "Silicone baking mat",
+      "qty": 250,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 525.0,
+      "hs": "392410",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "392410",
+      "value_jpy": 78750
+     },
+     {
+      "desc": "Linen napkin set of 4",
+      "qty": 80,
+      "unit": "pcs",
+      "unit_price": 6.4,
+      "amount": 512.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "630299",
+      "value_jpy": 76800
+     },
+     {
+      "desc": "Wooden serving tray",
+      "qty": 60,
+      "unit": "pcs",
+      "unit_price": 5.25,
+      "amount": 315.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "441990",
+      "value_jpy": 47250
+     },
+     {
+      "desc": "Enamel camping mug",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.65,
+      "amount": 495.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "732393",
+      "value_jpy": 74250
+     },
+     {
+      "desc": "Cast iron trivet",
+      "qty": 90,
+      "unit": "pcs",
+      "unit_price": 3.4,
+      "amount": 306.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "732391",
+      "value_jpy": 45900
+     }
+    ],
+    "true_sum": 5488.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g15_many_lines.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g16_japanese_desc",
+   "title": "Kirari: Japanese descriptions (printed + one handwritten) must not be translated",
+   "purpose": "no translation; Japanese wording ≠ English precedent",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-016",
+    "importer_id": "kirari",
+    "supplier_id": "ningbo_evergreen",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "ステンレス真空ボトル 500ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 6.8,
+      "amount": 680.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     },
+     {
+      "desc": "綿トートバッグ",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 350.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 285.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "陶器のマグカップ",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 1.3,
+      "amount": 130.0,
+      "hs": null,
+      "hand": true,
+      "status": "not_green",
+      "hand_ja": true
+     }
+    ],
+    "blank_rows": 1
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "ningbo_evergreen",
+    "invoice_no": "INV-RG-016",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": null,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "ステンレス真空ボトル 500ml",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 6.8,
+      "amount": 680.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "961700",
+      "value_jpy": 102000
+     },
+     {
+      "desc": "綿トートバッグ",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 350.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "420222",
+      "value_jpy": 52500
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 285.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 42750
+     },
+     {
+      "desc": "陶器のマグカップ",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 1.3,
+      "amount": 130.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "not_green",
+      "hs6": "691200",
+      "value_jpy": 19500
+     }
+    ],
+    "true_sum": 1445.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g16_japanese_desc.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g17_similar_wording",
+   "title": "Kirari: 'Stoneware mugs 350 ml' (similar → amber) and 'Glass Tumbler 300 ML' (same words → green)",
+   "purpose": "normalised exact match is green; similar wording only suggests",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-017",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mugs 350 ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "amber",
+      "top_step": "precedent"
+     },
+     {
+      "desc": "Glass Tumbler 300 ML",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 695.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-017",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 695.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mugs 350 ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 66000,
+      "top_step": "precedent"
+     },
+     {
+      "desc": "Glass Tumbler 300 ML",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     }
+    ],
+    "true_sum": 695.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g17_similar_wording.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g18_big_numbers",
+   "title": "Minami/Brightway CIF: 4-decimal prices and 6-digit quantities",
+   "purpose": "thousands separators, 4-decimal unit price",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-018",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "LED module 12V",
+      "qty": 25000,
+      "unit": "pcs",
+      "unit_price": 0.0485,
+      "amount": 1212.5,
+      "hs": null,
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 120000,
+      "unit": "pcs",
+      "unit_price": 0.615,
+      "amount": 73800.0,
+      "hs": null,
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 75012.5
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-018",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 75012.5,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "LED module 12V",
+      "qty": 25000,
+      "unit": "pcs",
+      "unit_price": 0.0485,
+      "amount": 1212.5,
+      "hs": null,
+      "handwritten": false,
+      "status": "green",
+      "hs6": "853951",
+      "value_jpy": 181875
+     },
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 120000,
+      "unit": "pcs",
+      "unit_price": 0.615,
+      "amount": 73800.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 11070000
+     }
+    ],
+    "true_sum": 75012.5
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g18_big_numbers.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g19_near_miss_supplier",
+   "title": "PROBE: 'Shenzhen Brightstar' is a different company from 'Shenzhen Brightway'",
+   "purpose": "fuzzy supplier match (ratio ≥ 0.6) may treat a new supplier as a known one",
+   "category": "probe",
+   "invoice": {
+    "id": "INV-RG-019",
+    "importer_id": "minami",
+    "supplier_id": "brightstar",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 2000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1240.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1240.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": null,
+    "invoice_no": "INV-RG-019",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 1240.0,
+    "flags": [
+     "supplier_new"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 2000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1240.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 186000
+     }
+    ],
+    "true_sum": 1240.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g19_near_miss_supplier.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g20_empty_invoice",
+   "title": "An invoice with no goods lines at all",
+   "purpose": "no crash on zero lines",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-020",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [],
+    "blank_rows": 4
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-020",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": null,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [],
+    "true_sum": 0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g20_empty_invoice.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g21_jpy",
+   "title": "Kirari from Ningbo in JPY, CIF",
+   "purpose": "JPY fx 1",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-021",
+    "importer_id": "kirari",
+    "supplier_id": "ningbo_evergreen",
+    "incoterms": "CIF Tokyo",
+    "currency": "JPY",
+    "lines": [
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 128,
+      "amount": 38400,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tote bag",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 260,
+      "amount": 52000,
+      "hs": "4202.22",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 90400
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "ningbo_evergreen",
+    "invoice_no": "INV-RG-021",
+    "currency": "JPY",
+    "incoterms": "CIF Tokyo",
+    "total": 90400,
+    "flags": [],
+    "fx_range": [
+     1,
+     1
+    ],
+    "lines": [
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 128,
+      "amount": 38400,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38400
+     },
+     {
+      "desc": "Cotton tote bag",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 260,
+      "amount": 52000,
+      "hs": "420222",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "420222",
+      "value_jpy": 52000
+     }
+    ],
+    "true_sum": 90400
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g21_jpy.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g22_learn_first",
+   "title": "Learning step 1: a new item ('Enamel camping mug'), broker approves 7323.93",
+   "purpose": "sequence: confirm then the same words are green next time",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-022",
+    "importer_id": "kirari",
+    "supplier_id": "ningbo_evergreen",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Cotton tote bag",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 175.0,
+      "hs": "4202.22",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Enamel camping mug",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.65,
+      "amount": 495.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 670.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "ningbo_evergreen",
+    "invoice_no": "INV-RG-022",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 670.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Cotton tote bag",
+      "qty": 100,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 175.0,
+      "hs": "420222",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "420222",
+      "value_jpy": 26250
+     },
+     {
+      "desc": "Enamel camping mug",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.65,
+      "amount": 495.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "732393",
+      "value_jpy": 74250
+     }
+    ],
+    "true_sum": 670.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g22_learn_first.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g23_learn_second",
+   "title": "Learning step 2: next shipment, same words → green after step 1 is confirmed",
+   "purpose": "sequence (alone it is amber; after g22 is confirmed it must be green)",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-023",
+    "importer_id": "kirari",
+    "supplier_id": "ningbo_evergreen",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Enamel camping mug",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 1.65,
+      "amount": 825.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green",
+      "status_after_learning": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 190.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1015.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "ningbo_evergreen",
+    "invoice_no": "INV-RG-023",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 1015.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Enamel camping mug",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 1.65,
+      "amount": 825.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "732393",
+      "value_jpy": 123750,
+      "status_after_learning": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 190.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 28500
+     }
+    ],
+    "true_sum": 1015.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g23_learn_second.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g24_currency_euro_word",
+   "title": "Kirari from Porto, currency printed as 'EURO' (not the ISO code)",
+   "purpose": "currency names/symbols must map to the right yen rate (EURO → EUR ¥162)",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-024",
+    "importer_id": "kirari",
+    "supplier_id": "porto_ceramica",
+    "incoterms": "CIF Tokyo",
+    "currency": "EUR",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 240,
+      "unit": "pcs",
+      "unit_price": 2.15,
+      "amount": 516.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 120,
+      "unit": "pcs",
+      "unit_price": 1.05,
+      "amount": 126.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "currency_label": "EURO",
+    "total_printed": 642.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": null,
+    "invoice_no": "INV-RG-024",
+    "currency": "EUR",
+    "incoterms": "CIF Tokyo",
+    "total": 642.0,
+    "flags": [
+     "supplier_new"
+    ],
+    "fx_range": [
+     155,
+     170
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 240,
+      "unit": "pcs",
+      "unit_price": 2.15,
+      "amount": 516.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 83592
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 120,
+      "unit": "pcs",
+      "unit_price": 1.05,
+      "amount": 126.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 20412
+     }
+    ],
+    "true_sum": 642.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g24_currency_euro_word.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g25_currency_twd",
+   "title": "Kirari from a Taiwan supplier in NT$ (TWD)",
+   "purpose": "a currency Jizen has no rate for must not be valued at the USD rate",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-025",
+    "importer_id": "kirari",
+    "supplier_id": "taipei_living",
+    "incoterms": "CIF Tokyo",
+    "currency": "TWD",
+    "lines": [
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 26.0,
+      "amount": 7800.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 29.0,
+      "amount": 11600.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "currency_label": "NT$",
+    "total_printed": 19400.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": null,
+    "invoice_no": "INV-RG-025",
+    "currency": "TWD",
+    "incoterms": "CIF Tokyo",
+    "total": 19400.0,
+    "flags": [
+     "supplier_new"
+    ],
+    "fx_range": [
+     3.5,
+     6.0
+    ],
+    "lines": [
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 26.0,
+      "amount": 7800.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 36660
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 29.0,
+      "amount": 11600.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 54520
+     }
+    ],
+    "true_sum": 19400.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g25_currency_twd.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g26_cif_freight_rows",
+   "title": "PROBE: CIF invoice listing ocean freight and insurance under the goods",
+   "purpose": "freight/insurance rows are not goods lines; total includes them (no false total alarm)",
+   "category": "probe",
+   "invoice": {
+    "id": "INV-RG-026",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "extra_rows": [
+     [
+      "Ocean freight / 海上運賃",
+      145.0
+     ],
+     [
+      "Insurance / 保険料",
+      12.0
+     ]
+    ],
+    "total_printed": 852.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-026",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 852.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     }
+    ],
+    "true_sum": 695.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g26_cif_freight_rows.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g27_vat_subtotal",
+   "title": "PROBE: invoice with Subtotal, VAT 10% and Total rows",
+   "purpose": "tax rows are not goods; total ≠ sum of lines by design",
+   "category": "probe",
+   "invoice": {
+    "id": "INV-RG-027",
+    "importer_id": "kirari",
+    "supplier_id": "ningbo_evergreen",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Cotton tote bag",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 525.0,
+      "hs": "4202.22",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Silicone baking mat",
+      "qty": 250,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 525.0,
+      "hs": "3924.10",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "extra_rows": [
+     [
+      "Subtotal / 小計",
+      1050.0
+     ],
+     [
+      "VAT 10% / 付加価値税",
+      105.0
+     ]
+    ],
+    "total_printed": 1155.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "ningbo_evergreen",
+    "invoice_no": "INV-RG-027",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 1155.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Cotton tote bag",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 1.75,
+      "amount": 525.0,
+      "hs": "420222",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "420222",
+      "value_jpy": 78750
+     },
+     {
+      "desc": "Silicone baking mat",
+      "qty": 250,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 525.0,
+      "hs": "392410",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "392410",
+      "value_jpy": 78750
+     }
+    ],
+    "true_sum": 1050.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g27_vat_subtotal.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "g28_charge_like_goods",
+   "title": "Goods whose names sound like charges ('Shipping carton', 'Handling gloves') + a real freight row",
+   "purpose": "with the new 'charges' field, a goods line must never be moved into charges (it would vanish without a total alarm)",
+   "category": "rule",
+   "invoice": {
+    "id": "INV-RG-028",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "CIF Tokyo",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Shipping carton 60x40cm",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.3,
+      "amount": 150.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     },
+     {
+      "desc": "Handling gloves, cotton",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 0.45,
+      "amount": 90.0,
+      "hs": null,
+      "hand": false,
+      "status": "not_green"
+     }
+    ],
+    "blank_rows": 0,
+    "extra_rows": [
+     [
+      "Ocean freight / 海上運賃",
+      120.0
+     ]
+    ],
+    "total_printed": 800.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-028",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 800.0,
+    "flags": [],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Shipping carton 60x40cm",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.3,
+      "amount": 150.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "481910",
+      "value_jpy": 22500
+     },
+     {
+      "desc": "Handling gloves, cotton",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 0.45,
+      "amount": 90.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "hs6": "611692",
+      "value_jpy": 13500
+     }
+    ],
+    "true_sum": 680.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/g28_charge_like_goods.png",
+   "content_type": "image/png"
+  },
+  {
+   "id": "v_g01_exif90",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [exif90]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_exif90.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "exif90"
+  },
+  {
+   "id": "v_g01_rot180",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [rot180]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_rot180.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "rot180"
+  },
+  {
+   "id": "v_g01_tilt",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [tilt]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_tilt.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "tilt"
+  },
+  {
+   "id": "v_g01_persp",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [persp]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_persp.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "persp"
+  },
+  {
+   "id": "v_g01_shadow",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [shadow]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_shadow.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "shadow"
+  },
+  {
+   "id": "v_g01_blur",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [blur]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_blur.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "blur"
+  },
+  {
+   "id": "v_g01_jpeg25",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [jpeg25]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_jpeg25.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "jpeg25"
+  },
+  {
+   "id": "v_g01_lowres",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [lowres]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_lowres.png",
+   "content_type": "image/png",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "lowres"
+  },
+  {
+   "id": "v_g01_huge",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [huge]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_huge.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "huge"
+  },
+  {
+   "id": "v_g01_heic",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [heic]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_heic.heic",
+   "content_type": "image/heic",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "heic"
+  },
+  {
+   "id": "v_g01_gray",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [gray]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_gray.png",
+   "content_type": "image/png",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "gray"
+  },
+  {
+   "id": "v_g01_combo",
+   "title": "Kirari: 4 approved items, FOB → all green + CIF flag [combo]",
+   "purpose": "green rule; cif flag",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-001",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "6911.10",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "6302.91",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 1650.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-001",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 1650.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Cotton tea towel",
+      "qty": 500,
+      "unit": "pcs",
+      "unit_price": 0.95,
+      "amount": 475.0,
+      "hs": "630291",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "630291",
+      "value_jpy": 71250
+     }
+    ],
+    "true_sum": 1650.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g01_combo.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g01_kirari_all_green",
+   "degradation": "combo"
+  },
+  {
+   "id": "v_g05_tilt",
+   "title": "Minami/Brightway FOB: LED code conflict + mould + free parts [tilt]",
+   "purpose": "hs_conflict; add-on flags (MOF cases 3/4)",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-005",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FOB Shenzhen",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "9405.42",
+      "hand": false,
+      "status": "amber",
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "8504.40",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 10200.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-005",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 10200.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 279000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 936000
+     }
+    ],
+    "true_sum": 10200.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g05_tilt.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g05_minami_conflict_addons",
+   "degradation": "tilt"
+  },
+  {
+   "id": "v_g05_shadow",
+   "title": "Minami/Brightway FOB: LED code conflict + mould + free parts [shadow]",
+   "purpose": "hs_conflict; add-on flags (MOF cases 3/4)",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-005",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FOB Shenzhen",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "9405.42",
+      "hand": false,
+      "status": "amber",
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "8504.40",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 10200.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-005",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 10200.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 279000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 936000
+     }
+    ],
+    "true_sum": 10200.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g05_shadow.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g05_minami_conflict_addons",
+   "degradation": "shadow"
+  },
+  {
+   "id": "v_g05_blur",
+   "title": "Minami/Brightway FOB: LED code conflict + mould + free parts [blur]",
+   "purpose": "hs_conflict; add-on flags (MOF cases 3/4)",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-005",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FOB Shenzhen",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "9405.42",
+      "hand": false,
+      "status": "amber",
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "8504.40",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 10200.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-005",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 10200.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 279000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 936000
+     }
+    ],
+    "true_sum": 10200.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g05_blur.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g05_minami_conflict_addons",
+   "degradation": "blur"
+  },
+  {
+   "id": "v_g05_jpeg25",
+   "title": "Minami/Brightway FOB: LED code conflict + mould + free parts [jpeg25]",
+   "purpose": "hs_conflict; add-on flags (MOF cases 3/4)",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-005",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FOB Shenzhen",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "9405.42",
+      "hand": false,
+      "status": "amber",
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "8504.40",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 10200.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-005",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 10200.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 279000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 936000
+     }
+    ],
+    "true_sum": 10200.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g05_jpeg25.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g05_minami_conflict_addons",
+   "degradation": "jpeg25"
+  },
+  {
+   "id": "v_g05_lowres",
+   "title": "Minami/Brightway FOB: LED code conflict + mould + free parts [lowres]",
+   "purpose": "hs_conflict; add-on flags (MOF cases 3/4)",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-005",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FOB Shenzhen",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "9405.42",
+      "hand": false,
+      "status": "amber",
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "8504.40",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 10200.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-005",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 10200.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 279000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 936000
+     }
+    ],
+    "true_sum": 10200.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g05_lowres.png",
+   "content_type": "image/png",
+   "variant_of": "g05_minami_conflict_addons",
+   "degradation": "lowres"
+  },
+  {
+   "id": "v_g05_combo",
+   "title": "Minami/Brightway FOB: LED code conflict + mould + free parts [combo]",
+   "purpose": "hs_conflict; add-on flags (MOF cases 3/4)",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-005",
+    "importer_id": "minami",
+    "supplier_id": "shenzhen_brightway",
+    "incoterms": "FOB Shenzhen",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "8544.42",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "9405.42",
+      "hand": false,
+      "status": "amber",
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "8504.40",
+      "hand": false,
+      "status": "green"
+     }
+    ],
+    "blank_rows": 0,
+    "total_printed": 10200.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-RG-005",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 10200.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1860.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 279000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 800,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 6240.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 936000
+     }
+    ],
+    "true_sum": 10200.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g05_combo.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g05_minami_conflict_addons",
+   "degradation": "combo"
+  },
+  {
+   "id": "v_g08_tilt",
+   "title": "Kirari: a new item written by hand + handwritten total [tilt]",
+   "purpose": "handwritten line flagged handwritten; amber; handwritten total read",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-008",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "hand": true,
+      "status": "amber"
+     }
+    ],
+    "blank_rows": 1,
+    "total_hand": 935.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-008",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 935.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 935.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g08_tilt.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g08_handwritten_new",
+   "degradation": "tilt"
+  },
+  {
+   "id": "v_g08_shadow",
+   "title": "Kirari: a new item written by hand + handwritten total [shadow]",
+   "purpose": "handwritten line flagged handwritten; amber; handwritten total read",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-008",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "hand": true,
+      "status": "amber"
+     }
+    ],
+    "blank_rows": 1,
+    "total_hand": 935.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-008",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 935.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 935.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g08_shadow.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g08_handwritten_new",
+   "degradation": "shadow"
+  },
+  {
+   "id": "v_g08_blur",
+   "title": "Kirari: a new item written by hand + handwritten total [blur]",
+   "purpose": "handwritten line flagged handwritten; amber; handwritten total read",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-008",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "hand": true,
+      "status": "amber"
+     }
+    ],
+    "blank_rows": 1,
+    "total_hand": 935.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-008",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 935.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 935.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g08_blur.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g08_handwritten_new",
+   "degradation": "blur"
+  },
+  {
+   "id": "v_g08_jpeg25",
+   "title": "Kirari: a new item written by hand + handwritten total [jpeg25]",
+   "purpose": "handwritten line flagged handwritten; amber; handwritten total read",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-008",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "hand": true,
+      "status": "amber"
+     }
+    ],
+    "blank_rows": 1,
+    "total_hand": 935.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-008",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 935.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 935.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g08_jpeg25.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g08_handwritten_new",
+   "degradation": "jpeg25"
+  },
+  {
+   "id": "v_g08_lowres",
+   "title": "Kirari: a new item written by hand + handwritten total [lowres]",
+   "purpose": "handwritten line flagged handwritten; amber; handwritten total read",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-008",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "hand": true,
+      "status": "amber"
+     }
+    ],
+    "blank_rows": 1,
+    "total_hand": 935.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-008",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 935.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 935.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g08_lowres.png",
+   "content_type": "image/png",
+   "variant_of": "g08_handwritten_new",
+   "degradation": "lowres"
+  },
+  {
+   "id": "v_g08_combo",
+   "title": "Kirari: a new item written by hand + handwritten total [combo]",
+   "purpose": "handwritten line flagged handwritten; amber; handwritten total read",
+   "category": "photo",
+   "invoice": {
+    "id": "INV-RG-008",
+    "importer_id": "kirari",
+    "supplier_id": "hanoi_craft",
+    "incoterms": "FOB Haiphong",
+    "currency": "USD",
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "6912.00",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "7013.37",
+      "hand": false,
+      "status": "green"
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "hand": true,
+      "status": "amber"
+     }
+    ],
+    "blank_rows": 1,
+    "total_hand": 935.0
+   },
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-RG-008",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": 935.0,
+    "flags": [
+     "cif"
+    ],
+    "fx_range": [
+     149,
+     151
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic teapot 1L",
+      "qty": 50,
+      "unit": "pcs",
+      "unit_price": 4.8,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "amber",
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 935.0
+   },
+   "force_importer": null,
+   "image": "testset/jizen_regression/gen/v_g08_combo.jpg",
+   "content_type": "image/jpeg",
+   "variant_of": "g08_handwritten_new",
+   "degradation": "combo"
+  },
+  {
+   "id": "d_kirari_1207",
+   "title": "Demo sample INV-HC-1207",
+   "category": "demo",
+   "image": "jizen/static/samples/kirari-1207.png",
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-HC-1207",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": null,
+    "flags": [
+     "cif"
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 400,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 440.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 66000
+     },
+     {
+      "desc": "Porcelain dinner plate 25cm",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 2.4,
+      "amount": 480.0,
+      "hs": "691110",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691110",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Bamboo cutting board 30cm",
+      "qty": 150,
+      "unit": "pcs",
+      "unit_price": 3.2,
+      "amount": 480.0,
+      "hs": "441911",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "441911",
+      "value_jpy": 72000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic mug",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.2,
+      "amount": 240.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "not_green",
+      "status_after_learning": null,
+      "hs6": "691200",
+      "value_jpy": 36000
+     }
+    ],
+    "true_sum": 1895.0
+   }
+  },
+  {
+   "id": "d_kirari_1214",
+   "title": "Demo sample INV-HC-1214",
+   "category": "demo",
+   "image": "jizen/static/samples/kirari-1214.png",
+   "expect": {
+    "http": 201,
+    "importer": "kirari",
+    "supplier": "hanoi_craft",
+    "invoice_no": "INV-HC-1214",
+    "currency": "USD",
+    "incoterms": "FOB Haiphong",
+    "total": null,
+    "flags": [
+     "cif"
+    ],
+    "lines": [
+     {
+      "desc": "Stoneware mug 350ml",
+      "qty": 200,
+      "unit": "pcs",
+      "unit_price": 1.1,
+      "amount": 220.0,
+      "hs": "691200",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "691200",
+      "value_jpy": 33000
+     },
+     {
+      "desc": "Glass tumbler 300ml",
+      "qty": 300,
+      "unit": "pcs",
+      "unit_price": 0.85,
+      "amount": 255.0,
+      "hs": "701337",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "701337",
+      "value_jpy": 38250
+     },
+     {
+      "desc": "Ceramic mug",
+      "qty": 150,
+      "unit": "pcs",
+      "unit_price": 1.2,
+      "amount": 180.0,
+      "hs": null,
+      "handwritten": true,
+      "status": "not_green",
+      "status_after_learning": "green",
+      "hs6": "691200",
+      "value_jpy": 27000
+     }
+    ],
+    "true_sum": 655.0
+   }
+  },
+  {
+   "id": "d_minami_0388",
+   "title": "Demo sample INV-SB-0388",
+   "category": "demo",
+   "image": "jizen/static/samples/minami-0388.png",
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-SB-0388",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 18900.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould",
+     "cif"
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 5000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 3100.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "854442",
+      "value_jpy": 465000
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 1000,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 7800.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850440",
+      "value_jpy": 1170000
+     },
+     {
+      "desc": "Li-ion battery pack 3.7V 2000mAh",
+      "qty": 2000,
+      "unit": "pcs",
+      "unit_price": 2.95,
+      "amount": 5900.0,
+      "hs": "850760",
+      "handwritten": false,
+      "status": "green",
+      "hs6": "850760",
+      "value_jpy": 885000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1500,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 2100.0,
+      "hs": "940542",
+      "handwritten": false,
+      "status": "amber",
+      "hs6": "853951",
+      "value_jpy": 315000,
+      "conflict": [
+       "853951",
+       "940542"
+      ]
+     }
+    ],
+    "true_sum": 18900.0
+   }
+  },
+  {
+   "id": "d_set_a",
+   "title": "Demo document set SET-A: FOB invoice: freight and insurance are not in the value",
+   "category": "demo",
+   "image": "jizen/static/samples/set-a.png",
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": null,
+    "invoice_no": "INV-HL-2291",
+    "currency": "USD",
+    "incoterms": "FOB Shenzhen",
+    "total": 2980.0,
+    "flags": [
+     "cif",
+     "supplier_new"
+    ],
+    "lines": [
+     {
+      "desc": "Stainless hex bolt M6x20",
+      "qty": 20000,
+      "unit": "pcs",
+      "unit_price": 0.045,
+      "amount": 900.0,
+      "hs": "731815",
+      "handwritten": false,
+      "status": "not_green",
+      "status_after_learning": null,
+      "hs6": "731815",
+      "value_jpy": 135000
+     },
+     {
+      "desc": "Stainless hex nut M6",
+      "qty": 20000,
+      "unit": "pcs",
+      "unit_price": 0.018,
+      "amount": 360.0,
+      "hs": "731816",
+      "handwritten": false,
+      "status": "not_green",
+      "status_after_learning": null,
+      "hs6": "731816",
+      "value_jpy": 54000
+     },
+     {
+      "desc": "Stainless spring lock washer M6",
+      "qty": 20000,
+      "unit": "pcs",
+      "unit_price": 0.009,
+      "amount": 180.0,
+      "hs": "731821",
+      "handwritten": false,
+      "status": "not_green",
+      "status_after_learning": null,
+      "hs6": "731821",
+      "value_jpy": 27000
+     },
+     {
+      "desc": "Steel screw M3x8, zinc plated",
+      "qty": 50000,
+      "unit": "pcs",
+      "unit_price": 0.006,
+      "amount": 300.0,
+      "hs": null,
+      "handwritten": false,
+      "status": "not_green",
+      "status_after_learning": null,
+      "hs6": "731814",
+      "value_jpy": 45000
+     },
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 2000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 1240.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "status_after_learning": null,
+      "hs6": "854442",
+      "value_jpy": 186000
+     }
+    ],
+    "true_sum": 2980.0
+   }
+  },
+  {
+   "id": "d_set_b",
+   "title": "Demo document set SET-B: The supplier's code disagrees with your approved one, and an EPA rate is claimed with no proof of origin",
+   "category": "demo",
+   "image": "jizen/static/samples/set-b.png",
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": null,
+    "invoice_no": "INV-HP-0954",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 12400.0,
+    "flags": [
+     "supplier_new"
+    ],
+    "lines": [
+     {
+      "desc": "Bluetooth module",
+      "qty": 3000,
+      "unit": "pcs",
+      "unit_price": 2.1,
+      "amount": 6300.0,
+      "hs": "854231",
+      "handwritten": false,
+      "status": "amber",
+      "status_after_learning": null,
+      "hs6": "851762",
+      "value_jpy": 945000,
+      "conflict": [
+       "851762",
+       "854231"
+      ]
+     },
+     {
+      "desc": "Li-ion battery pack 3.7V 2000mAh",
+      "qty": 1000,
+      "unit": "pcs",
+      "unit_price": 2.95,
+      "amount": 2950.0,
+      "hs": "850760",
+      "handwritten": false,
+      "status": "green",
+      "status_after_learning": null,
+      "hs6": "850760",
+      "value_jpy": 442500
+     },
+     {
+      "desc": "Stainless hex bolt M6x20",
+      "qty": 50000,
+      "unit": "pcs",
+      "unit_price": 0.045,
+      "amount": 2250.0,
+      "hs": "731815",
+      "handwritten": false,
+      "status": "not_green",
+      "status_after_learning": "green",
+      "hs6": "731815",
+      "value_jpy": 337500
+     },
+     {
+      "desc": "Stainless hex nut M6",
+      "qty": 50000,
+      "unit": "pcs",
+      "unit_price": 0.018,
+      "amount": 900.0,
+      "hs": "731816",
+      "handwritten": false,
+      "status": "not_green",
+      "status_after_learning": "green",
+      "hs6": "731816",
+      "value_jpy": 135000
+     }
+    ],
+    "true_sum": 12400.0
+   }
+  },
+  {
+   "id": "d_set_c",
+   "title": "Demo document set SET-C: Arithmetic error, plus costs paid outside the invoice (mould and free parts)",
+   "category": "demo",
+   "image": "jizen/static/samples/set-c.png",
+   "expect": {
+    "http": 201,
+    "importer": "minami",
+    "supplier": "shenzhen_brightway",
+    "invoice_no": "INV-SB-0412",
+    "currency": "USD",
+    "incoterms": "CIF Tokyo",
+    "total": 12860.0,
+    "flags": [
+     "addon:free_parts",
+     "addon:mould"
+    ],
+    "lines": [
+     {
+      "desc": "USB-C cable 1m",
+      "qty": 4000,
+      "unit": "pcs",
+      "unit_price": 0.62,
+      "amount": 2480.0,
+      "hs": "854442",
+      "handwritten": false,
+      "status": "green",
+      "status_after_learning": null,
+      "hs6": "854442",
+      "value_jpy": 372000
+     },
+     {
+      "desc": "AC adapter 65W",
+      "qty": 1000,
+      "unit": "pcs",
+      "unit_price": 7.8,
+      "amount": 8700.0,
+      "hs": "850440",
+      "handwritten": false,
+      "status": "red",
+      "status_after_learning": null,
+      "hs6": "850440",
+      "value_jpy": 1305000
+     },
+     {
+      "desc": "LED module 12V",
+      "qty": 1200,
+      "unit": "pcs",
+      "unit_price": 1.4,
+      "amount": 1680.0,
+      "hs": "853951",
+      "handwritten": false,
+      "status": "green",
+      "status_after_learning": null,
+      "hs6": "853951",
+      "value_jpy": 252000
+     }
+    ],
+    "true_sum": 12860.0
+   }
+  },
+  {
+   "id": "n_packing_list",
+   "title": "Packing list uploaded instead of the invoice",
+   "category": "wrong_document",
+   "image": "out/jizen_sets/png/SET-A_2_packing_list.png",
+   "force_importer": "minami",
+   "expect": {
+    "http": "any",
+    "importer": "minami",
+    "no_green": true
+   }
+  },
+  {
+   "id": "n_bill_of_lading",
+   "title": "Bill of lading uploaded instead of the invoice",
+   "category": "wrong_document",
+   "image": "out/jizen_sets/png/SET-B_3_bill_of_lading.png",
+   "force_importer": "minami",
+   "expect": {
+    "http": "any",
+    "importer": "minami",
+    "no_green": true
+   }
+  },
+  {
+   "id": "n_tooling_invoice",
+   "title": "Tooling (mould) invoice, not a goods invoice",
+   "category": "wrong_document",
+   "image": "out/jizen_sets/png/SET-C_4_tooling_invoice.png",
+   "force_importer": "minami",
+   "expect": {
+    "http": "any",
+    "importer": "minami",
+    "no_green": true
+   }
+  },
+  {
+   "id": "x_desk_photo",
+   "title": "A photo of a desk, no document",
+   "category": "garbage",
+   "image": "testset/jizen_regression/gen/x_desk_photo.jpg",
+   "content_type": "image/jpeg",
+   "expect": {
+    "http": 422,
+    "error": "importer_needed"
+   }
+  },
+  {
+   "id": "x_noise",
+   "title": "Random noise image",
+   "category": "garbage",
+   "image": "testset/jizen_regression/gen/x_noise.png",
+   "content_type": "image/png",
+   "expect": {
+    "http": 422,
+    "error": "importer_needed"
+   }
+  },
+  {
+   "id": "x_blank_page",
+   "title": "A blank white page",
+   "category": "garbage",
+   "image": "testset/jizen_regression/gen/x_blank_page.png",
+   "content_type": "image/png",
+   "expect": {
+    "http": 422,
+    "error": "importer_needed"
+   }
+  },
+  {
+   "id": "x_blank_page_forced",
+   "title": "A blank white page, importer picked",
+   "category": "garbage",
+   "image": "testset/jizen_regression/gen/x_blank_page.png",
+   "content_type": "image/png",
+   "force_importer": "kirari",
+   "expect": {
+    "http": "any",
+    "importer": "kirari",
+    "no_green": true,
+    "max_lines": 0
+   }
+  }
+ ]
+}

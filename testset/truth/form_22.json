@@ -1,0 +1,43 @@
+{
+  "form": 22,
+  "customer_id": "sakura",
+  "writer": "rendered",
+  "day": 2,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "鶏もも",
+      "sku": "M-001",
+      "qty": 5,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "レモン(箱)",
+      "sku": "F-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "キャベツ",
+      "sku": "V-004",
+      "qty": 4,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "ハイボール 2",
+      "sku": "S-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "ウーロン 3",
+      "sku": "B-020",
+      "qty": 3,
+      "unit": null
+    }
+  ]
+}

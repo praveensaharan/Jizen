@@ -1,0 +1,50 @@
+{
+  "form": 27,
+  "customer_id": "sakura",
+  "writer": "rendered",
+  "day": 2,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "ハイボール原液 1.8L",
+      "sku": "S-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "大根",
+      "sku": "V-002",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "豚バラ",
+      "sku": "M-012",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "鳥もも 5",
+      "sku": "M-001",
+      "qty": 5,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "ささみ 1",
+      "sku": "M-003",
+      "qty": 1,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "たまねぎ 3",
+      "sku": "V-005",
+      "qty": 3,
+      "unit": null
+    }
+  ]
+}

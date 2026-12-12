@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jizen market: who it is for, who else is out there, what gets hard at scale</title>
+<meta name="description" content="Who Jizen is for and what we call them, where each customer sits in an import, how Jizen compares with other customs AI tools, what gets hard at scale, and the measured test results.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="theme-color" content="#14212b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/home.css">
+<link rel="stylesheet" href="/static/market.css">
+<script>document.documentElement.classList.add('js'); try { if (localStorage.getItem('jizen-lang') === 'ja') document.documentElement.lang = 'ja'; } catch (e) {}</script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+<header class="nav">
+  <div class="container nav-row">
+    <a class="wordmark" href="/" aria-label="Jizen home"><span class="seal" lang="ja">事前</span><span>Jizen</span></a>
+    <nav aria-label="Sections">
+      <a href="#customers"><i data-lucide="users-round"></i><span class="t" lang="en">Customers</span><span class="t" lang="ja">顧客</span></a>
+      <a href="#competitors"><i data-lucide="swords"></i><span class="t" lang="en">Competitors</span><span class="t" lang="ja">競合</span></a>
+      <a href="#scale"><i data-lucide="trending-up"></i><span class="t" lang="en">At scale</span><span class="t" lang="ja">拡大時の課題</span></a>
+      <a href="#results"><i data-lucide="flask-conical"></i><span class="t" lang="en">Results</span><span class="t" lang="ja">検証結果</span></a>
+    </nav>
+    <a class="nav-icon" href="/" aria-label="Home"><i data-lucide="house"></i></a>
+    <a class="nav-icon" href="/dashboard" aria-label="Dashboard"><i data-lucide="layout-dashboard"></i></a>
+    <button class="lang-toggle" type="button" id="lang-toggle"><i data-lucide="languages"></i><span class="t" lang="en">日本語</span><span class="t" lang="ja">English</span></button>
+    <a class="btn btn--nav" href="/app"><i data-lucide="scan-line"></i><span class="t" lang="en">Open the review app</span><span class="t" lang="ja">審査画面へ</span></a>
+  </div>
+</header>
+
+<main>
+<!-- hero: one sentence per section, each a door -->
+<section class="mk-hero">
+  <div class="container">
+    <p class="eyebrow reveal"><i data-lucide="telescope"></i><span class="t" lang="en">Market</span><span class="t" lang="ja">市場</span></p>
+    <h1 class="reveal d1"><span class="t" lang="en">Who Jizen is for, who else is out there, and what gets hard <em>at scale</em></span><span class="t" lang="ja">誰のためのJizenか、ほかに誰がいるか、<em>拡大</em>で何が難しくなるか</span></h1>
+    <p class="lead reveal d2"><span class="t" lang="en">An import passes through four hands before customs audits it. Jizen sits at the one step where 84% of audit findings start: a correct invoice becoming a wrong declaration.</span><span class="t" lang="ja">輸入は税関の事後調査までに4者の手を通ります。Jizenが入るのは、調査で見つかる誤りの84%が生まれる一点、「正しいインボイスが誤った申告になる」工程です。</span></p>
+    <div class="mk-doors reveal d3" id="mk-doors"></div>
+  </div>
+</section>
+
+<!-- customers -->
+<section class="sec mk-sec" id="customers" aria-labelledby="customers-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <h2 id="customers-title"><span class="t" lang="en">Our customers, and what we call them</span><span class="t" lang="ja">顧客と、その呼び名</span><span class="h2-2" lang="ja">輸入者 · 通関業者 · 通関士</span></h2>
+      <p class="lead"><span class="t" lang="en">Customs has its own words. Here they are, then where each customer sits in one import, then who we sell to first.</span><span class="t" lang="ja">通関には独特の用語があります。まず言葉、次に1件の輸入のどこに誰がいるか、そして最初に売る相手です。</span></p>
+    </div>
+
+    <h3 class="mk-sub reveal"><i data-lucide="book-open-check"></i><span class="t" lang="en">Words we use</span><span class="t" lang="ja">用語</span></h3>
+    <dl class="glossary reveal" id="glossary"></dl>
+
+    <h3 class="mk-sub reveal"><i data-lucide="workflow"></i><span class="t" lang="en">Where they sit in one import</span><span class="t" lang="ja">1件の輸入の流れと登場人物</span></h3>
+    <p class="mk-hint reveal"><span class="t" lang="en">Select a step to see who is there, what they fear, and what Jizen gives them.</span><span class="t" lang="ja">各段階を選ぶと、そこにいる人・困りごと・Jizenが渡すものが表示されます。</span></p>
+    <div class="chain reveal" id="chain"></div>
+
+    <h3 class="mk-sub reveal"><i data-lucide="target"></i><span class="t" lang="en">Who we sell to first</span><span class="t" lang="ja">最初に売る相手</span></h3>
+    <div class="seg-layout">
+      <figure class="bubble-card reveal" id="bubble-card">
+        <figcaption>
+          <b><span class="t" lang="en">Pain vs willingness to pay</span><span class="t" lang="ja">困りごとの大きさ × 支払意欲</span></b>
+          <span class="bc-note" id="bubble-note"></span>
+        </figcaption>
+        <div class="bubble-wrap" id="bubble"></div>
+        <button class="btn btn--quiet btn--sm" type="button" id="bubble-table-toggle" aria-expanded="false" aria-controls="bubble-table"><i data-lucide="table-2"></i><span class="t" lang="en">Show as a table</span><span class="t" lang="ja">表で見る</span></button>
+        <div class="table-wrap" id="bubble-table" hidden></div>
+      </figure>
+      <aside class="seg-rank reveal d1" aria-labelledby="rank-title">
+        <h4 id="rank-title"><span class="t" lang="en">The order we go after them</span><span class="t" lang="ja">攻める順番</span></h4>
+        <ol id="seg-rank"></ol>
+      </aside>
+    </div>
+    <div class="segments" id="segments"></div>
+    </div>
+  </div>
+</section>
+
+<!-- competitors -->
+<section class="sec sec--tint mk-sec" id="competitors" aria-labelledby="competitors-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <h2 id="competitors-title"><span class="t" lang="en">Where we're ahead, and where we lag</span><span class="t" lang="ja">勝っているところ、負けているところ</span></h2>
+      <p class="lead"><span class="t" lang="en">Most tools make typing the declaration faster. Jizen checks what customs actually finds in audits. That is our edge, and it is narrow. Here is the honest side-by-side.</span><span class="t" lang="ja">多くのツールは申告の入力を速くします。Jizenは税関が実際の調査で見つけるものを確認します。それが強みで、範囲は狭い。正直な比較です。</span></p>
+    </div>
+    <div class="ahead-lag" id="ahead-lag"></div>
+
+    <div class="matrix-head reveal">
+      <h3 class="mk-sub"><i data-lucide="list-checks"></i><span class="t" lang="en">Side by side</span><span class="t" lang="ja">機能比較</span></h3>
+      <ul class="m-legend" aria-label="Legend">
+        <li><span class="mg mg-2" aria-hidden="true"></span><span class="t" lang="en">Yes</span><span class="t" lang="ja">あり</span></li>
+        <li><span class="mg mg-1" aria-hidden="true"></span><span class="t" lang="en">Partly</span><span class="t" lang="ja">一部</span></li>
+        <li><span class="mg mg-0" aria-hidden="true"></span><span class="t" lang="en">No public claim</span><span class="t" lang="ja">公表なし</span></li>
+      </ul>
+    </div>
+    <div class="table-wrap matrix-wrap reveal" id="matrix"></div>
+    <p class="mk-fine reveal" id="matrix-note"></p>
+
+    <h3 class="mk-sub reveal"><i data-lucide="swords"></i><span class="t" lang="en">Each competitor</span><span class="t" lang="ja">競合ごと</span></h3>
+    <div class="comp-filter reveal" id="comp-filter" role="group" aria-label="Filter competitors"></div>
+    <div class="comps" id="comps"></div>
+  </div>
+</section>
+
+<!-- scale -->
+<section class="sec sec--field mk-sec" id="scale" aria-labelledby="scale-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <h2 id="scale-title"><span class="t" lang="en">What gets hard when we scale</span><span class="t" lang="ja">拡大すると何が難しくなるか</span></h2>
+      <p class="lead"><span class="t" lang="en">The engine works on one desk. These are the problems that grow with every broker, country and invoice we add, and what we plan to do about each.</span><span class="t" lang="ja">エンジンは1つの机では動きます。通関業者・国・インボイスが増えるほど大きくなる問題と、それぞれの対策です。</span></p>
+    </div>
+    <div class="scale-filter reveal" id="scale-filter" role="group" aria-label="Filter by when"></div>
+    <div class="scale-board" id="scale-board"></div>
+  </div>
+</section>
+
+<!-- measured results -->
+<section class="sec mk-sec" id="results" aria-labelledby="results-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <h2 id="results-title"><span class="t" lang="en">Measured, not claimed</span><span class="t" lang="ja">主張ではなく計測</span></h2>
+      <p class="lead"><span class="t" lang="en">Every number below comes from a test run on invoices whose answers we know. The one that matters most: lines marked green that were wrong.</span><span class="t" lang="ja">以下の数字はすべて、正解がわかっているインボイスでの試験結果です。最も重要なのは「緑なのに誤り」の件数です。</span></p>
+    </div>
+    <div id="results-body"></div>
+  </div>
+</section>
+
+<section class="sec sec--tint mk-sources" aria-labelledby="sources-title">
+  <div class="container">
+    <details class="sources reveal">
+      <summary id="sources-title"><span class="t" lang="en">Sources</span><span class="t" lang="ja">出典</span></summary>
+      <ul id="sources"></ul>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-grid">
+    <div><a class="wordmark wordmark--foot" href="/" aria-label="Jizen home"><span class="seal" lang="ja">事前</span><span>Jizen</span></a>
+      <p class="foot-line"><span class="t" lang="en">+81Builders, Tokyo, 2026. Companies shown in the demo are fictional; competitor facts are their public claims.</span><span class="t" lang="ja">+81Builders 東京 2026。デモの会社は架空です。競合の情報は各社の公表内容によります。</span></p></div>
+    <p class="foot-links"><a href="/"><span class="t" lang="en">Home</span><span class="t" lang="ja">ホーム</span></a><a href="/app"><span class="t" lang="en">Review app</span><span class="t" lang="ja">審査画面</span></a><a href="/dashboard"><span class="t" lang="en">Dashboard</span><span class="t" lang="ja">ダッシュボード</span></a><a href="/architecture"><span class="t" lang="en">Architecture</span><span class="t" lang="ja">構成</span></a><a href="/upload"><span class="t" lang="en">Phone camera</span><span class="t" lang="ja">スマホ撮影</span></a></p>
+  </div>
+</footer>
+<div class="bubble-tip" id="bubble-tip" role="tooltip" hidden></div>
+<script src="/static/vendor/lucide.min.js"></script>
+<script src="/static/market.js"></script>
+</body>
+</html>

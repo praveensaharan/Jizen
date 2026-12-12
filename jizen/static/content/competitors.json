@@ -1,0 +1,555 @@
+{
+ "updated": "2026-12-12",
+ "note": {
+  "en": "From public product pages and press only. 'No public claim' is not proof a feature is missing. Competitor figures are their own claims.",
+  "ja": "公開情報 (製品ページ・報道) のみに基づきます。「公開された記載なし」は機能がないことの証明ではありません。各社の数値は各社発表です。"
+ },
+ "sources": [
+  {
+   "id": "nec_trial",
+   "title": "NEC AI税番判定サポート: free trial (PR TIMES, 2026-05)",
+   "url": "https://prtimes.jp/main/html/rd/p/000001347.000078149.html"
+  },
+  {
+   "id": "nec_update",
+   "title": "NEC AI税番判定サポート: 5 new functions, 2026-08-20 (Cloud Watch)",
+   "url": "https://cloud.watch.impress.co.jp/docs/news/2134975.html"
+  },
+  {
+   "id": "nec_platform",
+   "title": "NEC 通関プラットフォーム",
+   "url": "https://jpn.nec.com/logistics_service/tsuukan/index.html"
+  },
+  {
+   "id": "shippio_clear",
+   "title": "Shippio Clear launch (AI-OCR 97%, ~70% less work, company figures)",
+   "url": "https://www.zaikei.co.jp/releases/3083958/"
+  },
+  {
+   "id": "shippio_match",
+   "title": "Shippio AI invoice matching (2025-11)",
+   "url": "https://www.lnews.jp/2025/11/r1118311.html"
+  },
+  {
+   "id": "shippio_naccs",
+   "title": "Shippio to connect to NACCS via Cyber Port (LogiToday, 2026-04-21)",
+   "url": "https://www.logi-today.com/941893"
+  },
+  {
+   "id": "digicust_round",
+   "title": "Digicust raises €2.3M (TechStartups, 2025-12)",
+   "url": "https://techstartups.com/2025/12/18/austrian-ai-startup-digicust-raises-e2-3m-to-automate-customs-clearance-across-europe-using-ai/"
+  },
+  {
+   "id": "zonos",
+   "title": "Zonos Classify",
+   "url": "https://zonos.com/classify"
+  },
+  {
+   "id": "avalara",
+   "title": "Avalara Tariff Code Classification",
+   "url": "https://www.avalara.com/us/en/products/tariff-code-classification.html"
+  },
+  {
+   "id": "gaia",
+   "title": "Gaia Dynamics $7M seed (Dealroom)",
+   "url": "https://dealroom.co/news/151239-gaia-dynamics-raises-7m-seed-to-expand-ai-platform-for-global-trade-compliance-and-tariff-optimization"
+  },
+  {
+   "id": "amari",
+   "title": "Amari AI seed, $4.5M (TechCrunch, 2026-02-19)",
+   "url": "https://techcrunch.com/2026/02/19/this-former-big-tech-engineers-are-using-ai-to-navigate-trumps-trade-chaos/"
+  },
+  {
+   "id": "global_scan",
+   "title": "WTO Customs Valuation Agreement, Article 8 (assists, royalties, commissions). Our scan of competitor sites (2026-12-12) found no public claim of Article 8 detection by Digicust, Zonos, Amari, Gaia, iCustoms, Raft, Descartes, ONESOURCE or Avalara",
+   "url": "https://www.wto.org/english/tratop_e/cusval_e/cusval_info_e.htm"
+  },
+  {
+   "id": "mof_audit",
+   "title": "MOF 輸入事後調査 令和7事務年度 (2026-11-11)",
+   "url": "https://www.mof.go.jp/policy/customs_tariff/trade/collection/ka20261111_1.html"
+  },
+  {
+   "id": "cbp_h350722",
+   "title": "CBP HQ H350722 on AI tools and customs business (vendor summary)",
+   "url": "https://ovrseas.io/blog/cbp-ai-ruling-automation-customs-business"
+  }
+ ],
+ "us": {
+  "strengths": [
+   {
+    "en": "Checks what audits find: costs paid to the supplier outside the invoice (moulds, free parts). MOF: 84% of errors are 'invoice right, declaration wrong'.",
+    "ja": "事後調査で実際に見つかる誤りを確認: インボイス外の支払い (金型代・無償提供部品)。財務省: 誤りの84%は「インボイスは正しいが申告が誤り」。"
+   },
+   {
+    "en": "Remembers each importer's own approved codes, with who approved and when. The next invoice with the same words is green.",
+    "ja": "輸入者ごとの承認済みコードを、誰がいつ承認したかと共に記憶。同じ言葉の次のインボイスは緑。"
+   },
+   {
+    "en": "Two independent AI readers: any disagreement becomes a question, never a silent error. A model pick is never green.",
+    "ja": "2つのAIが別々に読み、食い違いは質問になる (黙って間違えない)。AIの候補だけでは緑にしない。"
+   },
+   {
+    "en": "Phone photo to review screen in about 10 seconds; bilingual, Japanese first.",
+    "ja": "スマホ撮影から約10秒で審査画面。日英併記、日本語優先。"
+   },
+   {
+    "en": "Audit log and exports (CSV, entry CSV, JSON) ready for a post-clearance audit.",
+    "ja": "監査ログと書き出し (CSV・申告入力CSV・JSON)。事後調査に備えた記録。"
+   }
+  ],
+  "gaps": [
+   {
+    "en": "Stops at 6-digit HS: no Japan 9-digit codes, duty rates, EPA or 他法令 checks yet.",
+    "ja": "HS 6桁まで: 9桁の統計品目番号・税率・EPA・他法令チェックは未対応。"
+   },
+   {
+    "en": "No direct NACCS filing yet (CSV handoff only). Shippio is already building the Cyber Port route.",
+    "ja": "NACCSへの直接連携は未対応 (CSV連携のみ)。Shippioはサイバーポート経由の接続を開発中。"
+   },
+   {
+    "en": "Measured on synthetic and public invoices (105 documents, 0 wrong greens); none from a broker yet.",
+    "ja": "合成と公開の請求書で測定 (105件・誤った緑0件)。通関業者自身の請求書ではまだ測っていない。"
+   },
+   {
+    "en": "Outside-invoice payments are entered by hand; no accounting (freee / MoneyForward) link yet.",
+    "ja": "インボイス外の支払いは手入力。会計ソフト (freee・マネーフォワード) 連携は未対応。"
+   },
+   {
+    "en": "No Japan-region hosting, SOC2 or SSO yet; a hackathon-stage team.",
+    "ja": "国内リージョン・SOC2・SSOは未対応。ハッカソン段階のチーム。"
+   }
+  ]
+ },
+ "competitors": [
+  {
+   "id": "nec",
+   "name": "NEC AI税番判定サポート",
+   "country": "JP",
+   "kind": {
+    "en": "Classification assistant (large IT vendor)",
+    "ja": "税番判定支援 (大手IT)"
+   },
+   "url": "https://jpn.nec.com/logistics_service/tsuukan/index.html",
+   "what_en": "Generative AI proposes tariff numbers with reasons from item names, images, catalogue PDFs and invoices (bulk). Free trial from 2026-05; the 2026-08 update added rates, a results database and history.",
+   "what_ja": "品名・画像・カタログPDF・インボイス (一括) から生成AIが税番候補と根拠を提示。2026年5月に無償トライアル、8月の更新で税率表示・判定結果DB・履歴を追加。",
+   "they_beat_us": [
+    {
+     "en": "Brand trust and existing customs-system customers",
+     "ja": "ブランドの信頼と既存の通関システム顧客"
+    },
+    {
+     "en": "Japan 9-digit codes and duty rates",
+     "ja": "9桁の統計品目番号と税率表示"
+    }
+   ],
+   "we_beat_them": [
+    {
+     "en": "Valuation checks: costs paid outside the invoice (no public claim from NEC)",
+     "ja": "課税価格のチェック: インボイス外の支払い (NECの公開情報に記載なし)"
+    },
+    {
+     "en": "Per-importer approvals with approver and date drive green lines",
+     "ja": "輸入者ごとの承認 (承認者・日付つき) で緑を判定"
+    },
+    {
+     "en": "Two independent readers turn disagreement into a question",
+     "ja": "2つの独立した読み取りで、食い違いを質問に"
+    }
+   ],
+   "source_ids": [
+    "nec_trial",
+    "nec_update",
+    "nec_platform"
+   ],
+   "verified": true
+  },
+  {
+   "id": "shippio",
+   "name": "Shippio Clear",
+   "country": "JP",
+   "kind": {
+    "en": "AI customs cloud (startup)",
+    "ja": "AI通関クラウド (スタートアップ)"
+   },
+   "url": "https://www.shippio.io/",
+   "what_en": "AI-OCR reads non-standard documents (97% claimed) and outputs every declaration field in one click; about 70% less work (company claim). AI invoice matching since 2025-11; NACCS via Cyber Port in development (2026-04).",
+   "what_ja": "AI-OCRで書式の異なる書類を読み (精度97%・同社発表)、申告項目をワンクリック出力。作業約7割削減 (同社発表)。2025年11月にAIインボイス照合、2026年4月にサイバーポート経由のNACCS接続を開発中と発表。",
+   "they_beat_us": [
+    {
+     "en": "Full declaration output and a NACCS route in progress",
+     "ja": "申告項目の一括出力とNACCS接続の開発"
+    },
+    {
+     "en": "Forwarding customers and logistics data already on the platform",
+     "ja": "フォワーディング顧客と物流データを保有"
+    }
+   ],
+   "we_beat_them": [
+    {
+     "en": "Checks valuation add-ons (moulds, free parts), not only reading speed",
+     "ja": "読み取り速度だけでなく加算要素 (金型・無償部品) を確認"
+    },
+    {
+     "en": "Every approval is recorded with who approved it",
+     "ja": "すべての承認に承認者を記録"
+    }
+   ],
+   "source_ids": [
+    "shippio_clear",
+    "shippio_match",
+    "shippio_naccs"
+   ],
+   "verified": true
+  },
+  {
+   "id": "digicust",
+   "name": "Digicust",
+   "country": "AT / EU",
+   "kind": {
+    "en": "Customs automation (EU startup)",
+    "ja": "通関自動化 (欧州スタートアップ)"
+   },
+   "url": "https://www.digicust.com/",
+   "what_en": "AI agents extract document data, suggest classification, validate and file EU customs declarations; €2.3M pre-Series A (2025-12), customers in six European markets.",
+   "what_ja": "AIエージェントが書類を読み取り、分類を提案し、EUの税関申告を検証・作成。2025年12月に230万ユーロを調達、欧州6市場に顧客。",
+   "they_beat_us": [
+    {
+     "en": "Files declarations in EU national systems",
+     "ja": "EU各国システムへの申告に対応"
+    },
+    {
+     "en": "Paying customers in production",
+     "ja": "本番稼働の有料顧客"
+    }
+   ],
+   "we_beat_them": [
+    {
+     "en": "Japan market and Japanese-first UI",
+     "ja": "日本市場と日本語優先のUI"
+    },
+    {
+     "en": "Outside-invoice (Article 8) checks: no public claim found",
+     "ja": "インボイス外の支払い (第8条) のチェック: 公開情報に記載なし"
+    }
+   ],
+   "source_ids": [
+    "digicust_round",
+    "global_scan"
+   ],
+   "verified": true
+  },
+  {
+   "id": "zonos",
+   "name": "Zonos Classify",
+   "country": "US",
+   "kind": {
+    "en": "HS classification API (cross-border e-commerce)",
+    "ja": "HS分類API (越境EC)"
+   },
+   "url": "https://zonos.com/classify",
+   "what_en": "Classifies product catalogues to HS / national codes for landed-cost and e-commerce checkout; markets to brokers too.",
+   "what_ja": "商品カタログをHS・各国コードに分類し、越境ECの関税込み価格計算に使う。通関業者向けにも提供。",
+   "they_beat_us": [
+    {
+     "en": "Many countries and national codes",
+     "ja": "多数の国と各国コードに対応"
+    },
+    {
+     "en": "API built for high-volume catalogues",
+     "ja": "大量カタログ向けAPI"
+    }
+   ],
+   "we_beat_them": [
+    {
+     "en": "Reads the actual invoice photo, line by line",
+     "ja": "実際のインボイス写真を明細ごとに読む"
+    },
+    {
+     "en": "Valuation and approval memory, not only codes",
+     "ja": "コードだけでなく課税価格と承認の記憶"
+    }
+   ],
+   "source_ids": [
+    "zonos",
+    "global_scan"
+   ],
+   "verified": true
+  },
+  {
+   "id": "avalara",
+   "name": "Avalara Tariff Code Classification",
+   "country": "US",
+   "kind": {
+    "en": "Tax and classification suite (large vendor)",
+    "ja": "税務・分類スイート (大手)"
+   },
+   "url": "https://www.avalara.com/us/en/products/tariff-code-classification.html",
+   "what_en": "AI plus human experts assign HS / HTS / Schedule B codes for 180+ countries; a premium tier adds rationale for audits; ties into AvaTax Cross-Border duty estimates.",
+   "what_ja": "AIと専門家が180か国以上のHS・HTS・Schedule Bコードを付与。上位プランは監査用の根拠つき。AvaTax Cross-Borderの関税見積と連携。",
+   "they_beat_us": [
+    {
+     "en": "180+ countries and managed service",
+     "ja": "180か国以上と代行サービス"
+    },
+    {
+     "en": "Enterprise tax ecosystem",
+     "ja": "企業向け税務エコシステム"
+    }
+   ],
+   "we_beat_them": [
+    {
+     "en": "Broker workflow on the invoice in front of you",
+     "ja": "目の前のインボイスで動く通関士の作業フロー"
+    },
+    {
+     "en": "Catches costs paid outside the invoice",
+     "ja": "インボイス外の支払いを検出"
+    }
+   ],
+   "source_ids": [
+    "avalara",
+    "global_scan"
+   ],
+   "verified": true
+  },
+  {
+   "id": "gaia",
+   "name": "Gaia Dynamics",
+   "country": "US",
+   "kind": {
+    "en": "AI trade compliance (startup)",
+    "ja": "AI貿易コンプライアンス (スタートアップ)"
+   },
+   "url": "https://www.gaiadynamics.ai/",
+   "what_en": "AI classification and tariff planning for the US plus 28+ countries; $7M seed (Corazon Capital, AI Fund).",
+   "what_ja": "米国と28か国以上のAI分類と関税対策。700万ドルのシード調達 (Corazon Capital、AI Fund)。",
+   "they_beat_us": [
+    {
+     "en": "Funding and US tariff-planning focus",
+     "ja": "資金力と米国関税対策への集中"
+    }
+   ],
+   "we_beat_them": [
+    {
+     "en": "Japan, and the outside-invoice check",
+     "ja": "日本市場とインボイス外の支払いチェック"
+    }
+   ],
+   "source_ids": [
+    "gaia",
+    "global_scan"
+   ],
+   "verified": true
+  },
+  {
+   "id": "amari",
+   "name": "Amari AI",
+   "country": "US",
+   "kind": {
+    "en": "AI agents for customs brokers (startup)",
+    "ja": "通関業者向けAIエージェント (スタートアップ)"
+   },
+   "url": null,
+   "what_en": "AI agents automate customs data entry and interpret changing US trade rules; $4.5M seed (First Round, Pear VC), 2026-02.",
+   "what_ja": "AIエージェントが通関データ入力を自動化し、変化する米国の貿易規則を解釈。2026年2月に450万ドルのシード調達 (First Round、Pear VC)。",
+   "they_beat_us": [
+    {
+     "en": "US broker focus and funding",
+     "ja": "米国の通関業者への集中と資金力"
+    }
+   ],
+   "we_beat_them": [
+    {
+     "en": "Checks the declaration, not only types it faster",
+     "ja": "入力を速くするだけでなく申告を確認"
+    },
+    {
+     "en": "Japan market",
+     "ja": "日本市場"
+    }
+   ],
+   "source_ids": [
+    "amari",
+    "global_scan"
+   ],
+   "verified": true
+  }
+ ],
+ "matrix": {
+  "note": {
+   "en": "0 = no public claim, 1 = partial or in development, 2 = core feature. Our judgement from the sources, 2026-12-12.",
+   "ja": "0 = 公開情報に記載なし、1 = 一部・開発中、2 = 主要機能。出典に基づく当チームの判断 (2026-12-12)。"
+  },
+  "criteria": [
+   {
+    "id": "reads_invoice",
+    "en": "Reads the invoice photo / PDF",
+    "ja": "インボイス写真・PDFを読む"
+   },
+   {
+    "id": "hs_suggest",
+    "en": "Suggests HS codes",
+    "ja": "HSコードを提案"
+   },
+   {
+    "id": "national_codes",
+    "en": "National codes and duty rates",
+    "ja": "各国コードと税率"
+   },
+   {
+    "id": "approval_memory",
+    "en": "Remembers approvals (who, when)",
+    "ja": "承認を記憶 (誰が・いつ)"
+   },
+   {
+    "id": "outside_invoice",
+    "en": "Checks costs paid outside the invoice",
+    "ja": "インボイス外の支払いを確認"
+   },
+   {
+    "id": "two_readers",
+    "en": "Independent second reader",
+    "ja": "独立した2つ目の読み取り"
+   },
+   {
+    "id": "filing",
+    "en": "Files to the customs system",
+    "ja": "税関システムへ申告"
+   },
+   {
+    "id": "japan",
+    "en": "Japan market, Japanese UI",
+    "ja": "日本市場・日本語UI"
+   },
+   {
+    "id": "global",
+    "en": "Many countries",
+    "ja": "多数の国に対応"
+   }
+  ],
+  "rows": [
+   {
+    "competitor_id": "jizen",
+    "name": "Jizen 事前",
+    "scores": {
+     "reads_invoice": 2,
+     "hs_suggest": 2,
+     "national_codes": 0,
+     "approval_memory": 2,
+     "outside_invoice": 2,
+     "two_readers": 2,
+     "filing": 0,
+     "japan": 2,
+     "global": 1
+    }
+   },
+   {
+    "competitor_id": "nec",
+    "name": "NEC AI税番判定サポート",
+    "scores": {
+     "reads_invoice": 2,
+     "hs_suggest": 2,
+     "national_codes": 2,
+     "approval_memory": 1,
+     "outside_invoice": 0,
+     "two_readers": 0,
+     "filing": 1,
+     "japan": 2,
+     "global": 0
+    }
+   },
+   {
+    "competitor_id": "shippio",
+    "name": "Shippio Clear",
+    "scores": {
+     "reads_invoice": 2,
+     "hs_suggest": 1,
+     "national_codes": 1,
+     "approval_memory": 1,
+     "outside_invoice": 0,
+     "two_readers": 0,
+     "filing": 1,
+     "japan": 2,
+     "global": 0
+    }
+   },
+   {
+    "competitor_id": "digicust",
+    "name": "Digicust",
+    "scores": {
+     "reads_invoice": 2,
+     "hs_suggest": 2,
+     "national_codes": 2,
+     "approval_memory": 1,
+     "outside_invoice": 0,
+     "two_readers": 0,
+     "filing": 2,
+     "japan": 0,
+     "global": 1
+    }
+   },
+   {
+    "competitor_id": "zonos",
+    "name": "Zonos Classify",
+    "scores": {
+     "reads_invoice": 0,
+     "hs_suggest": 2,
+     "national_codes": 2,
+     "approval_memory": 0,
+     "outside_invoice": 0,
+     "two_readers": 0,
+     "filing": 0,
+     "japan": 0,
+     "global": 2
+    }
+   },
+   {
+    "competitor_id": "avalara",
+    "name": "Avalara",
+    "scores": {
+     "reads_invoice": 0,
+     "hs_suggest": 2,
+     "national_codes": 2,
+     "approval_memory": 1,
+     "outside_invoice": 0,
+     "two_readers": 0,
+     "filing": 0,
+     "japan": 1,
+     "global": 2
+    }
+   },
+   {
+    "competitor_id": "gaia",
+    "name": "Gaia Dynamics",
+    "scores": {
+     "reads_invoice": 1,
+     "hs_suggest": 2,
+     "national_codes": 2,
+     "approval_memory": 0,
+     "outside_invoice": 0,
+     "two_readers": 0,
+     "filing": 0,
+     "japan": 0,
+     "global": 2
+    }
+   },
+   {
+    "competitor_id": "amari",
+    "name": "Amari AI",
+    "scores": {
+     "reads_invoice": 2,
+     "hs_suggest": 1,
+     "national_codes": 1,
+     "approval_memory": 0,
+     "outside_invoice": 0,
+     "two_readers": 0,
+     "filing": 1,
+     "japan": 0,
+     "global": 0
+    }
+   }
+  ]
+ }
+}

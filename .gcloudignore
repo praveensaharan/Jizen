@@ -1,0 +1,10 @@
+# Allowlist: upload only what the image needs (the Dockerfile copies itsumono/ and jizen/).
+/*
+!/Dockerfile
+!/.dockerignore
+!/requirements.txt
+!/itsumono/
+!/jizen/
+__pycache__/
+.env
+.env.*

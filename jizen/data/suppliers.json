@@ -1,0 +1,5 @@
+[
+  {"id": "hanoi_craft", "name": "Hanoi Craft Ceramics JSC", "country": "VN", "city": "Hanoi", "buyers": ["kirari"]},
+  {"id": "shenzhen_brightway", "name": "Shenzhen Brightway Electronics Co., Ltd.", "country": "CN", "city": "Shenzhen", "buyers": ["minami"]},
+  {"id": "ningbo_evergreen", "name": "Ningbo Evergreen Housewares Co., Ltd.", "country": "CN", "city": "Ningbo", "buyers": ["kirari", "aoba"]}
+]

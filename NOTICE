@@ -1,0 +1,28 @@
+Jizen: third-party material
+
+This repository includes, or is derived from, the following third-party material.
+
+1. Harmonized System nomenclature (HS2022): jizen/data/hs.csv
+   Source: the "harmonized-system" dataset of the datasets organisation
+   (https://github.com/datasets/harmonized-system, also published at https://datahub.io/core/harmonized-system).
+   Licence: Open Data Commons Public Domain Dedication and License v1.0 (ODC-PDDL-1.0), as stated on the
+   datahub.io dataset page (checked 2026-12-12). The dataset says its data comes from UN Comtrade; the HS
+   nomenclature itself is maintained by the World Customs Organization (WCO).
+   To verify: the licence file in the GitHub repository was not opened, and the WCO / UN Comtrade terms were
+   not reviewed.
+   Derived from it: jizen/data/embeddings/Qwen_Qwen3-Embedding-8B-1024.f32 and .codes.json (embeddings of
+   the HS subheading texts).
+
+2. Lucide icons: jizen/static/vendor/lucide.min.js (lucide v0.468.0)
+   Licence: ISC. https://lucide.dev. The licence header is kept in the file.
+
+3. vis-network: jizen/static/vendor/vis-network.min.js (v9.1.9)
+   (c) 2011-2017 Almende B.V., (c) 2017-2019 visjs contributors.
+   Licence: dual Apache-2.0 / MIT (either may be used). The licence header is kept in the file.
+
+4. Japan tariff schedule extracts: data/hs/codes.csv and data/hs/tariff_rows.csv
+   Built by scripts/build_hs.py from Japan Customs, 実行関税率表 (2026-12-03 edition),
+   https://www.customs.go.jp/tariff/ (see data/hs/README.md). Terms of use: to verify.
+
+Fonts (Noto Sans JP, JetBrains Mono) are loaded from Google Fonts at run time and are not bundled.
+All companies, people and invoices in the data are fictional.

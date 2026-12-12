@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2f45">
+<title>事前 Jizen — 撮影 / Shoot invoice</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: oklch(24.1% 0.026 242); --muted: oklch(50.4% 0.021 246);
+    --paper: oklch(98% 0.009 85); --paper-2: oklch(95.1% 0.016 83); --card: oklch(99.2% 0.005 85);
+    --rule: oklch(89.7% 0.022 83); --rule-strong: oklch(78% 0.02 83);
+    --navy: oklch(24.4% 0.042 245); --navy-2: oklch(30% 0.059 247); --on-navy: oklch(95.3% 0.013 87); --on-navy-soft: oklch(80% 0.026 246);
+    --hanko: oklch(50.1% 0.178 29); --hanko-t: oklch(93.7% 0.025 24);
+    --sel: oklch(46.3% 0.099 252); --sel-t: oklch(94.2% 0.018 251);
+    --ok: oklch(45% 0.11 152); --ok-t: oklch(95.6% 0.03 155); --ok-line: oklch(64% 0.15 150);
+    --warn: oklch(48% 0.11 62); --warn-t: oklch(96.6% 0.05 88);
+    --bad: oklch(46% 0.16 8); --bad-t: oklch(95.3% 0.025 8); --bad-line: oklch(57% 0.19 10);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100dvh; display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  svg.lucide { width: 1.1em; height: 1.1em; stroke-width: 2; flex: none; vertical-align: -0.18em; }
+  header { background: var(--navy); color: var(--on-navy); padding: calc(12px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; gap: 12px; }
+  header .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; font-weight: 700; font-size: 13px; letter-spacing: 1px;
+    color: var(--hanko); background: var(--paper); border: 2px solid var(--hanko); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--hanko); transform: rotate(-4deg); }
+  header strong { display: block; font-size: 17px; line-height: 1.1; }
+  header small { display: block; color: var(--on-navy-soft); font-size: 12px; }
+  header a { margin-left: auto; color: var(--on-navy-soft); display: inline-flex; align-items: center; gap: 4px; font-size: 13px; text-decoration: none; white-space: nowrap; flex: none; }
+  header > div { min-width: 0; }
+  header small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  main { padding: 16px 16px 8px; width: 100%; max-width: 520px; margin: 0 auto; flex: 1; }
+  .en { color: var(--muted); font-weight: 400; }
+
+  /* the one big thing on this page: the camera button */
+  .shoot {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: min(46dvh, 300px); border-radius: 22px; background: var(--navy); color: var(--on-navy);
+    font-size: 24px; font-weight: 700; cursor: pointer; text-align: center; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 14px 30px oklch(24% 0.04 245 / 0.28); transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+    animation: rise .6s var(--ease) both;
+  }
+  .shoot:active { transform: scale(.985); box-shadow: 0 6px 16px oklch(24% 0.04 245 / 0.25); }
+  .shoot .lens { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: oklch(100% 0 0 / 0.08); border: 2px solid oklch(100% 0 0 / 0.18); margin-bottom: 8px; position: relative; }
+  .shoot .lens::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid oklch(100% 0 0 / 0.25); animation: halo 2.2s ease-out infinite; }
+  .shoot .lens svg.lucide { width: 44px; height: 44px; stroke-width: 1.8; }
+  .shoot .en { color: var(--on-navy-soft); font-size: 15px; font-weight: 500; }
+  .shoot .corners { position: absolute; inset: 14px; pointer-events: none; opacity: .5;
+    background:
+      linear-gradient(currentColor, currentColor) top left / 22px 2px no-repeat, linear-gradient(currentColor, currentColor) top left / 2px 22px no-repeat,
+      linear-gradient(currentColor, currentColor) top right / 22px 2px no-repeat, linear-gradient(currentColor, currentColor) top right / 2px 22px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom left / 22px 2px no-repeat, linear-gradient(currentColor, currentColor) bottom left / 2px 22px no-repeat,
+      linear-gradient(currentColor, currentColor) bottom right / 22px 2px no-repeat, linear-gradient(currentColor, currentColor) bottom right / 2px 22px no-repeat; }
+  body.busy .shoot { min-height: 0; padding: 14px; flex-direction: row; font-size: 17px; gap: 10px; animation: none; }
+  body.busy .shoot .lens { width: 40px; height: 40px; margin: 0; }
+  body.busy .shoot .lens svg.lucide { width: 22px; height: 22px; }
+  body.busy .shoot .lens::after, body.busy .shoot .corners { display: none; }
+  @keyframes halo { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.25); opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .field { display: flex; align-items: center; gap: 6px; margin: 16px 0 6px; font-weight: 700; font-size: 14px; }
+  select { width: 100%; font: inherit; padding: 12px; border-radius: 12px; border: 1.5px solid var(--rule-strong); background: var(--card); color: var(--ink); }
+  .pickers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; }
+  .pickers select { font-size: 15px; padding: 11px 10px; }
+  select.need { border-color: var(--bad-line); box-shadow: 0 0 0 3px var(--bad-t); }
+  .tip { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+  /* preview with a scanning beam while the two readers work */
+  .preview { position: relative; margin-top: 16px; border-radius: 14px; overflow: hidden; background: var(--navy); animation: rise .5s var(--ease) both; }
+  .preview img { display: block; width: 100%; max-height: 300px; object-fit: contain; }
+  .preview .beam { position: absolute; left: 0; right: 0; top: 0; height: 70px; transform: translateY(-70px);
+    background: linear-gradient(180deg, transparent, oklch(75% 0.12 225 / 0.28) 80%, oklch(88% 0.12 215 / 0.95) 97%, transparent);
+    animation: beam 1.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .preview.done .beam, .preview.halt .beam { display: none; }
+  .preview .stamp { position: absolute; right: 12px; bottom: 12px; display: none; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: var(--ok); color: #fff; font-weight: 700; font-size: 13px; }
+  .preview.done .stamp { display: inline-flex; animation: rise .4s var(--ease) both; }
+  @keyframes beam { to { transform: translateY(320px); } }
+
+  .status { margin-top: 14px; background: var(--card); border-radius: 16px; padding: 16px; text-align: center; border: 1px solid var(--rule); animation: rise .45s var(--ease) both; }
+  .status h2 { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 4px; font-size: 19px; }
+  .status .secs { font: 600 30px "JetBrains Mono", ui-monospace, monospace; color: var(--sel); margin: 6px 0; }
+  .status.err { border-color: var(--bad-line); background: var(--bad-t); }
+  .status.err h2 { color: var(--bad); }
+  .status.ok { border-color: var(--ok-line); background: var(--ok-t); }
+  .status.ok h2 { color: var(--ok); }
+  .status .check { width: 46px; height: 46px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; margin: 0 auto 8px; animation: pop .45s var(--ease) both; }
+  .status .check svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .status .check path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .45s var(--ease) .15s forwards; }
+  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .spinner { width: 40px; height: 40px; border: 4px solid var(--sel-t); border-top-color: var(--sel); border-radius: 50%; margin: 0 auto 10px; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 14px; border-radius: 12px; border: 1.5px solid var(--navy); background: var(--card); color: var(--navy); font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn:active { transform: scale(.99); }
+  .btn.primary { background: var(--navy); color: var(--on-navy); }
+  .chips { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+  .chip svg.lucide { width: 14px; height: 14px; }
+  .chip.green { background: var(--card); color: var(--ok); } .chip.amber { background: var(--warn-t); color: var(--warn); }
+  .chip.red { background: var(--bad-t); color: var(--bad); } .chip.flag { background: var(--hanko-t); color: var(--hanko); }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  #ptrace, .ptrace-done { margin-top: 12px; text-align: left; }
+  .ptrace-done summary { cursor: pointer; font-weight: 700; margin-top: 12px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+    .preview .beam { display: none; }
+    .status .check path { stroke-dashoffset: 0; }
+  }
+</style>
+<link rel="stylesheet" href="/static/trace.css">
+<script src="/static/vendor/lucide.min.js" defer></script>
+</head>
+<body>
+<header>
+  <span class="mark" aria-hidden="true">事前</span>
+  <div><strong>Jizen</strong><small>インボイスを撮影 / Photograph the invoice</small></div>
+  <a href="/app"><i data-lucide="scan-search"></i>審査 / Review</a>
+</header>
+<main>
+  <label class="shoot" id="shoot">
+    <i class="corners" aria-hidden="true"></i>
+    <span class="lens"><i data-lucide="camera"></i></span>
+    <span>撮影する</span>
+    <span class="en">Take a photo of the invoice</span>
+    <input type="file" id="file" accept="image/*" capture="environment" hidden>
+  </label>
+  <p class="tip"><i data-lucide="info"></i><span>インボイス全体が入るように、まっすぐ撮影してください / Fit the whole invoice in the frame, straight on.</span></p>
+
+  <div class="pickers">
+    <div>
+      <label class="field" for="country"><i data-lucide="globe"></i>申告国 <span class="en">/ Country</span></label>
+      <select id="country"><option value="">日本 / Japan</option></select>
+    </div>
+    <div>
+      <label class="field" for="importer"><i data-lucide="building-2"></i>輸入者 <span class="en">/ Importer</span></label>
+      <select id="importer">
+        <option value="">自動判定 / Auto-detect</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="preview" id="preview" hidden><img id="preview-img" alt="preview"><i class="beam" aria-hidden="true"></i><span class="stamp"><i data-lucide="check"></i>読み取り完了 / Read</span></div>
+  <div class="status" id="status" hidden></div>
+</main>
+<footer>すべて架空のデータです / All names are fictional</footer>
+<script src="/static/trace.js"></script>
+<script src="/static/upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+[
+  {"id": "INV-HC-1207", "title": "demo 1: the judge adds one item", "importer_id": "kirari", "supplier_id": "hanoi_craft",
+   "date": "2026-12-05", "incoterms": "FOB Haiphong", "currency": "USD", "origin": "Vietnam",
+   "lines": [
+     {"desc": "Stoneware mug 350ml", "qty": 400, "unit": "pcs", "unit_price": 1.10, "amount": 440.00, "hs": "6912.00"},
+     {"desc": "Porcelain dinner plate 25cm", "qty": 200, "unit": "pcs", "unit_price": 2.40, "amount": 480.00, "hs": "6911.10"},
+     {"desc": "Bamboo cutting board 30cm", "qty": 150, "unit": "pcs", "unit_price": 3.20, "amount": 480.00, "hs": "4419.11"},
+     {"desc": "Glass tumbler 300ml", "qty": 300, "unit": "pcs", "unit_price": 0.85, "amount": 255.00, "hs": "7013.37"}
+   ],
+   "blank_rows": 2, "print_total": false},
+  {"id": "INV-HC-1214", "title": "demo 2: next shipment, same words", "importer_id": "kirari", "supplier_id": "hanoi_craft",
+   "date": "2026-12-12", "incoterms": "FOB Haiphong", "currency": "USD", "origin": "Vietnam",
+   "lines": [
+     {"desc": "Stoneware mug 350ml", "qty": 200, "unit": "pcs", "unit_price": 1.10, "amount": 220.00, "hs": "6912.00"},
+     {"desc": "Glass tumbler 300ml", "qty": 300, "unit": "pcs", "unit_price": 0.85, "amount": 255.00, "hs": "7013.37"}
+   ],
+   "blank_rows": 2, "print_total": false},
+  {"id": "INV-SB-0388", "title": "demo 3: the 84% (cost outside the invoice)", "importer_id": "minami", "supplier_id": "shenzhen_brightway",
+   "date": "2026-12-08", "incoterms": "FOB Shenzhen", "currency": "USD", "origin": "China",
+   "lines": [
+     {"desc": "USB-C cable 1m", "qty": 5000, "unit": "pcs", "unit_price": 0.62, "amount": 3100.00, "hs": "8544.42"},
+     {"desc": "AC adapter 65W", "qty": 1000, "unit": "pcs", "unit_price": 7.80, "amount": 7800.00, "hs": "8504.40"},
+     {"desc": "Li-ion battery pack 3.7V 2000mAh", "qty": 2000, "unit": "pcs", "unit_price": 2.95, "amount": 5900.00, "hs": "8507.60"},
+     {"desc": "LED module 12V", "qty": 1500, "unit": "pcs", "unit_price": 1.40, "amount": 2100.00, "hs": "9405.42"}
+   ],
+   "blank_rows": 0, "print_total": true, "total": 18900.00}
+]

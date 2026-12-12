@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>申告履歴 / Declaration history · Jizen 事前</title>
+<meta name="description" content="Past import declarations checked by Jizen: totals by month, quarter and year, payments outside the invoice caught, and exports for reports.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="theme-color" content="#14212b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+<header class="dnav no-print">
+  <div class="dwrap dnav-row">
+    <a class="wordmark" href="/" aria-label="Jizen home"><span class="seal">事前</span><span>Jizen</span></a>
+    <nav class="dnav-links" aria-label="Main">
+      <a href="/"><i data-lucide="house"></i><span>ホーム<small>Home</small></span></a>
+      <a href="/app"><i data-lucide="scan-search"></i><span>審査<small>Review</small></span></a>
+      <a href="/dashboard" aria-current="page"><i data-lucide="layout-dashboard"></i><span>履歴<small>Dashboard</small></span></a>
+      <a href="/architecture"><i data-lucide="network"></i><span>仕組み<small>Architecture</small></span></a>
+      <a href="/market"><i data-lucide="telescope"></i><span>市場<small>Market</small></span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="dwrap" id="main">
+  <section class="dhead no-print">
+    <div>
+      <p class="eyebrow"><i data-lucide="calendar-range"></i><span id="period-label">2026</span></p>
+      <h1>申告履歴 <span class="h1-en">Declaration history</span></h1>
+      <p class="sub">確認済みの申告をまとめて管理し、月・四半期・年ごとに集計・書き出し。<span class="en">Every checked declaration in one place: totals by month, quarter and year, ready to export.</span></p>
+    </div>
+    <p class="source" id="source-note"><i data-lucide="info"></i><span>読み込み中 / Loading…</span></p>
+  </section>
+
+  <!-- one filter row above everything it scopes -->
+  <section class="filters no-print" aria-label="Filters">
+    <label class="field">
+      <span class="field-label">年 / Year</span>
+      <select id="f-year"></select>
+    </label>
+    <div class="field">
+      <span class="field-label">期間 / Period</span>
+      <div class="seg" role="radiogroup" aria-label="Quarter" id="f-quarter">
+        <button type="button" role="radio" data-q="" aria-checked="true">通年<small>Year</small></button>
+        <button type="button" role="radio" data-q="1" aria-checked="false">Q1</button>
+        <button type="button" role="radio" data-q="2" aria-checked="false">Q2</button>
+        <button type="button" role="radio" data-q="3" aria-checked="false">Q3</button>
+        <button type="button" role="radio" data-q="4" aria-checked="false">Q4</button>
+      </div>
+    </div>
+    <div class="field month-field" id="month-chip-wrap" hidden>
+      <span class="field-label">月 / Month</span>
+      <button type="button" class="chip" id="month-chip"><span id="month-chip-text"></span><i data-lucide="x"></i></button>
+    </div>
+    <label class="field">
+      <span class="field-label">輸入者 / Importer</span>
+      <select id="f-importer"><option value="">全輸入者 / All importers</option></select>
+    </label>
+    <div class="field">
+      <span class="field-label">状態 / Status</span>
+      <div class="seg" role="radiogroup" aria-label="Status" id="f-status">
+        <button type="button" role="radio" data-s="all" aria-checked="true">すべて<small>All</small></button>
+        <button type="button" role="radio" data-s="confirmed" aria-checked="false">確定<small>Confirmed</small></button>
+        <button type="button" role="radio" data-s="draft" aria-checked="false">下書き<small>Draft</small></button>
+      </div>
+    </div>
+    <label class="field grow">
+      <span class="field-label">検索 / Search</span>
+      <span class="search"><i data-lucide="search"></i><input id="f-q" type="search" placeholder="インボイス番号・仕入先・品名 / invoice, supplier, item" autocomplete="off"></span>
+    </label>
+  </section>
+
+  <div class="frame" id="frame">
+    <!-- KPI tiles: the hero is the money customs would have found -->
+    <section class="kpis" aria-label="Key figures">
+      <article class="tile hero-tile">
+        <p class="tile-label"><i data-lucide="shield-alert"></i>インボイス外の支払いを指摘<small>Payments outside the invoice caught</small></p>
+        <p class="tile-value hero-value" data-k="outside_invoice_flagged_jpy" data-fmt="yen">¥0</p>
+        <p class="tile-sub"><span data-k="addon_jpy" data-fmt="yen">¥0</span> を課税価格に加算 <small>added to the taxable value</small></p>
+      </article>
+      <article class="tile">
+        <p class="tile-label"><i data-lucide="receipt"></i>申告<small>Declarations</small></p>
+        <p class="tile-value" data-k="declarations" data-fmt="int">0</p>
+        <p class="tile-sub"><span data-k="confirmed" data-fmt="int">0</span> 確定 · <span data-k="drafts" data-fmt="int">0</span> 下書き</p>
+      </article>
+      <article class="tile">
+        <p class="tile-label"><i data-lucide="banknote"></i>課税価格<small>Taxable value</small></p>
+        <p class="tile-value" data-k="taxable_jpy" data-fmt="yenc">¥0</p>
+        <p class="tile-sub">商品 <span data-k="goods_value_jpy" data-fmt="yenc">¥0</span> <small>goods</small></p>
+      </article>
+      <article class="tile">
+        <p class="tile-label"><i data-lucide="gauge"></i>自動で通過<small>Passed without a question</small></p>
+        <p class="tile-value" data-k="auto_rate" data-fmt="pct">0%</p>
+        <p class="tile-sub"><span data-k="lines" data-fmt="int">0</span> 行 <small>lines</small></p>
+      </article>
+      <article class="tile">
+        <p class="tile-label"><i data-lucide="circle-help"></i>質問<small>Questions asked</small></p>
+        <p class="tile-value" data-k="questions" data-fmt="int">0</p>
+        <p class="tile-sub">行と書類 <small>lines + document checks</small></p>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card span-2" aria-labelledby="c-month-t">
+        <header class="card-head">
+          <div>
+            <h2 id="c-month-t"><i data-lucide="chart-column"></i>月別の課税価格 <small>Taxable value by month</small></h2>
+            <p class="card-sub">棒をクリックで月を絞り込み / Click a bar to drill into that month</p>
+          </div>
+          <div class="card-tools">
+            <ul class="legend" aria-label="Legend">
+              <li><span class="key key-1"></span>商品価格 <small>Goods</small></li>
+              <li><span class="key key-2"></span>インボイス外の加算 <small>Added outside-invoice</small></li>
+            </ul>
+            <button type="button" class="icon-btn" data-table-toggle="month" aria-pressed="false" title="表で見る / View as table"><i data-lucide="table-2"></i></button>
+          </div>
+        </header>
+        <div class="chart" id="ch-month" role="img" aria-label="Monthly taxable value"></div>
+        <div class="chart-table" id="tb-month" hidden></div>
+      </article>
+
+      <article class="card" aria-labelledby="c-rate-t">
+        <header class="card-head">
+          <div>
+            <h2 id="c-rate-t"><i data-lucide="gauge"></i>自動通過率 <small>Auto-pass rate</small></h2>
+            <p class="card-sub">承認履歴が増えるほど質問が減る / The more the graph remembers, the fewer questions</p>
+          </div>
+          <button type="button" class="icon-btn" data-table-toggle="rate" aria-pressed="false" title="表で見る / View as table"><i data-lucide="table-2"></i></button>
+        </header>
+        <div class="chart" id="ch-rate" role="img" aria-label="Auto-pass rate by month"></div>
+        <div class="chart-table" id="tb-rate" hidden></div>
+      </article>
+
+      <article class="card" aria-labelledby="c-imp-t">
+        <header class="card-head"><div><h2 id="c-imp-t"><i data-lucide="building-2"></i>輸入者別 <small>By importer</small></h2><p class="card-sub">課税価格 / Taxable value</p></div></header>
+        <div class="chart" id="ch-importer"></div>
+      </article>
+
+      <article class="card" aria-labelledby="c-ch-t">
+        <header class="card-head"><div><h2 id="c-ch-t"><i data-lucide="layers"></i>HS類別 上位 <small>Top HS chapters</small></h2><p class="card-sub">商品価格 / Goods value</p></div></header>
+        <div class="chart" id="ch-chapter"></div>
+      </article>
+
+      <article class="card" aria-labelledby="c-br-t">
+        <header class="card-head"><div><h2 id="c-br-t"><i data-lucide="user-round"></i>通関士別 <small>By broker</small></h2><p class="card-sub">承認した行 / Lines approved</p></div></header>
+        <div class="chart" id="ch-broker"></div>
+      </article>
+    </section>
+
+    <section class="card table-card" aria-labelledby="t-decl">
+      <header class="card-head">
+        <div>
+          <h2 id="t-decl"><i data-lucide="list"></i>申告一覧 <small>Declarations</small></h2>
+          <p class="card-sub" id="table-count">—</p>
+        </div>
+        <div class="export no-print" aria-label="Export this period">
+          <span class="export-label"><i data-lucide="file-down"></i>この期間を書き出す <small>Export this period</small></span>
+          <a class="btn" id="x-csv" href="#" download><i data-lucide="file-spreadsheet"></i>CSV<small>申告ごと</small></a>
+          <a class="btn" id="x-lines" href="#" download><i data-lucide="rows-3"></i>明細CSV<small>Lines</small></a>
+          <a class="btn" id="x-json" href="#" download><i data-lucide="file-json"></i>JSON</a>
+          <button type="button" class="btn btn-primary" id="x-print"><i data-lucide="printer"></i>四半期レポート<small>Report</small></button>
+        </div>
+      </header>
+      <div class="table-scroll">
+        <table class="decl" id="decl-table">
+          <thead>
+            <tr>
+              <th data-sort="received_at" aria-sort="descending"><button type="button">日時<small>Date</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="importer_name_ja"><button type="button">輸入者<small>Importer</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="supplier_name" class="hide-sm"><button type="button">仕入先<small>Supplier</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="invoice_no"><button type="button">インボイス<small>Invoice</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="lines" class="num"><button type="button">行<small>Lines</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="auto_ratio" class="hide-sm"><button type="button">自動 / 質問<small>Auto / asked</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="taxable_jpy" class="num"><button type="button">課税価格<small>Taxable</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="outside_invoice_flagged_jpy" class="num"><button type="button">インボイス外<small>Outside invoice</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="broker" class="hide-sm"><button type="button">通関士<small>Broker</small><i data-lucide="arrow-up-down"></i></button></th>
+              <th data-sort="status"><button type="button">状態<small>Status</small><i data-lucide="arrow-up-down"></i></button></th>
+            </tr>
+          </thead>
+          <tbody id="decl-body"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden>
+          <i data-lucide="inbox"></i>
+          <p>この条件の申告はありません<small>No declarations match these filters.</small></p>
+        </div>
+      </div>
+      <footer class="pager no-print" id="pager">
+        <button type="button" class="icon-btn" id="pg-prev" aria-label="Previous page"><i data-lucide="chevron-left"></i></button>
+        <span id="pg-text">1 / 1</span>
+        <button type="button" class="icon-btn" id="pg-next" aria-label="Next page"><i data-lucide="chevron-right"></i></button>
+      </footer>
+    </section>
+  </div>
+</main>
+
+<div class="tooltip" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- printable report, built from the current filters when 四半期レポート is pressed -->
+<section id="print-report" class="print-only" aria-hidden="true"></section>
+
+<footer class="dfoot no-print">
+  <div class="dwrap"><span class="seal small">事前</span> Jizen · すべて架空の会社です / All companies are fictional · 過去の履歴はデモ用の合成データを含みます / Past history includes synthetic demo data.</div>
+</footer>
+
+<script src="/static/vendor/lucide.min.js"></script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

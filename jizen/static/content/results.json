@@ -1,0 +1,192 @@
+{
+ "generated_at": "2026-12-12T14:28:03+09:00",
+ "mode": "live",
+ "readers": [
+  "Qwen/Qwen3.8-27B",
+  "nvidia/Nemotron-3.5-Super-VL"
+ ],
+ "headline": {
+  "documents": 117,
+  "lines": 338,
+  "false_greens": 0,
+  "wrong_values": 0,
+  "number_accuracy": 0.976,
+  "line_recall": 0.964,
+  "flags_expected": 110,
+  "flags_caught": 110,
+  "questions_per_declaration": 3.57,
+  "median_read_s": 6.1,
+  "p90_read_s": 11.2
+ },
+ "groups": [
+  {
+   "id": "generated_clean",
+   "label_en": "Jizen-layout invoices, clean",
+   "label_ja": "Jizen形式インボイス (鮮明)",
+   "documents": 31,
+   "lines": 89,
+   "line_recall": 1.0,
+   "qty_acc": 1.0,
+   "price_acc": 1.0,
+   "amount_acc": 1.0,
+   "green": 59,
+   "amber": 28,
+   "red": 2,
+   "false_greens": 0,
+   "wrong_values": 0,
+   "questions_per_declaration": 2.0
+  },
+  {
+   "id": "generated_photo",
+   "label_en": "Jizen-layout invoices, photo damage",
+   "label_ja": "Jizen形式インボイス (撮影劣化)",
+   "documents": 24,
+   "lines": 84,
+   "line_recall": 1.0,
+   "qty_acc": 1.0,
+   "price_acc": 1.0,
+   "amount_acc": 1.0,
+   "green": 70,
+   "amber": 13,
+   "red": 1,
+   "false_greens": 0,
+   "wrong_values": 0,
+   "questions_per_declaration": 2.08
+  },
+  {
+   "id": "wrong_or_no_document",
+   "label_en": "Wrong document or no document",
+   "label_ja": "インボイス以外・書類なし",
+   "documents": 7,
+   "lines": 0,
+   "line_recall": null,
+   "qty_acc": null,
+   "price_acc": null,
+   "amount_acc": null,
+   "green": 0,
+   "amber": 0,
+   "red": 6,
+   "false_greens": 0,
+   "wrong_values": 0,
+   "questions_per_declaration": 3.5
+  },
+  {
+   "id": "ipp_benchmark",
+   "label_en": "Public benchmark invoices (synthetic handwriting)",
+   "label_ja": "公開ベンチマーク (手書き風)",
+   "documents": 15,
+   "lines": 51,
+   "line_recall": 0.922,
+   "qty_acc": 1.0,
+   "price_acc": 0.979,
+   "amount_acc": 1.0,
+   "green": 0,
+   "amber": 46,
+   "red": 1,
+   "false_greens": 0,
+   "wrong_values": 0,
+   "questions_per_declaration": 5.07
+  },
+  {
+   "id": "real_modern",
+   "label_en": "Real photos: TW/IN/PT/US-CN invoices",
+   "label_ja": "実写: 台湾・インド・ポルトガル・米中",
+   "documents": 18,
+   "lines": 41,
+   "line_recall": 0.976,
+   "qty_acc": 1.0,
+   "price_acc": 0.885,
+   "amount_acc": 0.889,
+   "green": 0,
+   "amber": 16,
+   "red": 25,
+   "false_greens": 0,
+   "wrong_values": 0,
+   "questions_per_declaration": 4.0
+  },
+  {
+   "id": "real_stress",
+   "label_en": "Real photos: JP slips, 1857–1918 bills",
+   "label_ja": "実写: 日本の伝票・19世紀の請求書",
+   "documents": 11,
+   "lines": 44,
+   "line_recall": 0.841,
+   "qty_acc": 0.68,
+   "price_acc": 0.909,
+   "amount_acc": 0.762,
+   "green": 0,
+   "amber": 0,
+   "red": 76,
+   "false_greens": 0,
+   "wrong_values": 0,
+   "questions_per_declaration": 9.9
+  },
+  {
+   "id": "user_data",
+   "label_en": "Your invoices",
+   "label_ja": "お客様のインボイス",
+   "documents": 11,
+   "lines": 29,
+   "line_recall": 1.0,
+   "qty_acc": 1.0,
+   "price_acc": 1.0,
+   "amount_acc": 1.0,
+   "green": 20,
+   "amber": 8,
+   "red": 1,
+   "false_greens": 0,
+   "wrong_values": 0,
+   "questions_per_declaration": 2.4
+  }
+ ],
+ "models": [
+  {
+   "id": "reader_a",
+   "model": "Qwen/Qwen3.8-27B",
+   "role_en": "Reader A: transcribes the invoice photo",
+   "role_ja": "読み取りA: インボイス写真を書き起こす",
+   "why_en": "A vision-language model that reads printed and handwritten Latin, Chinese and Japanese text, and the faster of the two readers. It is from a different model family than Reader B, so the two make different mistakes.",
+   "why_ja": "印刷・手書きの英字・中国語・日本語を読める視覚言語モデルで、2つの読み取りのうち速い方。読み取りBとは別系統のモデルなので、間違え方が重ならない。",
+   "measured": {
+    "numbers_correct": 0.976,
+    "median_read_s": 3.2
+   }
+  },
+  {
+   "id": "reader_b",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "role_en": "Reader B: reads the same photo independently",
+   "role_ja": "読み取りB: 同じ写真を独立して読む",
+   "why_en": "A second vision model from another vendor (NVIDIA), which never sees Reader A's answer. Jizen only turns a line green when both readers give the same words and numbers, so a misreading by one model becomes a question instead of a silent error.",
+   "why_ja": "別のベンダー (NVIDIA) の視覚モデルで、読み取りAの答えを見ない。両方が同じ品名と数字を返した行だけを緑にするので、片方の読み間違いは黙って通らず質問になる。",
+   "measured": {
+    "numbers_correct": 0.976,
+    "median_read_s": 8.0,
+    "lines_read_by_both": 296,
+    "disagreements": 32,
+    "disagreements_that_were_real_misreads": 32,
+    "lines_where_both_agreed_on_wrong_numbers": 0
+   }
+  },
+  {
+   "id": "embed",
+   "model": "Qwen/Qwen3-Embedding-8B",
+   "role_en": "HS search: finds candidate subheadings",
+   "role_ja": "HS検索: 候補となるHS小項目を探す",
+   "why_en": "A multilingual, instruction-aware embedding model: an English, Japanese or Chinese description lands near the right HS2022 text. At 1024 dimensions all 5,613 subheadings fit in Neo4j's native vector index, next to the approval history.",
+   "why_ja": "多言語・指示対応の埋め込みモデルで、英語・日本語・中国語の品名が正しいHS2022の記述の近くに来る。1024次元で5,613の小項目すべてがNeo4jのベクトル索引に入り、承認履歴と同じグラフで検索できる。"
+  },
+  {
+   "id": "pick",
+   "model": "openai/gpt-oss-120b",
+   "role_en": "Classifier: proposes a code and the one question to ask",
+   "role_ja": "分類の提案: 候補コードと確認すべき1つの質問",
+   "why_en": "An open-weight reasoning model. It names likely headings and chooses only among candidates from the HS tree, applying the General Interpretative Rules, and must state the one fact the broker has to confirm (e.g. 'corrugated paperboard?' for a shipping carton). Its pick is never green on its own.",
+   "why_ja": "オープンウェイトの推論モデル。候補の項を挙げ、HSツリーの候補の中からだけ通則に沿って選び、通関士が確かめるべき1つの事実 (例: 段ボール製か) を必ず示す。AIの選択だけで緑になることはない。"
+  }
+ ],
+ "how_en": "Each photo is read by both models and run through the real pipeline with a fresh in-memory copy of the approval history; results are compared with an answer key written from the paper.",
+ "how_ja": "各写真を2つのモデルで読み取り、承認履歴のコピーを使って実際の処理に通し、紙から作成した正解と比較しました。",
+ "truth_note_en": "Answer keys for real photos were transcribed from the images by an AI assistant and spot-checked by arithmetic, not verified by a person; the benchmark's own key was used where it exists.",
+ "truth_note_ja": "実写の正解はAIが画像から書き起こし、計算で照合したもので、人による検証はしていません (ベンチマークは公式の正解を使用)。"
+}

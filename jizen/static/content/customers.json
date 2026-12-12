@@ -1,0 +1,258 @@
+{
+ "updated": "2026-12-12",
+ "note": {
+  "en": "Scores (1–5) are our judgement from the sources, not survey data. Sizes are in different units, so the chart uses reach as the bubble size.",
+  "ja": "スコア (1〜5) は出典に基づく当チームの判断で、調査データではありません。規模は単位が異なるため、図の円の大きさには到達しやすさを使います。"
+ },
+ "sources": [
+  {
+   "id": "brokers_jp",
+   "title": "Japan Customs: 通関業者の現況 (988 firms, 2,042 offices, 2025-04-01)",
+   "url": "https://www.customs.go.jp/tetsuzuki/c-answer/sonota/9104_jr.htm"
+  },
+  {
+   "id": "staff_jp",
+   "title": "Japan Customs: 通関業従業者数 (通関士 8,372, 2026-04-01)",
+   "url": "https://www.customs.go.jp/tetsuzuki/c-answer/shiken/8101_jr.htm"
+  },
+  {
+   "id": "mof_audit",
+   "title": "MOF 輸入事後調査 令和7事務年度 (3,657 audited, 72.3%, ¥12.7bn; ch.85 30.4%)",
+   "url": "https://www.mof.go.jp/policy/customs_tariff/trade/collection/ka20261111_1.html"
+  },
+  {
+   "id": "jcba",
+   "title": "日本通関業連合会 deck for MLIT (volume 6x, revenue flat, SMEs squeezed)",
+   "url": "https://www.mlit.go.jp/seisakutokatsu/freight/content/001911628.pdf"
+  },
+  {
+   "id": "mof_lowvalue",
+   "title": "MOF 少額輸入貨物 WG (≈190M permits in 2024, ~90% small parcels)",
+   "url": "https://www.mof.go.jp/about_mof/councils/syogakuyunyuwg/syogakuyunyuwg_gijihaihu/20250612/shiryo1.pdf"
+  },
+  {
+   "id": "cbp_brokers",
+   "title": "CBP: 14,454 licensed customs brokers",
+   "url": "https://cbp.gov/trade/programs-administration/customs-brokers/becoming-customs-broker"
+  },
+  {
+   "id": "cbp_stats",
+   "title": "CBP trade statistics FY2025 (465 audits, $235.5M collected)",
+   "url": "https://www.cbp.gov/newsroom/stats/trade"
+  },
+  {
+   "id": "echelon",
+   "title": "Echelon Fitness $2.1M assist settlement, 2026 (law-firm blog)",
+   "url": "https://www.afslaw.com/perspectives/customs-import-compliance-blog/undervalued-and-overexposed-lessons-learned-the-echelon"
+  },
+  {
+   "id": "uk_declarants",
+   "title": "HMRC: customs declarants 2024 (5,650 declarants, 84.6M declarations)",
+   "url": "https://www.gov.uk/government/statistics/customs-declarants-and-declaration-volumes-for-international-trade-in-2024/customs-declarants-and-declaration-volumes-for-international-trade-in-2024-commentary"
+  },
+  {
+   "id": "plans",
+   "title": "Jizen plans (static/plans.json)",
+   "url": "/static/plans.json"
+  }
+ ],
+ "segments": [
+  {
+   "id": "broker_firm",
+   "icon": "building-2",
+   "plan_id": "enterprise",
+   "priority": 1,
+   "name_en": "Licensed broker firm",
+   "name_ja": "通関業者",
+   "who_en": "Firms with several 通関士 who prepare declarations for many importers.",
+   "who_ja": "複数の通関士が多くの輸入者の申告を作成する会社。",
+   "persona_en": "Tanaka, 通関士 at a 20-person broker firm in Yokohama",
+   "persona_ja": "田中さん: 横浜の従業員20名の通関業者で働く通関士",
+   "size": {
+    "value": 988,
+    "unit_en": "firms",
+    "unit_ja": "社",
+    "note_en": "2,042 offices; 8,372 通関士 (2026). Volume up 6x since 2016, revenue flat for 20 years.",
+    "note_ja": "営業所2,042、通関士8,372人 (2026年)。2016年から件数6倍、収入は20年横ばい。",
+    "source_ids": [
+     "brokers_jp",
+     "staff_jp",
+     "jcba"
+    ]
+   },
+   "pain_en": "Six times the volume with the same people; the association calls compliance 危機的.",
+   "pain_ja": "同じ人数で6倍の件数。業界団体はコンプライアンス維持を「危機的」と表現。",
+   "pain_score": 5,
+   "wtp_score": 3,
+   "reach_score": 4,
+   "pricing_en": "Per declaration, or per seat for firms; shared memory across 通関士 is the enterprise hook.",
+   "pricing_ja": "申告ごと、または会社単位の席数課金。通関士間で共有する記憶が企業向けの決め手。"
+  },
+  {
+   "id": "import_team",
+   "icon": "factory",
+   "plan_id": "enterprise",
+   "priority": 2,
+   "name_en": "In-house import team",
+   "name_ja": "輸入部門 (メーカー・商社)",
+   "who_en": "Manufacturers and trading companies whose own staff manage imports and pay the back tax when audits find errors.",
+   "who_ja": "自社で輸入を管理し、事後調査で誤りが見つかれば追徴税を払うメーカー・商社。",
+   "persona_en": "Suzuki, import manager at a mid-size electronics maker (Ch.85, the top audit category)",
+   "persona_ja": "鈴木さん: 中堅電子機器メーカーの輸入担当課長 (事後調査で最多の第85類)",
+   "size": {
+    "value": 3657,
+    "unit_en": "importers audited per year",
+    "unit_ja": "社 (年間の事後調査対象)",
+    "note_en": "72.3% had under-declarations; ¥12.7bn back tax and penalties; electronics, medical and optical are 57% of it.",
+    "note_ja": "72.3%に申告漏れ等。追徴税額約127億円。電気機器・医療用品・光学機器で57%。",
+    "source_ids": [
+     "mof_audit"
+    ]
+   },
+   "pain_en": "Audit exposure: they pay the back tax, and the mould and free-parts payments sit in their own books.",
+   "pain_ja": "事後調査のリスク: 追徴を払うのは輸入者。金型代や無償部品の支払いは自社の帳簿にある。",
+   "pain_score": 5,
+   "wtp_score": 5,
+   "reach_score": 3,
+   "pricing_en": "Annual subscription per importer, plus the accounting link (freee / MoneyForward).",
+   "pricing_ja": "輸入者ごとの年額契約と会計連携 (freee・マネーフォワード)。"
+  },
+  {
+   "id": "self_filer",
+   "icon": "store",
+   "plan_id": "individual",
+   "priority": 3,
+   "name_en": "Small importer filing itself",
+   "name_ja": "自社で申告する小規模輸入者",
+   "who_en": "Small importers (zakka, parts, food) that prepare their own declarations instead of hiring a broker.",
+   "who_ja": "通関業者に頼まず、自分で申告書を作る小さな輸入者 (雑貨・部品・食品など)。",
+   "persona_en": "Sato, owner of a five-person zakka importer buying from Vietnam",
+   "persona_ja": "佐藤さん: ベトナムから仕入れる従業員5名の雑貨輸入会社の社長",
+   "size": {
+    "value": null,
+    "unit_en": "not measured",
+    "unit_ja": "未計測",
+    "note_en": "We found no public count of self-filing importers.",
+    "note_ja": "自社申告の輸入者数の公開統計は見つからず。",
+    "source_ids": []
+   },
+   "pain_en": "No expert on staff; classification and valuation rules are unfamiliar.",
+   "pain_ja": "専門家がいない。分類と課税価格のルールに不慣れ。",
+   "pain_score": 3,
+   "wtp_score": 2,
+   "reach_score": 4,
+   "pricing_en": "Free tier, then pay per declaration (Individual plan).",
+   "pricing_ja": "無料枠のあと申告1件ごとの従量課金 (個人プラン)。"
+  },
+  {
+   "id": "us_broker",
+   "icon": "landmark",
+   "plan_id": null,
+   "priority": 4,
+   "name_en": "US licensed customs broker",
+   "name_ja": "米国の通関業者 (licensed broker)",
+   "who_en": "Licensed brokers filing entries in ACE / ABI; the US values on an FOB basis and audits assists and royalties.",
+   "who_ja": "ACE・ABIで申告する米国の有資格通関業者。米国はFOB基準で、assistやロイヤルティを監査する。",
+   "persona_en": "Maria, licensed broker at a 30-person brokerage in Los Angeles",
+   "persona_ja": "マリアさん: ロサンゼルスの従業員30名の通関会社のlicensed broker",
+   "size": {
+    "value": 14454,
+    "unit_en": "licensed brokers",
+    "unit_ja": "人 (有資格者)",
+    "note_en": "CBP FY2025: 465 audits, $235.5M collected; Echelon Fitness settled $2.1M over undeclared assists (2026).",
+    "note_ja": "CBP 2025会計年度: 監査465件、2億3,550万ドルを徴収。Echelon Fitnessはassist未申告で210万ドルの和解 (2026年)。",
+    "source_ids": [
+     "cbp_brokers",
+     "cbp_stats",
+     "echelon"
+    ]
+   },
+   "pain_en": "Tariff volatility and rising penalties; assists are a known blind spot.",
+   "pain_ja": "関税の急変と罰則の増加。assistは見落とされやすい。",
+   "pain_score": 4,
+   "wtp_score": 4,
+   "reach_score": 2,
+   "pricing_en": "Per entry via broker software; must sell through licensed brokers (CBP H350722).",
+   "pricing_ja": "通関ソフト経由のエントリー課金。CBP H350722により有資格の通関業者経由で販売。"
+  },
+  {
+   "id": "uk_declarant",
+   "icon": "globe",
+   "plan_id": null,
+   "priority": 5,
+   "name_en": "UK / EU declarants",
+   "name_ja": "英国・EUの申告者",
+   "who_en": "Customs agents and declarants filing in CDS (UK) or national EU systems; both value on a CIF basis.",
+   "who_ja": "英国CDSやEU各国のシステムで申告する通関代理人。どちらもCIF基準。",
+   "persona_en": "James, customs declarant at a forwarder near Felixstowe",
+   "persona_ja": "ジェームズさん: フェリクストウ近くのフォワーダーの申告担当",
+   "size": {
+    "value": 5650,
+    "unit_en": "UK declarants",
+    "unit_ja": "者 (英国の申告者)",
+    "note_en": "84.6M UK customs declarations in 2024; 74.3% of imports via third parties.",
+    "note_ja": "2024年の英国の税関申告は8,460万件、輸入の74.3%が代理人経由。",
+    "source_ids": [
+     "uk_declarants"
+    ]
+   },
+   "pain_en": "High volume, valuation rules similar to Japan (CIF).",
+   "pain_ja": "件数が多く、課税価格のルールは日本に近い (CIF)。",
+   "pain_score": 3,
+   "wtp_score": 3,
+   "reach_score": 1,
+   "pricing_en": "Later: per declaration via a local partner.",
+   "pricing_ja": "将来: 現地パートナー経由で申告ごとの課金。"
+  },
+  {
+   "id": "ec_platform",
+   "icon": "package",
+   "plan_id": null,
+   "priority": 6,
+   "name_en": "Cross-border e-commerce parcels",
+   "name_ja": "越境ECの少額貨物",
+   "who_en": "Low-value parcels declared in bulk from carrier data; about 90% of Japan's import permits. Not our first target.",
+   "who_ja": "運送会社のデータで大量に申告される少額貨物。日本の輸入許可件数の約9割。最初の狙いではない。",
+   "persona_en": "A platform compliance team handling millions of parcels",
+   "persona_ja": "数百万個の荷物を扱うECプラットフォームのコンプライアンス担当",
+   "size": {
+    "value": 170000000,
+    "unit_en": "parcels per year (≤¥10,000)",
+    "unit_ja": "件/年 (1万円以下)",
+    "note_en": "≈190M permits in 2024 (+35%); consumption-tax rules for low-value imports change under the FY2026 tax reform.",
+    "note_ja": "2024年の輸入許可は約1億9,000万件 (前年比35%増)。令和8年度税制改正で少額輸入の消費税が見直し。",
+    "source_ids": [
+     "mof_lowvalue"
+    ]
+   },
+   "pain_en": "Inaccurate data from overseas sellers; a different, bulk product.",
+   "pain_ja": "海外販売者のデータが不正確。大量処理向けの別の製品。",
+   "pain_score": 3,
+   "wtp_score": 2,
+   "reach_score": 1,
+   "pricing_en": "Not now: needs a bulk API, not a photo workflow.",
+   "pricing_ja": "今は対象外: 写真ではなく大量処理のAPIが必要。"
+  }
+ ],
+ "chart": {
+  "type": "bubble",
+  "x": "pain_score",
+  "y": "wtp_score",
+  "r": "reach_score",
+  "label": "size",
+  "x_label": {
+   "en": "Pain (1–5)",
+   "ja": "課題の大きさ (1〜5)"
+  },
+  "y_label": {
+   "en": "Willingness to pay (1–5)",
+   "ja": "支払意欲 (1〜5)"
+  },
+  "r_label": {
+   "en": "How easily we reach them (1–5)",
+   "ja": "到達しやすさ (1〜5)"
+  },
+  "note_en": "Top right is where to start: in-house import teams pay the back tax; broker firms feel the volume. Bubble size = how easily we reach them now.",
+  "note_ja": "右上から始める: 輸入部門は追徴税を払い、通関業者は件数の増加に直面。円の大きさ = 今の到達しやすさ。"
+ }
+}

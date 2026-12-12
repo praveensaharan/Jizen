@@ -1,0 +1,32 @@
+<section class="page sheet">
+  <div class="sheet-head">
+    <div>
+      <h1>FAX注文書<small>Order sheet</small></h1>
+      <div class="to">株式会社みなと食品 御中<small>To: Minato Foods Co., Ltd.</small></div>
+      <div class="fax-no">FAX 03-0000-0000（ダミー） ／ 受付 8:00–17:00（当日分は10時まで / same-day by 10:00）</div>
+    </div>
+    <div class="head-right">
+      <div class="formno">用紙No. / Form no.{{FORMNO}}</div>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="cell">お客様名 / Customer<b>{{CUSTOMER_NAME}}</b></div>
+    <div class="cell code">お客様コード / Code<b>{{CUSTOMER_CODE}}</b></div>
+    <div class="cell date">発注日 / Date<b>　　月　　日</b></div>
+  </div>
+  <table class="rows">
+    <colgroup><col style="width:8mm"><col><col style="width:34mm"></colgroup>
+    <thead><tr><th class="no-h">No.</th><th>品名 / Item</th><th class="qty-h">数量 / Qty</th></tr></thead>
+    <tbody>
+{{ROWS}}
+    </tbody>
+  </table>
+  <div class="other-title">その他 / Other<small>上にない品はここに書いてください。 Write items not listed above here.</small></div>
+  <table class="rows other">
+    <colgroup><col style="width:8mm"><col></colgroup>
+    <tbody>
+{{OTHER}}
+    </tbody>
+  </table>
+  <div class="foot"><span>株式会社みなと食品　受注センター / Order desk</span><span>数量は数字で、はっきりとご記入ください。 Please write quantities clearly.</span></div>
+</section>

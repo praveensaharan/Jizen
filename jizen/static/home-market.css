@@ -1,0 +1,138 @@
+/* Home: "who buys, where we stand, what breaks at scale". Rendered by home-market.js from content/*.json.
+   All classes are prefixed hm- so they never collide with home.css or market.css. */
+.hm-sec { border-top: 1px solid var(--color-rule); }
+.hm-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: var(--space-xl, 40px); border-radius: var(--radius-pill, 999px); background: var(--color-paper-2); border: 1px solid var(--color-rule); }
+.hm-tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--radius-pill, 999px);
+  background: transparent; color: var(--color-muted); font: 700 var(--text-sm, .875rem) var(--font-body); cursor: pointer;
+  transition: background-color var(--dur-short, .22s) var(--ease-out), color var(--dur-short, .22s) var(--ease-out), box-shadow var(--dur-short, .22s);
+}
+.hm-tab svg { width: 18px; height: 18px; }
+.hm-tab:hover { color: var(--color-ink); }
+.hm-tab[aria-selected="true"] { background: var(--color-card); color: var(--color-ink); box-shadow: var(--shadow-1, 0 1px 3px rgba(0,0,0,.08)); }
+.hm-tab .hm-n { font: 600 12px var(--font-outlier); color: var(--color-muted); }
+.hm-panel { animation: hm-in .45s var(--ease-out) both; }
+.hm-panel[hidden] { display: none; }
+@keyframes hm-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hm-more { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--space-lg, 24px); font-weight: 700; font-size: var(--text-sm, .875rem); color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-rule-strong); padding-bottom: 2px; }
+.hm-more:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.hm-more svg { width: 16px; height: 16px; transition: transform var(--dur-short, .22s) var(--ease-out); }
+.hm-more:hover svg { transform: translateX(3px); }
+.hm-note { margin-top: var(--space-sm, 12px); font-size: var(--text-xs, .8125rem); color: var(--color-muted); max-width: 90ch; }
+.hm-h3 { display: flex; align-items: center; gap: 8px; font-size: var(--text-lg, 1.25rem); margin: 0 0 var(--space-md, 16px); letter-spacing: 0; }
+.hm-h3 svg { width: 20px; height: 20px; color: var(--color-muted); }
+
+/* ---------- customers: bubble chart + segment list ---------- */
+.hm-cust { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-xl, 40px); align-items: start; }
+.hm-chart { position: relative; padding: var(--space-md, 16px); border-radius: var(--radius-lg, 14px); background: var(--color-card); border: 1px solid var(--color-rule); box-shadow: var(--shadow-1); }
+.hm-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.hm-grid line { stroke: var(--color-rule); stroke-width: 1; }
+.hm-axis text, .hm-axis-l { fill: var(--color-muted); font: 500 11px var(--font-body); }
+.hm-axis-l { font-weight: 700; font-size: 12px; }
+.hm-zone { fill: color-mix(in oklab, var(--color-accent) 7%, transparent); stroke: color-mix(in oklab, var(--color-accent) 35%, transparent); stroke-dasharray: 4 4; }
+.hm-zone-l { fill: var(--color-accent); font: 700 11.5px var(--font-body); letter-spacing: .04em; }
+.hm-dot { cursor: pointer; outline: none; }
+.hm-dot circle { fill: var(--color-ink-2); fill-opacity: .82; stroke: var(--color-card); stroke-width: 2; transition: fill-opacity .2s, r .35s var(--ease-out); }
+.hm-dot text { fill: var(--color-ink); font: 700 12.5px var(--font-body); paint-order: stroke; stroke: var(--color-card); stroke-width: 4px; stroke-linejoin: round; }
+.hm-dot .hm-rank { fill: var(--color-card); stroke: none; font: 700 12px var(--font-outlier); }
+.hm-dot.is-on circle, .hm-dot:focus-visible circle { fill: var(--color-ink); fill-opacity: 1; }
+.hm-dot:focus-visible circle { stroke: var(--color-focus, var(--color-accent)); stroke-width: 3; }
+.js .hm-dot { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); }
+.js .hm-chart.in .hm-dot { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 90ms + 120ms); }
+.hm-tip {
+  position: absolute; z-index: 5; pointer-events: none; min-width: 220px; max-width: 290px; padding: 10px 12px; border-radius: 10px;
+  background: var(--color-field, #1c2f45); color: var(--color-on-field, #f6f1e7); font-size: 12.5px; line-height: 1.45; box-shadow: var(--shadow-2);
+  opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s;
+}
+.hm-tip.on { opacity: 1; transform: none; }
+.hm-tip b { display: block; font-size: 14px; }
+.hm-tip .hm-tip-k { color: var(--color-on-field-soft, #c9d3de); }
+.hm-tip .hm-tip-row { display: flex; gap: 12px; margin-top: 6px; font: 600 11.5px var(--font-outlier); }
+.hm-axes-note { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: var(--text-xs, .8125rem); color: var(--color-muted); }
+.hm-segs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.hm-seg {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; border-radius: var(--radius-card, 10px);
+  background: var(--color-card); border: 1px solid var(--color-rule); cursor: default;
+  transition: border-color .2s, box-shadow .2s var(--ease-out), transform .2s var(--ease-out);
+}
+.hm-seg:hover, .hm-seg.is-on { border-color: var(--color-ink-2); box-shadow: var(--shadow-1); transform: translateX(2px); }
+.hm-seg-ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--color-paper-2); color: var(--color-ink-2); }
+.hm-seg-ico svg { width: 20px; height: 20px; }
+.hm-seg b { display: block; font-size: var(--text-md, 1rem); line-height: 1.3; }
+.hm-seg .hm-persona { display: block; font-size: var(--text-xs, .8125rem); color: var(--color-muted); line-height: 1.4; }
+.hm-seg .hm-size { text-align: right; white-space: nowrap; }
+.hm-seg .hm-size strong { display: block; font: 700 16px var(--font-outlier); }
+.hm-seg .hm-size small { display: block; font-size: 11px; color: var(--color-muted); }
+.hm-rankb { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; margin-right: 6px; background: var(--color-ink); color: var(--color-card); font: 700 11px var(--font-outlier); vertical-align: 1px; }
+.hm-plan { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--color-paper-2); color: var(--color-ink-2); vertical-align: 2px; }
+
+/* ---------- competitors: matrix + strengths / gaps ---------- */
+.hm-tablewrap { overflow-x: auto; border-radius: var(--radius-lg, 14px); background: var(--color-card); border: 1px solid var(--color-rule); box-shadow: var(--shadow-1); }
+.hm-matrix { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 860px; }
+.hm-matrix th, .hm-matrix td { padding: 10px 8px; border-bottom: 1px solid var(--color-rule); text-align: center; vertical-align: middle; }
+.hm-matrix thead th { font-size: 11.5px; font-weight: 600; color: var(--color-muted); line-height: 1.3; vertical-align: bottom; }
+.hm-matrix th[scope="row"] { text-align: left; font-weight: 700; white-space: nowrap; padding-left: 16px; }
+.hm-matrix th[scope="row"] small { display: block; font-weight: 400; font-size: 11px; color: var(--color-muted); }
+.hm-matrix tbody tr { transition: background-color .15s; }
+.hm-matrix tbody tr:hover { background: var(--color-paper); }
+.hm-matrix tr.hm-us { background: color-mix(in oklab, var(--color-accent) 6%, var(--color-card)); }
+.hm-matrix tr.hm-us th[scope="row"] { color: var(--color-accent); }
+.hm-matrix tbody tr:last-child th, .hm-matrix tbody tr:last-child td { border-bottom: 0; }
+.hm-sc { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.hm-sc circle { fill: none; stroke: var(--color-ink-2); stroke-width: 1.6; }
+.hm-sc .hm-fill { fill: var(--color-ink-2); stroke: none; }
+.hm-sc.s0 circle { stroke: var(--color-rule-strong); }
+.hm-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: var(--text-xs, .8125rem); color: var(--color-muted); }
+.hm-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.hm-sg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg, 24px); margin-top: var(--space-xl, 40px); }
+.hm-sg ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.hm-sg li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: var(--text-sm, .875rem); line-height: 1.5; }
+.hm-sg li svg { width: 18px; height: 18px; margin-top: 2px; }
+.hm-sg .hm-win li svg { color: var(--color-graph, #2f855a); }
+.hm-sg .hm-lag li svg { color: var(--color-warn, #b7791f); }
+
+/* ---------- scale: challenge cards ---------- */
+.hm-chals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md, 16px); }
+.hm-chal {
+  display: flex; flex-direction: column; gap: 8px; padding: var(--space-lg, 24px); border-radius: var(--radius-card, 10px);
+  background: var(--color-card); border: 1px solid var(--color-rule); transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out), border-color .2s;
+}
+.hm-chal:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--color-rule-strong); }
+.hm-chal-top { display: flex; align-items: center; gap: 10px; }
+.hm-chal-ico { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--color-paper-2); color: var(--color-ink-2); flex: none; }
+.hm-chal-ico svg { width: 20px; height: 20px; }
+.hm-chal h4 { margin: 0; font-size: var(--text-md, 1rem); line-height: 1.35; }
+.hm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.hm-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: var(--color-paper-2); color: var(--color-ink-2); }
+.hm-chip svg { width: 12px; height: 12px; }
+.hm-chip.sev-high { background: var(--color-accent-soft, #f6e3e4); color: var(--color-accent); }
+.hm-chip.sev-med { background: var(--color-warn-t, #fbf0dc); color: oklch(45% 0.1 62); }
+.hm-chip.sev-low { background: var(--color-pass-t, #e7f4ec); color: oklch(42% 0.1 152); }
+.hm-chal p { margin: 0; font-size: var(--text-sm, .875rem); color: var(--color-ink-2); line-height: 1.55; }
+.hm-chal details { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--color-rule); }
+.hm-chal summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-sm, .875rem); font-weight: 700; color: var(--color-ink); list-style: none; }
+.hm-chal summary::-webkit-details-marker { display: none; }
+.hm-chal summary svg { width: 16px; height: 16px; transition: transform .2s var(--ease-out); }
+.hm-chal details[open] summary svg { transform: rotate(90deg); }
+.hm-chal details p { margin-top: 6px; }
+
+@media (max-width: 60rem) {
+  .hm-cust { grid-template-columns: minmax(0, 1fr); }
+  .hm-chals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-sg { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  /* the chart shrinks to about 60%: keep the numbered bubbles (matched to the numbered list) and drop the long labels */
+  .hm-dot text:not(.hm-rank) { display: none; }
+  .hm-dot .hm-rank { font-size: 18px; }
+  .hm-axis text { font-size: 16px; }
+  .hm-axis-l, .hm-zone-l { font-size: 17px; }
+  .hm-chals { grid-template-columns: minmax(0, 1fr); }
+  .hm-tab { padding: 0 12px; }
+  .hm-seg { grid-template-columns: 34px minmax(0, 1fr); }
+  .hm-seg .hm-size { grid-column: 2; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hm-dot { opacity: 1; transform: none; transition: none; }
+  .hm-panel { animation: none; }
+}

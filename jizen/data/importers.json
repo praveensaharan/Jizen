@@ -1,0 +1,5 @@
+[
+  {"id": "kirari", "code": "IM-101", "name_ja": "株式会社きらり雑貨", "name_en": "Kirari Zakka Co., Ltd.", "business": "homeware and tableware shops"},
+  {"id": "minami", "code": "IM-202", "name_ja": "ミナミ電子工業株式会社", "name_en": "Minami Denshi Kogyo Co., Ltd.", "business": "small electronics maker"},
+  {"id": "aoba", "code": "IM-303", "name_ja": "株式会社あおば商店", "name_en": "Aoba Shoten Co., Ltd.", "business": "café and lifestyle goods"}
+]

@@ -1,0 +1,50 @@
+{
+  "form": 7,
+  "customer_id": "sakura",
+  "writer": "helper",
+  "day": 2,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "生ビール樽10L ラガー",
+      "sku": "B-004",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "長ねぎ",
+      "sku": "V-003",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "ウーロン茶 缶",
+      "sku": "B-020",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "豚バラ",
+      "sku": "M-012",
+      "qty": 1.5,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "中瓶 2ケース",
+      "sku": "B-001",
+      "qty": 2,
+      "unit": "case"
+    },
+    {
+      "row_type": "free",
+      "text": "ポン酢 1",
+      "sku": "G-032",
+      "qty": 1,
+      "unit": null
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+code,name_ja,name_en,category,order_unit,pack_size,allow_fraction,price_yen,stock,active
+B-001,瓶ビール中瓶,"Bottled beer, medium (500ml)",beer,case,20,false,7800,85,true
+B-002,瓶ビール大瓶,"Bottled beer, large (633ml)",beer,case,12,false,6200,176,true
+B-003,瓶ビール小瓶,"Bottled beer, small (334ml)",beer,case,24,false,6900,164,true
+B-004,生ビール樽10L ラガー,"Draft beer keg 10L, lager",beer,keg,1,false,14500,58,true
+B-005,生ビール樽19L ラガー,"Draft beer keg 19L, lager",beer,keg,1,false,24800,119,true
+B-006,黒ビール樽10L,Dark draft beer keg 10L,beer,keg,1,false,15800,179,true
+B-007,プレミアム生樽10L,Premium draft keg 10L,beer,keg,1,false,16800,146,true
+B-008,ノンアルコールビール 瓶,"Non-alcoholic beer, bottle",beer,case,24,false,5400,173,true
+B-009,ノンアルコールビール 缶,"Non-alcoholic beer, can",beer,case,24,false,4900,41,true
+B-010,缶ビール350ml,Canned beer 350ml,beer,case,24,false,5600,180,true
+B-011,缶ビール500ml,Canned beer 500ml,beer,case,24,false,7400,28,true
+B-012,発泡酒 缶350ml,Happoshu can 350ml,beer,case,24,false,4800,145,true
+B-013,黒ビール 瓶,"Dark beer, bottle",beer,case,20,false,8400,91,true
+B-014,白ビール 瓶,"Wheat beer, bottle",beer,case,24,false,9800,166,true
+B-015,クラフトビール IPA 缶,Craft IPA can,beer,case,24,false,11200,84,true
+B-016,クラフトビール ペールエール 缶,Craft pale ale can,beer,case,24,false,10800,74,true
+B-017,ハイボール缶 350ml,Highball can 350ml,beer,case,24,false,4600,145,true
+B-018,レモンサワー缶 350ml,Lemon sour can 350ml,beer,case,24,false,4400,163,true
+B-019,ジンジャーエール 小瓶,"Ginger ale, small bottle",beer,case,24,false,3200,165,true
+B-020,ウーロン茶 缶,Oolong tea can,beer,case,30,false,3300,146,true
+B-021,コーラ 瓶,"Cola, bottle",beer,case,24,false,3100,126,true
+B-022,オレンジジュース 1L,Orange juice 1L,beer,case,12,false,3600,63,true
+B-023,野菜ジュース 缶,Vegetable juice can,beer,case,30,false,3900,84,true
+B-024,炭酸水 500ml,Sparkling water 500ml,beer,case,24,false,2600,63,true
+B-025,ミネラルウォーター 500ml,Mineral water 500ml,beer,case,24,false,2300,158,true
+B-026,ノンアル梅サワー 缶,Non-alcoholic ume sour can,beer,case,24,false,3700,124,true
+B-027,生ビール樽5L,Draft beer keg 5L,beer,keg,1,false,8900,28,true
+B-028,ビールサーバー洗浄剤,Beer line cleaner,beer,bag,10,false,3400,41,true
+B-029,炭酸ガスボンベ 5kg,CO2 cylinder 5kg,beer,piece,1,false,9800,65,true
+B-030,ビール用ガスホース,Beer gas hose,beer,piece,1,false,2800,176,true
+S-001,ハイボール原液 1.8L,Highball base 1.8L,sake,case,6,false,9600,35,true
+S-002,ハイボール用ウイスキー 4L,Highball whisky 4L,sake,bottle,1,false,4800,102,true
+S-003,ウイスキー 角 700ml,Blended whisky 700ml,sake,case,12,false,18600,32,true
+S-004,ウイスキー 白 700ml,"Blended whisky, white label 700ml",sake,case,12,false,16200,93,true
+S-005,バーボン 1L,Bourbon 1L,sake,case,12,false,21000,146,true
+S-006,スコッチ 12年 700ml,Scotch 12yr 700ml,sake,case,6,false,24600,177,true
+S-007,ジン 700ml,Gin 700ml,sake,case,12,false,15600,124,true
+S-008,ウォッカ 700ml,Vodka 700ml,sake,case,12,false,13200,134,true
+S-009,ラム 白 700ml,White rum 700ml,sake,case,12,false,14400,126,true
+S-010,テキーラ 700ml,Tequila 700ml,sake,case,12,false,19800,172,true
+S-011,麦焼酎 1.8L,Barley shochu 1.8L,sake,case,6,false,7800,138,true
+S-012,芋焼酎 1.8L,Sweet potato shochu 1.8L,sake,case,6,false,9000,59,true
+S-013,泡盛 1.8L,Awamori 1.8L,sake,case,6,false,8400,118,true
+S-014,焼酎甲類 4L,Shochu (type A) 4L,sake,case,4,false,6800,49,true
+S-015,黒糖焼酎 1.8L,Brown sugar shochu 1.8L,sake,case,6,false,9600,34,true
+S-016,そば焼酎 900ml,Buckwheat shochu 900ml,sake,case,12,false,10800,59,true
+S-017,日本酒 上撰 1.8L,Standard-grade sake 1.8L,sake,case,6,false,10200,151,true
+S-018,日本酒 本醸造 1.8L,Honjozo sake 1.8L,sake,case,6,false,7800,80,true
+S-019,日本酒 吟醸 720ml,Ginjo sake 720ml,sake,case,12,false,15600,91,true
+S-020,日本酒 辛口 1.8L,Dry sake 1.8L,sake,case,6,false,8400,136,true
+S-021,日本酒 パック 2L,Sake carton 2L,sake,case,6,false,4200,102,true
+S-022,冷酒 300ml,Chilled sake 300ml,sake,case,20,false,9400,132,true
+S-023,熱燗用 日本酒 1.8L,Sake for warming 1.8L,sake,case,6,false,6600,154,true
+S-024,梅酒 1.8L,Plum wine 1.8L,sake,case,6,false,7200,123,true
+S-025,梅酒 ロック用 720ml,"Plum wine, rocks 720ml",sake,case,12,false,9600,171,true
+S-026,ワイン 赤 750ml,Red wine 750ml,sake,case,12,false,9600,114,true
+S-027,ワイン 白 750ml,White wine 750ml,sake,case,12,false,9600,161,true
+S-028,スパークリングワイン 750ml,Sparkling wine 750ml,sake,case,6,false,8400,174,true
+S-029,ワイン 赤 ボックス 3L,Red wine box 3L,sake,case,4,false,6200,129,true
+S-030,ワイン 白 ボックス 3L,White wine box 3L,sake,case,4,false,6200,174,true
+S-031,マッコリ 1L,Makgeolli 1L,sake,case,12,false,9000,84,true
+S-032,紹興酒 600ml,Shaoxing wine 600ml,sake,case,12,false,8800,111,true
+S-033,カシスリキュール 700ml,Cassis liqueur 700ml,sake,case,12,false,10200,32,true
+S-034,ピーチリキュール 700ml,Peach liqueur 700ml,sake,case,12,false,10200,96,true
+S-035,カルーアタイプ 700ml,Coffee liqueur 700ml,sake,case,12,false,10800,180,true
+S-036,ジンジャービア 瓶,Ginger beer bottle,sake,case,24,false,5600,66,true
+S-037,トニックウォーター 瓶,Tonic water bottle,sake,case,24,false,4400,108,true
+S-038,ソーダ 瓶,Soda bottle,sake,case,24,false,3000,163,true
+S-039,コーラ 1.5L,Cola 1.5L,sake,case,8,false,2600,171,true
+S-040,ライムジュース 瓶,Lime juice bottle,sake,case,12,false,4200,170,true
+V-001,白菜,Napa cabbage,vegetable,piece,1,false,380,51,true
+V-002,大根,Daikon radish,vegetable,piece,1,false,220,79,true
+V-003,長ねぎ,Long green onion,vegetable,kg,1,true,520,171,true
+V-004,キャベツ,Cabbage,vegetable,piece,1,false,260,93,true
+V-005,玉ねぎ,Onion,vegetable,kg,1,true,180,97,true
+V-006,トマト,Tomato,vegetable,case,20,false,3600,56,true
+V-007,じゃがいも,Potato,vegetable,kg,1,true,230,41,true
+V-008,にんじん,Carrot,vegetable,kg,1,true,260,148,true
+V-009,ごぼう,Burdock root,vegetable,kg,1,true,700,148,true
+V-010,れんこん,Lotus root,vegetable,kg,1,true,1100,47,true
+V-011,さつまいも,Sweet potato,vegetable,kg,1,true,420,113,true
+V-012,かぼちゃ,Kabocha squash,vegetable,piece,1,false,520,42,true
+V-013,なす,Eggplant,vegetable,case,30,false,2900,130,true
+V-014,ピーマン,Green pepper,vegetable,case,40,false,2400,63,true
+V-015,パプリカ 赤,Red bell pepper,vegetable,kg,1,true,1300,30,true
+V-016,パプリカ 黄,Yellow bell pepper,vegetable,kg,1,true,1300,100,true
+V-017,きゅうり,Cucumber,vegetable,case,50,false,3200,134,true
+V-018,ほうれん草,Spinach,vegetable,bunch,1,false,180,131,true
+V-019,小松菜,Komatsuna,vegetable,bunch,1,false,160,55,true
+V-020,チンゲン菜,Bok choy,vegetable,bunch,1,false,150,36,true
+V-021,水菜,Mizuna,vegetable,bunch,1,false,170,179,true
+V-022,レタス,Lettuce,vegetable,case,16,false,3600,36,true
+V-023,サニーレタス,Red leaf lettuce,vegetable,case,20,false,3400,121,true
+V-024,青ねぎ,"Green onion, thin",vegetable,bunch,1,false,140,175,true
+V-025,にら,Chinese chives,vegetable,bunch,1,false,130,109,true
+V-026,もやし,Bean sprouts,vegetable,bag,1,false,40,166,true
+V-027,ブロッコリー,Broccoli,vegetable,piece,1,false,240,96,true
+V-028,カリフラワー,Cauliflower,vegetable,piece,1,false,290,154,true
+V-029,セロリ,Celery,vegetable,bunch,1,false,230,85,true
+V-030,アスパラ,Asparagus,vegetable,bunch,1,false,390,34,true
+V-031,オクラ,Okra,vegetable,bag,1,false,180,104,true
+V-032,枝豆,Edamame,vegetable,kg,1,true,780,26,true
+V-033,しいたけ,Shiitake mushroom,vegetable,kg,1,true,1400,44,true
+V-034,えのき,Enoki mushroom,vegetable,bag,1,false,90,52,true
+V-035,しめじ,Shimeji mushroom,vegetable,bag,1,false,110,178,true
+V-036,まいたけ,Maitake mushroom,vegetable,bag,1,false,130,162,true
+V-037,エリンギ,King oyster mushroom,vegetable,bag,1,false,120,33,true
+V-038,生姜,Ginger,vegetable,kg,1,true,1000,75,true
+V-039,にんにく,Garlic,vegetable,kg,1,true,1600,129,true
+V-040,みょうが,Myoga ginger,vegetable,bag,1,false,220,99,true
+V-041,大葉,Perilla leaf,vegetable,bag,1,false,190,92,true
+V-042,パクチー,Coriander,vegetable,bunch,1,false,210,64,true
+V-043,バジル,Basil,vegetable,bunch,1,false,260,35,true
+V-044,パセリ,Parsley,vegetable,bunch,1,false,150,111,true
+V-045,とうもろこし,Sweet corn,vegetable,piece,1,false,190,105,true
+V-046,ししとう,Shishito pepper,vegetable,bag,1,false,200,117,true
+V-047,カット野菜 ミックス,Cut vegetable mix,vegetable,bag,1,false,520,60,true
+V-048,千切りサラダ用カット,Shredded salad mix,vegetable,bag,1,false,320,121,true
+F-001,レモン(箱),"Lemon, case",fruit,case,40,false,3800,121,true
+F-002,レモン 国産 (箱),"Domestic lemon, case",fruit,case,30,false,5200,142,true
+F-003,ライム(箱),"Lime, case",fruit,case,40,false,3200,158,true
+F-004,オレンジ(箱),"Orange, case",fruit,case,48,false,3600,123,true
+F-005,グレープフルーツ(箱),"Grapefruit, case",fruit,case,20,false,3900,177,true
+F-006,ゆず,Yuzu,fruit,kg,1,true,1500,168,true
+F-007,すだち,Sudachi,fruit,bag,1,false,650,51,true
+F-008,かぼす,Kabosu,fruit,bag,1,false,600,154,true
+F-009,りんご,Apple,fruit,case,36,false,4200,94,true
+F-010,バナナ,Banana,fruit,kg,1,true,260,135,true
+F-011,いちご,Strawberry,fruit,case,12,false,4800,85,true
+F-012,キウイ,Kiwi,fruit,case,36,false,3400,102,true
+F-013,パイナップル,Pineapple,fruit,piece,1,false,690,136,true
+F-014,メロン,Melon,fruit,piece,1,false,1800,91,true
+F-015,スイカ,Watermelon,fruit,piece,1,false,2400,158,true
+F-016,ぶどう,Grapes,fruit,kg,1,true,1600,102,true
+F-017,桃,Peach,fruit,case,12,false,4400,165,true
+F-018,梨,Pear,fruit,case,12,false,3900,111,true
+F-019,柿,Persimmon,fruit,case,20,false,3600,27,true
+F-020,みかん(箱),"Mandarin orange, case",fruit,case,60,false,3300,131,true
+F-021,アボカド,Avocado,fruit,case,20,false,3800,173,true
+F-022,マンゴー,Mango,fruit,case,10,false,5800,105,true
+F-023,ブルーベリー 生,Fresh blueberries,fruit,bag,1,false,780,30,true
+F-024,カットフルーツ盛合せ,Cut fruit platter,fruit,bag,1,false,1400,121,true
+M-001,鶏もも,Chicken thigh,meat_fish,kg,1,true,780,175,true
+M-002,鶏むね,Chicken breast,meat_fish,kg,1,true,520,59,true
+M-003,鶏ささみ,Chicken tenderloin,meat_fish,kg,1,true,680,40,true
+M-004,手羽先,Chicken wings,meat_fish,kg,1,true,690,110,true
+M-005,手羽元,Chicken drumettes,meat_fish,kg,1,true,580,144,true
+M-006,鶏皮,Chicken skin,meat_fish,kg,1,true,620,115,true
+M-007,砂肝,Gizzard,meat_fish,kg,1,true,820,115,true
+M-008,鶏レバー,Chicken liver,meat_fish,kg,1,true,480,180,true
+M-009,ハツ,Chicken heart,meat_fish,kg,1,true,880,96,true
+M-010,ぼんじり,Chicken tail,meat_fish,kg,1,true,980,150,true
+M-011,つくね 生,Raw tsukune,meat_fish,kg,1,true,760,30,true
+M-012,豚バラ,Pork belly,meat_fish,kg,1,true,1180,175,true
+M-013,豚ロース,Pork loin,meat_fish,kg,1,true,1050,40,true
+M-014,豚ひき肉,Ground pork,meat_fish,kg,1,true,720,30,true
+M-015,豚こま,Pork pieces,meat_fish,kg,1,true,690,119,true
+M-016,豚肩ロース,Pork shoulder,meat_fish,kg,1,true,980,89,true
+M-017,豚軟骨,Pork cartilage,meat_fish,kg,1,true,1000,141,true
+M-018,豚骨 げんこつ,Pork bones,meat_fish,kg,1,true,240,101,true
+M-019,ベーコン ブロック,Bacon block,meat_fish,kg,1,true,1280,176,true
+M-020,ウインナー,Sausage,meat_fish,kg,1,true,980,178,true
+M-021,ハム,Ham,meat_fish,kg,1,true,1100,106,true
+M-022,牛バラ,Beef short plate,meat_fish,kg,1,true,1950,70,true
+M-023,牛ロース,Beef loin,meat_fish,kg,1,true,3400,118,true
+M-024,牛すじ,Beef tendon,meat_fish,kg,1,true,900,72,true
+M-025,牛ひき肉,Ground beef,meat_fish,kg,1,true,1050,105,true
+M-026,牛タン,Beef tongue,meat_fish,kg,1,true,3900,119,true
+M-027,合挽き肉,Mixed ground meat,meat_fish,kg,1,true,850,177,true
+M-028,鮭 切身,Salmon fillet,meat_fish,kg,1,true,1900,92,true
+M-029,サバ,Mackerel,meat_fish,kg,1,true,820,101,true
+M-030,ブリ,Yellowtail,meat_fish,kg,1,true,1900,121,true
+M-031,ほっけ 開き,"Atka mackerel, split",meat_fish,kg,1,true,1200,51,true
+M-032,あじ 開き,"Horse mackerel, split",meat_fish,kg,1,true,950,31,true
+M-033,さんま,Pacific saury,meat_fish,kg,1,true,880,170,true
+M-034,いか,Squid,meat_fish,kg,1,true,1400,58,true
+M-035,えび 無頭,Headless shrimp,meat_fish,kg,1,true,2200,104,true
+M-036,ホタテ,Scallop,meat_fish,kg,1,true,2800,153,true
+M-037,あさり,Clams,meat_fish,kg,1,true,980,81,true
+M-038,しじみ,Shijimi clams,meat_fish,kg,1,true,1200,93,true
+M-039,たこ ゆで,Boiled octopus,meat_fish,kg,1,true,2100,86,true
+M-040,まぐろ 赤身,"Tuna, lean",meat_fish,kg,1,true,3200,108,true
+M-041,カツオ たたき,Seared bonito,meat_fish,kg,1,true,2400,72,true
+M-042,しらす,Shirasu,meat_fish,kg,1,true,2600,136,true
+M-043,明太子,Mentaiko,meat_fish,kg,1,true,4200,49,true
+M-044,ちくわ,Chikuwa,meat_fish,bag,10,false,620,51,true
+M-045,かまぼこ,Kamaboko,meat_fish,piece,1,false,280,178,true
+M-046,さつま揚げ,Satsuma-age,meat_fish,bag,10,false,540,107,true
+M-047,たまご Mサイズ,"Eggs, M size",meat_fish,case,120,false,3100,110,true
+M-048,たまご Lサイズ,"Eggs, L size",meat_fish,case,120,false,3400,82,true
+M-049,液卵,Liquid egg,meat_fish,bag,1,false,1100,137,true
+Z-001,冷凍唐揚げ,Frozen karaage,frozen,bag,1,false,1800,68,true
+Z-002,冷凍餃子,Frozen gyoza,frozen,bag,50,false,2100,45,true
+Z-003,冷凍フライドポテト,Frozen french fries,frozen,bag,1,false,1200,111,true
+Z-004,冷凍枝豆,Frozen edamame,frozen,bag,1,false,720,80,true
+Z-005,冷凍ほうれん草,Frozen spinach,frozen,bag,1,false,560,170,true
+Z-006,冷凍コーン,Frozen corn,frozen,bag,1,false,640,140,true
+Z-007,冷凍ミックスベジタブル,Frozen mixed vegetables,frozen,bag,1,false,620,94,true
+Z-008,冷凍えび,Frozen shrimp,frozen,bag,1,false,2400,82,true
+Z-009,冷凍いか,Frozen squid,frozen,bag,1,false,1600,55,true
+Z-010,冷凍あさり,Frozen clams,frozen,bag,1,false,1300,33,true
+Z-011,冷凍シーフードミックス,Frozen seafood mix,frozen,bag,1,false,1900,160,true
+Z-012,冷凍チキンナゲット,Frozen chicken nuggets,frozen,bag,1,false,1500,73,true
+Z-013,冷凍とんかつ,Frozen pork cutlet,frozen,bag,10,false,2200,105,true
+Z-014,冷凍コロッケ,Frozen croquette,frozen,bag,30,false,1900,172,true
+Z-015,冷凍春巻,Frozen spring rolls,frozen,bag,30,false,1800,71,true
+Z-016,冷凍焼売,Frozen shumai,frozen,bag,50,false,2000,96,true
+Z-017,冷凍うどん,Frozen udon,frozen,case,30,false,2700,112,true
+Z-018,冷凍ラーメン麺,Frozen ramen noodles,frozen,case,10,false,3200,46,true
+Z-019,冷凍たこ焼き,Frozen takoyaki,frozen,bag,50,false,1700,113,true
+Z-020,冷凍お好み焼き,Frozen okonomiyaki,frozen,bag,10,false,1500,175,true
+Z-021,冷凍いちご,Frozen strawberries,frozen,bag,1,false,1100,58,true
+Z-022,冷凍マンゴー,Frozen mango,frozen,bag,1,false,1300,132,true
+Z-023,冷凍ブルーベリー,Frozen blueberries,frozen,bag,1,false,1400,99,true
+Z-024,冷凍パン生地,Frozen bread dough,frozen,case,20,false,3600,157,true
+Z-025,冷凍ピザ生地,Frozen pizza dough,frozen,case,20,false,3400,94,true
+Z-026,冷凍ナン,Frozen naan,frozen,case,30,false,3200,143,true
+Z-027,冷凍サモサ,Frozen samosa,frozen,bag,30,false,2300,113,true
+Z-028,冷凍パニール,Frozen paneer,frozen,bag,1,false,1900,131,true
+Z-029,氷 ロック,Rock ice,frozen,bag,1,false,480,99,true
+Z-030,アイスクリーム 業務用,"Ice cream, bulk",frozen,piece,1,false,1700,132,true
+G-001,米 ブレンド米10kg,"Rice, blended, 10kg",grocery,bag,1,false,4200,170,true
+G-002,コシヒカリ 10kg,"Rice, Koshihikari, 10kg",grocery,bag,1,false,5400,129,true
+G-003,バスマティライス 5kg,Basmati rice 5kg,grocery,bag,1,false,3900,34,true
+G-004,ジャスミンライス 5kg,Jasmine rice 5kg,grocery,bag,1,false,2900,130,true
+G-005,揚げ油 一斗缶 16.5kg,"Frying oil, 16.5kg can",grocery,piece,1,false,5200,64,true
+G-006,サラダ油 1.5kg,Salad oil 1.5kg,grocery,case,8,false,3600,76,true
+G-007,ごま油 1.65kg,Sesame oil 1.65kg,grocery,case,6,false,8200,26,true
+G-008,オリーブオイル 1L,Olive oil 1L,grocery,case,12,false,9800,147,true
+G-009,ギー 1kg,Ghee 1kg,grocery,piece,1,false,2800,155,true
+G-010,醤油 1.8L,Soy sauce 1.8L,grocery,case,6,false,3600,136,true
+G-011,醤油 18L,Soy sauce 18L,grocery,piece,1,false,4200,168,true
+G-012,みりん 1.8L,Mirin 1.8L,grocery,case,6,false,4400,81,true
+G-013,料理酒 1.8L,Cooking sake 1.8L,grocery,case,6,false,2400,33,true
+G-014,酢 1.8L,Vinegar 1.8L,grocery,case,6,false,2800,141,true
+G-015,味噌 赤 1kg,Red miso 1kg,grocery,bag,10,false,3600,157,true
+G-016,味噌 白 1kg,White miso 1kg,grocery,bag,10,false,3800,98,true
+G-017,砂糖 上白糖 1kg,Sugar 1kg,grocery,bag,20,false,3400,164,true
+G-018,塩 1kg,Salt 1kg,grocery,bag,20,false,1600,112,true
+G-019,小麦粉 薄力粉 25kg,Cake flour 25kg,grocery,bag,1,false,5200,83,true
+G-020,小麦粉 強力粉 25kg,Bread flour 25kg,grocery,bag,1,false,5600,42,true
+G-021,片栗粉 1kg,Potato starch 1kg,grocery,bag,10,false,3100,175,true
+G-022,パン粉 1kg,Bread crumbs 1kg,grocery,bag,10,false,2600,98,true
+G-023,天ぷら粉 1kg,Tempura flour 1kg,grocery,bag,10,false,2900,55,true
+G-024,ラーメンスープ 濃縮 1.8L,Ramen soup concentrate 1.8L,grocery,case,6,false,5800,87,true
+G-025,鶏ガラスープの素 1kg,Chicken stock powder 1kg,grocery,bag,10,false,6200,36,true
+G-026,かつおだし 1kg,Bonito dashi 1kg,grocery,bag,10,false,7400,33,true
+G-027,昆布 1kg,Kelp 1kg,grocery,bag,1,false,3400,156,true
+G-028,削り節 500g,Bonito flakes 500g,grocery,bag,10,false,6800,75,true
+G-029,ケチャップ 1kg,Ketchup 1kg,grocery,case,10,false,3800,135,true
+G-030,マヨネーズ 1kg,Mayonnaise 1kg,grocery,case,10,false,4600,172,true
+G-031,ソース とんかつ 1.8L,Tonkatsu sauce 1.8L,grocery,case,6,false,3200,37,true
+G-032,ポン酢 1.8L,Ponzu 1.8L,grocery,case,6,false,4400,28,true
+G-033,豆板醤 1kg,Doubanjiang 1kg,grocery,bag,10,false,4800,148,true
+G-034,コチュジャン 1kg,Gochujang 1kg,grocery,bag,10,false,5000,55,true
+G-035,カレールウ 1kg,Curry roux 1kg,grocery,case,10,false,6400,68,true
+G-036,カレー粉 500g,Curry powder 500g,grocery,bag,10,false,4200,153,true
+G-037,ガラムマサラ 500g,Garam masala 500g,grocery,bag,1,false,1800,101,true
+G-038,ターメリック 500g,Turmeric 500g,grocery,bag,1,false,1100,86,true
+G-039,クミン 500g,Cumin 500g,grocery,bag,1,false,1500,30,true
+G-040,ホール缶 イタリア産,"Whole peeled tomatoes, Italian, 2.5kg can",grocery,case,6,false,2900,159,true
+G-041,コーン缶,Canned corn,grocery,case,24,false,3200,162,true
+G-042,ツナ缶,Canned tuna,grocery,case,24,false,4800,130,true
+G-043,ココナッツミルク缶,Coconut milk can,grocery,case,24,false,4400,38,true
+G-044,乾燥わかめ 500g,Dried wakame 500g,grocery,bag,1,false,2200,54,true
+G-045,のり 全形,Nori sheets,grocery,bag,1,false,1600,112,true
+G-046,焼海苔 全形100枚,"Roasted nori, 100 sheets",grocery,bag,1,false,3400,57,true
+G-047,きざみのり,Shredded nori,grocery,bag,1,false,900,89,true
+G-048,白ごま 1kg,White sesame 1kg,grocery,bag,1,false,2100,163,true
+G-049,一味唐辛子 500g,Ichimi chili 500g,grocery,bag,1,false,2200,147,true
+G-050,黒胡椒 500g,Black pepper 500g,grocery,bag,1,false,2400,40,true
+G-051,メンマ 1kg,Menma 1kg,grocery,bag,10,false,6600,115,true
+G-052,チャーシュー 1kg,Chashu 1kg,grocery,bag,1,false,2900,81,true
+G-053,中華麺 生 5食,"Fresh ramen noodles, 5 servings",grocery,case,20,false,3400,75,true
+G-054,そうめん 乾麺 1kg,Dry somen 1kg,grocery,bag,10,false,2800,56,true
+G-055,パスタ 1.6mm 5kg,Pasta 1.6mm 5kg,grocery,bag,1,false,2800,161,true
+G-056,ナンミックス粉 1kg,Naan mix 1kg,grocery,bag,1,false,1300,55,true
+D-001,ヨーグルト(業務用),"Yogurt, bulk",dairy,bag,1,false,880,68,true
+D-002,牛乳 1L,Milk 1L,dairy,case,12,false,2400,86,true
+D-003,牛乳 業務用 2L,Milk 2L,dairy,case,6,false,1900,95,true
+D-004,生クリーム 1L,Fresh cream 1L,dairy,case,6,false,5200,57,true
+D-005,バター 450g,Butter 450g,dairy,bag,10,false,7600,26,true
+D-006,バター 食塩不使用 450g,Unsalted butter 450g,dairy,bag,10,false,7900,149,true
+D-007,マーガリン 450g,Margarine 450g,dairy,bag,10,false,3600,171,true
+D-008,とろけるチーズ 1kg,Shredded cheese 1kg,dairy,bag,1,false,1900,127,true
+D-009,モッツァレラ 1kg,Mozzarella 1kg,dairy,bag,1,false,2600,37,true
+D-010,パルメザン 粉 1kg,Grated parmesan 1kg,dairy,bag,1,false,2800,94,true
+D-011,クリームチーズ 1kg,Cream cheese 1kg,dairy,bag,1,false,2400,88,true
+D-012,スライスチーズ 1kg,Sliced cheese 1kg,dairy,bag,1,false,1700,93,true
+D-013,パニール 1kg,Paneer 1kg,dairy,bag,1,false,2100,159,true
+D-014,豆乳 1L,Soy milk 1L,dairy,case,6,false,1600,158,true
+D-015,練乳,Condensed milk,dairy,case,12,false,3400,133,true
+D-016,アイスコーヒー 無糖 1L,"Iced coffee, unsweetened 1L",dairy,case,6,false,1700,38,true
+D-017,カフェオレベース 1L,Cafe au lait base 1L,dairy,case,6,false,3100,146,true
+C-001,割り箸,Disposable chopsticks,consumables,case,3000,false,3800,107,true
+C-002,おしぼり 使い捨て,Disposable wet towels,consumables,case,1000,false,4400,25,true
+C-003,紙ナプキン,Paper napkins,consumables,case,3000,false,3200,39,true
+C-004,紙コップ 7oz,Paper cups 7oz,consumables,case,2000,false,3600,57,true
+C-005,使い捨て手袋 M,Disposable gloves M,consumables,case,10,false,4200,36,true
+C-006,ゴミ袋 45L,Trash bags 45L,consumables,case,500,false,4400,56,true
+C-007,ゴミ袋 90L,Trash bags 90L,consumables,case,300,false,4800,37,true
+C-008,ラップ 業務用 45cm,Plastic wrap 45cm,consumables,case,20,false,5800,42,true
+C-009,アルミホイル 業務用,Aluminum foil,consumables,case,10,false,4600,148,true
+C-010,持ち帰り容器 小,Takeout container S,consumables,case,600,false,3900,33,true
+C-011,持ち帰り容器 大,Takeout container L,consumables,case,400,false,4100,47,true
+C-012,レジ袋 中,Plastic bags M,consumables,case,1000,false,2900,156,true
+C-013,台所用洗剤 業務用 5L,Dish detergent 5L,consumables,case,4,false,3400,153,true
+C-014,アルコール除菌 5L,Alcohol sanitizer 5L,consumables,case,4,false,4200,150,true
+C-015,キッチンペーパー,Kitchen paper,consumables,case,30,false,3800,105,true
+C-016,ストロー,Straws,consumables,case,5000,false,2600,65,true
+C-017,ようじ,Toothpicks,consumables,case,10000,false,2200,105,true
+C-018,コースター 紙,Paper coasters,consumables,case,2000,false,2400,43,true
+C-019,トイレットペーパー 業務用,"Toilet paper, bulk",consumables,case,48,false,3300,114,true
+C-020,ホイップ用ガスカートリッジ,Whipping gas cartridges,consumables,case,10,false,2600,123,true

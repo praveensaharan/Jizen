@@ -1,0 +1,210 @@
+[
+  {
+    "id": "t1",
+    "customer_id": "spiceroute",
+    "channel": "whatsapp",
+    "text": "Hi Minato team 🙏\nKal ka order please:\npyaaz 10 kg\ndahi 2 bags\ntamatar 1 case\nchicken thigh 5 kg\npaneer 2 bags\nThanks!",
+    "truth": [
+      {
+        "sku": "V-005",
+        "qty": 10
+      },
+      {
+        "sku": "D-001",
+        "qty": 2
+      },
+      {
+        "sku": "V-006",
+        "qty": 1
+      },
+      {
+        "sku": "M-001",
+        "qty": 5
+      },
+      {
+        "sku": "D-013",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "t2",
+    "customer_id": "spiceroute",
+    "channel": "whatsapp",
+    "text": "Namaste bhaiya\nFriday delivery ke liye\nghee 1\nbasmati 2 bag\nadrak 2 kg\nlehsun 1 kg\ndhaniya 5 bunch\njeera 1 bag\nhaldi 1 bag\nnaan 2 case\nthank you ji",
+    "truth": [
+      {
+        "sku": "G-009",
+        "qty": 1
+      },
+      {
+        "sku": "G-003",
+        "qty": 2
+      },
+      {
+        "sku": "V-038",
+        "qty": 2
+      },
+      {
+        "sku": "V-039",
+        "qty": 1
+      },
+      {
+        "sku": "V-042",
+        "qty": 5
+      },
+      {
+        "sku": "G-039",
+        "qty": 1
+      },
+      {
+        "sku": "G-038",
+        "qty": 1
+      },
+      {
+        "sku": "Z-026",
+        "qty": 2
+      }
+    ]
+  },
+  {
+    "id": "t3",
+    "customer_id": "komorebi",
+    "channel": "email",
+    "text": "件名: 発注のお願い\n\nみなと食品 ご担当者様\n\nいつもお世話になっております。カフェこもれびです。\n以下、ご発注お願いいたします。\n\n牛乳 2ケース\n生クリーム 1ケース\nバター 2袋\n卵 1ケース\nいちご 1ケース\nバナナ 3kg\n\n水曜日に納品希望です。\nよろしくお願いいたします。",
+    "truth": [
+      {
+        "sku": "D-002",
+        "qty": 2
+      },
+      {
+        "sku": "D-004",
+        "qty": 1
+      },
+      {
+        "sku": "D-006",
+        "qty": 2
+      },
+      {
+        "sku": "M-047",
+        "qty": 1
+      },
+      {
+        "sku": "F-011",
+        "qty": 1
+      },
+      {
+        "sku": "F-010",
+        "qty": 3
+      }
+    ]
+  },
+  {
+    "id": "t4",
+    "customer_id": "barlucky",
+    "channel": "email",
+    "text": "Hi,\n\nPlease send for Friday:\n- gin x 1 case\n- tonic x 2 cases\n- soda 1 case\n- lime box x 2\n- lemons x 1 case\n- ice 4 bags\n\nThanks,\nKen (Bar Lucky)",
+    "truth": [
+      {
+        "sku": "S-007",
+        "qty": 1
+      },
+      {
+        "sku": "S-037",
+        "qty": 2
+      },
+      {
+        "sku": "S-038",
+        "qty": 1
+      },
+      {
+        "sku": "F-003",
+        "qty": 2
+      },
+      {
+        "sku": "F-001",
+        "qty": 1
+      },
+      {
+        "sku": "Z-029",
+        "qty": 4
+      }
+    ]
+  },
+  {
+    "id": "t5",
+    "customer_id": "torimasa",
+    "channel": "whatsapp",
+    "text": "お疲れさまです、とり政です。\n明日の分お願いします！\n\n白いの 3玉\nもも 10kg\nかわ 3kg\nレバー 2kg\nつくね 3kg\n中瓶 2ケース\n生樽 1本\n\nよろしくです",
+    "truth": [
+      {
+        "sku": "V-001",
+        "qty": 3
+      },
+      {
+        "sku": "M-001",
+        "qty": 10
+      },
+      {
+        "sku": "M-006",
+        "qty": 3
+      },
+      {
+        "sku": "M-008",
+        "qty": 2
+      },
+      {
+        "sku": "M-011",
+        "qty": 3
+      },
+      {
+        "sku": "B-001",
+        "qty": 2
+      },
+      {
+        "sku": "B-004",
+        "qty": 1
+      }
+    ]
+  },
+  {
+    "id": "t6",
+    "customer_id": "isshin",
+    "channel": "email",
+    "text": "みなと食品さま\nラーメン一心です。木曜納品分の注文です。\n\n白いの 5本\nねぎ 4kg\nメンマ 2袋\nチャーシュー 3袋\n麺 5ケース\nスープ 2ケース\nげんこつ 20kg\nもやし 30袋\n\nお願いします。",
+    "truth": [
+      {
+        "sku": "V-002",
+        "qty": 5
+      },
+      {
+        "sku": "V-003",
+        "qty": 4
+      },
+      {
+        "sku": "G-051",
+        "qty": 2
+      },
+      {
+        "sku": "G-052",
+        "qty": 3
+      },
+      {
+        "sku": "G-053",
+        "qty": 5
+      },
+      {
+        "sku": "G-024",
+        "qty": 2
+      },
+      {
+        "sku": "M-018",
+        "qty": 20
+      },
+      {
+        "sku": "V-026",
+        "qty": 30
+      }
+    ]
+  }
+]

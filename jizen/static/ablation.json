@@ -1,0 +1,106 @@
+{
+ "measured_on_ja": "デモ用インボイス6枚 (架空データ) を順に再生: ①→承認→②→③→④→⑤→⑥ (各回で通関士が正しく回答)。読み取りはキャッシュ、分類AIは実際に実行。2026-12-12 計測。",
+ "measured_on_en": "6 demo invoices (synthetic), replayed in order ① → ⑥, the broker answering each question correctly. Readings cached, classification live. Measured 2026-12-12.",
+ "columns": {
+  "green": "自動で通過 / passed without a question",
+  "questions": "質問の数 (行+書類) / questions (lines + document)",
+  "silent_errors": "誤りのまま通過 / wrong but passed",
+  "missed_jpy": "申告漏れ額 / amount left undeclared"
+ },
+ "rows": [
+  {
+   "id": "full",
+   "removed_ja": "なし (Jizen全体)",
+   "removed_en": "Nothing (full Jizen)",
+   "lines": 24,
+   "green": 16,
+   "questions": 18,
+   "silent_errors": 0,
+   "missed_jpy": 0,
+   "note_ja": "承認済みの品目は自動、新しい品目と食い違いだけ質問。インボイス外の支払いも指摘。",
+   "note_en": "Approved items pass, only new items and conflicts are asked; payments outside the invoice are flagged.",
+   "details": []
+  },
+  {
+   "id": "no_memory",
+   "removed_ja": "グラフの承認履歴 (Neo4j)",
+   "removed_en": "The approval history (Neo4j)",
+   "lines": 24,
+   "green": 0,
+   "questions": 34,
+   "silent_errors": 0,
+   "missed_jpy": 0,
+   "note_ja": "毎回すべての行を通関士が答え直す。次の便でも緑にならない。",
+   "note_en": "The broker re-answers every line on every invoice; nothing turns green next time.",
+   "details": []
+  },
+  {
+   "id": "one_reader",
+   "removed_ja": "2つ目の読み取りAI",
+   "removed_en": "The second reader",
+   "lines": 24,
+   "green": 0,
+   "questions": 34,
+   "silent_errors": 0,
+   "missed_jpy": 0,
+   "note_ja": "読み間違いを検出できないので、どの行も緑にできない。",
+   "note_en": "Misreadings can't be caught, so no line may be green.",
+   "details": []
+  },
+  {
+   "id": "no_addons",
+   "removed_ja": "インボイス外支払いのチェック (グラフ)",
+   "removed_en": "The outside-invoice payment check (graph)",
+   "lines": 24,
+   "green": 16,
+   "questions": 14,
+   "silent_errors": 0,
+   "missed_jpy": 4240000,
+   "note_ja": "金型代・無償提供部品が申告から漏れる。財務省の事例3・4そのもの。",
+   "note_en": "Mould costs and free parts go undeclared: exactly MOF cases 3 and 4.",
+   "details": []
+  },
+  {
+   "id": "trust_supplier_code",
+   "removed_ja": "全部 (仕入先のHSコードをそのまま使う)",
+   "removed_en": "Everything (copy the supplier's HS code)",
+   "lines": 24,
+   "green": 24,
+   "questions": 0,
+   "silent_errors": 6,
+   "missed_jpy": 4240000,
+   "note_ja": "入力は速いが、仕入先の誤ったコードもそのまま申告される。",
+   "note_en": "Fast typing, but the supplier's wrong code is declared as is.",
+   "details": [
+    "kirari-1207: 'Ceramic mug' accepted 6911.10, truth 6912.00",
+    "kirari-1214: 'Ceramic mug' accepted 6911.10, truth 6912.00",
+    "minami-0388: 'LED module 12V' accepted 9405.42, truth 8539.51",
+    "set-a: 'Steel screw M3x8, zinc plated' accepted 7318.15, truth 7318.14",
+    "set-b: 'Bluetooth module' accepted 8542.31, truth 8517.62",
+    "set-c: 'AC adapter 65W' wrong amount"
+   ]
+  },
+  {
+   "id": "trust_model",
+   "removed_ja": "人の確認 (AIの分類をそのまま使う)",
+   "removed_en": "The human check (accept the AI's code)",
+   "lines": 24,
+   "green": 24,
+   "questions": 0,
+   "silent_errors": 8,
+   "missed_jpy": 4240000,
+   "note_ja": "質問ゼロ。ただし曖昧な品目はAIが推測で決めてしまう。",
+   "note_en": "Zero questions, but the AI guesses on ambiguous items.",
+   "details": [
+    "kirari-1207: 'Ceramic mug' accepted 6911.10, truth 6912.00",
+    "kirari-1214: 'Ceramic mug' accepted 6911.10, truth 6912.00",
+    "minami-0388: 'AC adapter 65W' accepted 8504.21, truth 8504.40",
+    "set-a: 'Stainless hex bolt M6x20' accepted 7318.19, truth 7318.15",
+    "set-a: 'Steel screw M3x8, zinc plated' accepted 7318.19, truth 7318.14",
+    "set-b: 'Bluetooth module' accepted 8542.39, truth 8517.62",
+    "set-b: 'Stainless hex bolt M6x20' accepted 7318.19, truth 7318.15",
+    "set-c: 'AC adapter 65W' accepted 8504.21, truth 8504.40"
+   ]
+  }
+ ]
+}

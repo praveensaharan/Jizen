@@ -1,0 +1,43 @@
+{
+  "form": 14,
+  "customer_id": "sakura",
+  "writer": "builder",
+  "day": 4,
+  "lines": [
+    {
+      "row_type": "printed",
+      "text": "生ビール樽10L ラガー",
+      "sku": "B-004",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "ハイボール原液 1.8L",
+      "sku": "S-001",
+      "qty": 2,
+      "unit": null
+    },
+    {
+      "row_type": "printed",
+      "text": "レモン(箱)",
+      "sku": "F-001",
+      "qty": 1,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "white radish 3",
+      "sku": "V-002",
+      "qty": 3,
+      "unit": null
+    },
+    {
+      "row_type": "free",
+      "text": "フライドポテト 2袋",
+      "sku": "Z-003",
+      "qty": 2,
+      "unit": "bag"
+    }
+  ]
+}

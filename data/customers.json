@@ -1,0 +1,72 @@
+[
+  {
+    "id": "sakura",
+    "code": "C001",
+    "name": "居酒屋さくら",
+    "lang": "ja",
+    "channel": "fax",
+    "weekdays": [
+      1,
+      3,
+      5
+    ]
+  },
+  {
+    "id": "torimasa",
+    "code": "C002",
+    "name": "焼鳥 とり政",
+    "lang": "ja",
+    "channel": "fax",
+    "weekdays": [
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "id": "barlucky",
+    "code": "C003",
+    "name": "Bar Lucky",
+    "lang": "en",
+    "channel": "fax",
+    "weekdays": [
+      2,
+      4
+    ]
+  },
+  {
+    "id": "isshin",
+    "code": "C004",
+    "name": "ラーメン 一心",
+    "lang": "ja",
+    "channel": "fax",
+    "weekdays": [
+      0,
+      3,
+      5
+    ]
+  },
+  {
+    "id": "spiceroute",
+    "code": "C005",
+    "name": "Spice Route Curry",
+    "lang": "en+hi",
+    "channel": "whatsapp",
+    "weekdays": [
+      1,
+      4
+    ]
+  },
+  {
+    "id": "komorebi",
+    "code": "C006",
+    "name": "カフェ こもれび",
+    "lang": "ja",
+    "channel": "email",
+    "weekdays": [
+      0,
+      2,
+      4
+    ]
+  }
+]

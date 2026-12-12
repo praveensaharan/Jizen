@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事前 Jizen — 申告前チェック / Pre-declaration check</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/static/icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<meta name="theme-color" content="#14212b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/trace.css">
+<script src="/static/vendor/lucide.min.js" defer></script>
+<script src="/static/vendor/vis-network.min.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" title="ホーム / Home">
+    <span class="brand-mark" aria-hidden="true">事前</span>
+    <div class="brand-text">
+      <strong>Jizen</strong>
+      <small>税関の事後調査の前に / The audit before customs' audit</small>
+    </div>
+  </a>
+  <nav class="tabs" aria-label="メニュー / Menu">
+    <button class="tab active" data-view="review" type="button"><i data-lucide="scan-search"></i><span>審査<small>Review</small></span></button>
+    <button class="tab" data-view="graph" type="button"><i data-lucide="network"></i><span>グラフ<small>Graph</small></span></button>
+    <button class="tab" data-view="team" type="button"><i data-lucide="users"></i><span>チーム<small>Team</small></span></button>
+    <i class="sep" aria-hidden="true"></i>
+    <a class="tab" href="/dashboard" title="履歴 / Dashboard"><i data-lucide="layout-dashboard"></i><span>履歴<small>Dashboard</small></span></a>
+    <a class="tab" href="/architecture" title="仕組み / Architecture"><i data-lucide="workflow"></i><span>仕組み<small>Architecture</small></span></a>
+    <a class="tab" href="/" title="ホーム / Home"><i data-lucide="house"></i><span>ホーム<small>Home</small></span></a>
+  </nav>
+  <div class="top-actions">
+    <span class="health" id="health" title="graph · llm">…</span>
+    <label class="country" id="country-box" title="申告する国 / Country of import" hidden><i data-lucide="globe"></i>
+      <select id="country"></select>
+    </label>
+    <select id="upload-importer" title="輸入者 / Importer">
+      <option value="">輸入者: 自動判定 / auto</option>
+    </select>
+    <label class="btn btn-ghost" title="ファイルから読む / Upload a file">
+      <i data-lucide="upload"></i><span class="lbl">ファイル</span>
+      <input type="file" id="laptop-file" accept="image/*,.heic,.heif" hidden>
+    </label>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="inbox">
+    <h2><i data-lucide="inbox"></i>受信 <small>/ Inbox</small><span class="count" id="inbox-count"></span></h2>
+    <figure class="qr" id="qr-box">
+      <img data-src="/api/qr" alt="QR" id="qr-img">
+      <figcaption><b><i data-lucide="smartphone"></i>スマホで撮影</b><span>Scan to shoot an invoice with your phone</span></figcaption>
+    </figure>
+    <a class="phone-shoot" href="/upload"><i data-lucide="camera"></i><span>インボイスを撮影<small>Photograph an invoice</small></span><i data-lucide="chevron-right"></i></a>
+    <select id="sample-pick" title="サンプルで試す / Try a sample" hidden>
+      <option value="">サンプルで試す / Try a sample</option>
+    </select>
+    <ul id="inbox-list" class="inbox-list"><li class="empty">申告はまだありません / No declarations yet</li></ul>
+  </aside>
+
+  <main class="content">
+    <section id="view-review" class="view active">
+      <div id="review-empty" class="placeholder">
+        <i data-lucide="scan-line"></i>
+        <p>インボイスを撮影すると、ここに表示されます。</p>
+        <p class="en">Photograph an invoice and it appears here.</p>
+      </div>
+      <div id="review" class="review" hidden>
+        <section class="imgpane" id="imgpane">
+          <img id="invoice-img" alt="invoice / インボイス">
+          <div class="img-missing"><i data-lucide="image-off"></i><b>画像は保存されていません</b>過去の申告は明細のみ保存しています<br><span>No stored image: past declarations keep the lines only</span></div>
+          <p class="hint"><i data-lucide="zoom-in"></i>クリックで拡大 / Click to zoom</p>
+        </section>
+        <section class="detail" id="detail"></section>
+      </div>
+      <footer class="confirmbar" id="confirmbar" hidden>
+        <label class="broker"><i data-lucide="user-check"></i>通関士 / Broker
+          <input type="text" id="broker" value="田中" maxlength="20">
+        </label>
+        <span class="remaining" id="remaining"></span>
+        <button class="btn btn-primary" id="confirm-btn" type="button" disabled>確定 / Confirm</button>
+      </footer>
+    </section>
+
+    <section id="view-team" class="view">
+      <div class="team">
+        <div class="team-head">
+          <h2><i data-lucide="users"></i>チーム / Team</h2>
+          <p class="en">誰が何をいつ承認したか。事後調査の日のための記録です。 / Who approved what, and when: the record for the day customs audits you.</p>
+          <button class="btn" id="team-reload" type="button"><i data-lucide="refresh-cw"></i>再読込 / Reload</button>
+        </div>
+        <div class="team-grid">
+          <section>
+            <h3><i data-lucide="badge-check"></i>通関士 / Brokers</h3>
+            <table class="team-table" id="team-brokers"><thead><tr><th>通関士 / Broker</th><th class="num">承認品目 / Items</th><th class="num">使用回数 / Uses</th><th>最終 / Last</th></tr></thead><tbody></tbody></table>
+          </section>
+          <section>
+            <h3><i data-lucide="building-2"></i>輸入者 / Importers</h3>
+            <table class="team-table" id="team-importers"><thead><tr><th>輸入者 / Importer</th><th class="num">承認品目 / Items</th><th>通関士 / Brokers</th><th class="num">インボイス外 / Outside</th></tr></thead><tbody></tbody></table>
+          </section>
+        </div>
+        <section>
+          <h3><i data-lucide="scroll-text"></i>監査ログ / Audit log <span class="en" id="team-count"></span></h3>
+          <table class="team-table" id="team-log"><thead><tr><th>承認日 / Approved</th><th>通関士 / By</th><th>輸入者 / Importer</th><th>インボイスの言葉 / Words on invoice</th><th>HS</th><th class="num">n</th></tr></thead><tbody></tbody></table>
+        </section>
+        <p class="graph-msg" id="team-msg" hidden></p>
+      </div>
+    </section>
+
+    <section id="view-graph" class="view">
+      <div class="graph-toolbar">
+        <label><i data-lucide="building-2"></i>輸入者 / Importer
+          <select id="graph-importer"></select>
+        </label>
+        <button class="btn" id="graph-reload" type="button"><i data-lucide="refresh-cw"></i>再読込 / Reload</button>
+        <ul class="legend">
+          <li><i class="lg importer"></i>輸入者 / Importer</li>
+          <li><i class="lg desc"></i>書かれた言葉 / Words on invoice</li>
+          <li><i class="lg hs6"></i>HS 6桁 / Subheading</li>
+          <li><i class="lg hs4"></i>HS 4桁 / Heading</li>
+          <li><i class="lg hs2"></i>類 / Chapter</li>
+          <li><i class="lg supplier"></i>仕入先 / Supplier</li>
+          <li><i class="lg addon"></i>インボイス外の支払い / Paid outside invoice</li>
+          <li><i class="lg learned"></i>今回の学習 / Just learned</li>
+        </ul>
+      </div>
+      <div id="graph" class="graph"></div>
+      <p id="graph-msg" class="graph-msg" hidden></p>
+    </section>
+  </main>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="overlay-card" id="overlay-card"></div>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="/static/trace.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

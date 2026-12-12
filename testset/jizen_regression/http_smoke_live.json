@@ -1,0 +1,188 @@
+[
+ {
+  "check": "health",
+  "ok": true,
+  "detail": "{'ok': True, 'graph': 'neo4j', 'llm': 'nebius'}",
+  "ms": null
+ },
+ {
+  "check": "models",
+  "ok": true,
+  "detail": "{\"reader_a\": \"Qwen/Qwen3.8-27B\", \"reader_b\": \"nvidia/Nemotron-3.5-Super-VL\", \"embed\": \"Qwen/Qwen3-Embedding-8B",
+  "ms": null
+ },
+ {
+  "check": "selftest: all probes ok/warn",
+  "ok": true,
+  "detail": "neo4j=ok(428ms); vector=ok(758ms); reader_a=ok(1581ms); reader_b=ok(1280ms); picker=ok(1026ms)",
+  "ms": 1598
+ },
+ {
+  "check": "page /",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /: 22 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /app",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /app: 11 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /upload",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /upload: 8 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /dashboard",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /dashboard: 7 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /architecture",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /architecture: 8 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "page /market",
+  "ok": true,
+  "detail": "HTTP 200",
+  "ms": null
+ },
+ {
+  "check": "page /market: 8 static refs resolve",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "public results.json has no bug list",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "importers",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "countries",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "samples listed",
+  "ok": true,
+  "detail": "kirari-1207, kirari-1214, minami-0388, set-a, set-b, set-c",
+  "ms": null
+ },
+ {
+  "check": "HS search: steel bolt → 7318.15 in top 5",
+  "ok": false,
+  "detail": "731511, 731512, 731519, 731520, 731581",
+  "ms": 3114
+ },
+ {
+  "check": "graph minami",
+  "ok": true,
+  "detail": "20 nodes",
+  "ms": null
+ },
+ {
+  "check": "audit + team",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "history summary",
+  "ok": true,
+  "detail": "{\"declarations\": 58, \"lines\": 202, \"questions\": 83, \"auto_rate\": 0.891, \"goods_value_jpy\": 67553991,",
+  "ms": null
+ },
+ {
+  "check": "history list",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "qr",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "sample kirari-1207: 5 lines, ≥4 green, cif",
+  "ok": true,
+  "detail": "['green', 'green', 'green', 'green', 'amber'] ['cif']",
+  "ms": 13587
+ },
+ {
+  "check": "declaration readable",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "image readable",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "export csv",
+  "ok": true,
+  "detail": "",
+  "ms": null
+ },
+ {
+  "check": "sample minami-0388: mould + free parts + cif, LED conflict amber",
+  "ok": true,
+  "detail": "['addon:free_parts', 'addon:mould', 'cif'] LED=['amber']",
+  "ms": 6421
+ },
+ {
+  "check": "sample set-c in US mode: AC adapter red, mould + free parts flagged",
+  "ok": true,
+  "detail": "{'USB-C cable 1m': 'green', 'AC adapter 65W': 'red', 'LED module 12V': 'green'} ['addon:free_parts', 'addon:mould', 'fob'] country=US",
+  "ms": 5707
+ }
+]
