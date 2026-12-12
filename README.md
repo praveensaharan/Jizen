@@ -5,7 +5,7 @@
 
 Jizen helps a licensed customs broker check an import declaration the way customs will audit it. Two AI models read a photo of the supplier's invoice independently. A Neo4j graph remembers what each importer's broker approved before, and any money the importer paid the supplier outside the invoice. A person answers only what is new.
 
-**Live demo:** https://jizen-894526891132.asia-northeast1.run.app · Built by **Team Jizen** · All companies and people in the demo are fictional.
+**Live demo:** https://jizen-894526891132.asia-northeast1.run.app · **Slides:** [Jizen presentation (PDF)](docs/Jizen-presentation.pdf) · Built by **Team Jizen** · All companies and people in the demo are fictional.
 
 ![Jizen review screen: the invoice photo on the left; on the right, a ¥1,800,000 mould paid outside the invoice, asked as one question](docs/images/review.png)
 
