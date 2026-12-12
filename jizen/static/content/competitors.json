@@ -7,18 +7,21 @@
  "sources": [
   {
    "id": "nec_trial",
-   "title": "NEC AI税番判定サポート: free trial (PR TIMES, 2026-05)",
-   "url": "https://prtimes.jp/main/html/rd/p/000001347.000078149.html"
+   "title": "NEC AI Tariff Classification Support: free trial (PR TIMES, 2026-05)",
+   "url": "https://prtimes.jp/main/html/rd/p/000001347.000078149.html",
+   "title_ja": "NEC AI税番判定サポート: free trial (PR TIMES, 2026-05)"
   },
   {
    "id": "nec_update",
-   "title": "NEC AI税番判定サポート: 5 new functions, 2026-08-20 (Cloud Watch)",
-   "url": "https://cloud.watch.impress.co.jp/docs/news/2134975.html"
+   "title": "NEC AI Tariff Classification Support: 5 new functions, 2026-08-20 (Cloud Watch)",
+   "url": "https://cloud.watch.impress.co.jp/docs/news/2134975.html",
+   "title_ja": "NEC AI税番判定サポート: 5 new functions, 2026-08-20 (Cloud Watch)"
   },
   {
    "id": "nec_platform",
-   "title": "NEC 通関プラットフォーム",
-   "url": "https://jpn.nec.com/logistics_service/tsuukan/index.html"
+   "title": "NEC customs platform",
+   "url": "https://jpn.nec.com/logistics_service/tsuukan/index.html",
+   "title_ja": "NEC 通関プラットフォーム"
   },
   {
    "id": "shippio_clear",
@@ -67,8 +70,9 @@
   },
   {
    "id": "mof_audit",
-   "title": "MOF 輸入事後調査 令和7事務年度 (2026-11-11)",
-   "url": "https://www.mof.go.jp/policy/customs_tariff/trade/collection/ka20261111_1.html"
+   "title": "Ministry of Finance: post-clearance audit results, FY2025 (2026-11-11)",
+   "url": "https://www.mof.go.jp/policy/customs_tariff/trade/collection/ka20261111_1.html",
+   "title_ja": "MOF 輸入事後調査 令和7事務年度 (2026-11-11)"
   },
   {
    "id": "cbp_h350722",
@@ -101,7 +105,7 @@
   ],
   "gaps": [
    {
-    "en": "Stops at 6-digit HS: no Japan 9-digit codes, duty rates, EPA or 他法令 checks yet.",
+    "en": "Stops at 6-digit HS: no Japan 9-digit codes, duty rates, EPA or other-agency (permit) checks yet.",
     "ja": "HS 6桁まで: 9桁の統計品目番号・税率・EPA・他法令チェックは未対応。"
    },
    {
@@ -125,7 +129,7 @@
  "competitors": [
   {
    "id": "nec",
-   "name": "NEC AI税番判定サポート",
+   "name": "NEC AI Tariff Classification Support",
    "country": "JP",
    "kind": {
     "en": "Classification assistant (large IT vendor)",
@@ -163,7 +167,8 @@
     "nec_update",
     "nec_platform"
    ],
-   "verified": true
+   "verified": true,
+   "name_ja": "NEC AI税番判定サポート"
   },
   {
    "id": "shippio",
@@ -432,7 +437,7 @@
   "rows": [
    {
     "competitor_id": "jizen",
-    "name": "Jizen 事前",
+    "name": "Jizen",
     "scores": {
      "reads_invoice": 2,
      "hs_suggest": 2,
@@ -447,7 +452,7 @@
    },
    {
     "competitor_id": "nec",
-    "name": "NEC AI税番判定サポート",
+    "name": "NEC AI Tariff Classification Support",
     "scores": {
      "reads_invoice": 2,
      "hs_suggest": 2,
@@ -458,7 +463,8 @@
      "filing": 1,
      "japan": 2,
      "global": 0
-    }
+    },
+    "name_ja": "NEC AI税番判定サポート"
    },
    {
     "competitor_id": "shippio",

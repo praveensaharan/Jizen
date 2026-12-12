@@ -20,6 +20,13 @@ sys.path.insert(0, str(HERE))
 import run_regression as rr  # noqa: E402
 
 GOLDEN = json.loads((HERE / "golden.json").read_text(encoding="utf-8")) if (HERE / "golden.json").is_file() else {}
+LIVE = json.loads((HERE / "results.json").read_text(encoding="utf-8")) if (HERE / "results.json").is_file() else {}
+
+
+def _timing_dependent(cid: str) -> bool:
+    """A reader that missed the live deadline still finishes and fills the cache, so replay sees a reading live didn't."""
+    r = LIVE.get(cid) or {}
+    return r.get("http") == 503 or (r.get("decl") or {}).get("readers_ok", 2) < 2
 
 
 @pytest.fixture(scope="module")
@@ -40,6 +47,8 @@ CASES = [c for c in rr.load_cases() if c["id"] in GOLDEN]
 def test_case_replays_like_the_live_run(env, case):
     if not _cached(env, case) and GOLDEN[case["id"]].get("http") != 422:
         pytest.skip("no cached reading")
+    if _timing_dependent(case["id"]):
+        pytest.skip("a reader timed out in the live run; not replayable")
     rec, gold = rr.run_case(env, case)
     for k, v in gold.items():
         assert v == GOLDEN.get(k, v), f"{k}: live {GOLDEN.get(k)} vs replay {v}"

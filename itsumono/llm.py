@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import json
 import math
+import os
 from typing import Protocol
 
 import openai
@@ -48,7 +49,7 @@ class _OpenAICompatLLM:
 
     _client = None
 
-    def _extra_params(self) -> dict:
+    def _extra_params(self, model: str = "") -> dict:
         """Per-provider request params (e.g. temperature)."""
         return {}
 
@@ -66,7 +67,7 @@ class _OpenAICompatLLM:
                 messages=[{"role": "system", "content": sys_text}, {"role": "user", "content": user_content}],
                 response_format=response_format,
                 timeout=timeout_s,
-                **self._extra_params(),
+                **self._extra_params(wire_model),
             )
             return resp.choices[0].message.content
 
@@ -101,8 +102,15 @@ class _OpenAICompatLLM:
 
 
 class NebiusLLM(_OpenAICompatLLM):
-    def _extra_params(self) -> dict:
-        return {"temperature": 0}
+    # Vision readers that think before answering spend 6-15k hidden tokens on dense pages (26-34 s); with thinking off
+    # they answer in 3-8 s and read the same lines (measured on 123 test documents). Only the listed models change.
+    NO_THINK = {m.strip() for m in os.getenv("NO_THINK_MODELS", "nvidia/Nemotron-3.5-Super-VL").split(",") if m.strip()}
+
+    def _extra_params(self, model: str = "") -> dict:
+        p: dict = {"temperature": 0}
+        if model in self.NO_THINK:
+            p["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+        return p
 
     def __init__(self, settings):
         self._embed_model = settings.embed_model

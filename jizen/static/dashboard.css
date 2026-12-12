@@ -244,3 +244,40 @@ table.decl tbody tr:hover, table.decl tbody tr:focus-visible { background: var(-
   #print-report .kgrid b { display: block; font-size: 15px; }
   #print-report tr { break-inside: avoid; }
 }
+
+/* ---------- one language at a time (same key and rule as the home page) ---------- */
+html:not([lang="ja"]) .t[lang="ja"], html[lang="ja"] .t[lang="en"] { display: none !important; }
+.logo { display: block; width: 30px; height: 30px; border-radius: 7px; }
+.logo.small { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; border-radius: 4px; }
+.lang-toggle { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border: 1px solid var(--rule); border-radius: var(--pill); background: var(--card); color: var(--ink); font-weight: 700; font-size: 13px; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+.lang-toggle:hover { background: var(--paper-2); color: var(--accent); border-color: var(--rule-strong); }
+.lang-toggle svg { width: 16px; height: 16px; }
+.dnav-links a { white-space: nowrap; }
+
+/* ---------- steps: 1 pick a period → 2 export ---------- */
+.step { display: inline-flex; align-items: center; gap: 8px; margin: 0; align-self: center; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.step b, .step-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; flex: none; }
+.jump { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--pill); background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; transition: background .2s var(--ease), transform .2s var(--ease); }
+.jump .step-num { background: var(--accent); }
+.jump svg { width: 15px; height: 15px; }
+.jump:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 12%); }
+.export-label { font-weight: 700; color: var(--ink); font-size: 13px; }
+.export-label .step-num { margin-right: 2px; background: var(--accent); }
+.export.pulse .btn-primary, .export.pulse .btn { animation: nudge .9s var(--ease) 1; }
+@keyframes nudge { 0%, 100% { transform: none; } 35% { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(179, 48, 31, .18); } }
+
+/* ---------- KPI help and emphasis ---------- */
+.tile-sub b { color: var(--ink-2); font-weight: 700; }
+.tile-help { margin: 6px 0 0; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 12px; line-height: 1.45; color: var(--muted); }
+.hero-tile .tile-help { border-top-color: color-mix(in srgb, var(--accent) 25%, var(--rule)); }
+@media (max-width: 720px) { .step { width: 100%; } .jump { display: none; } .lang-toggle { height: 34px; padding: 0 10px; } }
+.tile-help { margin-top: auto; }
+.tile-sub { margin-bottom: 8px; }
+.lang-toggle { white-space: nowrap; flex: none; }
+@media (max-width: 720px) {
+  .dnav-row { gap: 8px; }
+  .dnav-links { gap: 0; }
+  .dnav-links a { padding: 7px; }
+  .lang-toggle svg { display: none; }
+}
+@media (max-width: 420px) { .wordmark > span { display: none; } }

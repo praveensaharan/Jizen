@@ -18,18 +18,23 @@
   const getJSON = async (u) => { try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
 
   // ---------- language toggle, scroll progress ----------
+  // On /market this file owns the language toggle and the scroll bar; on the home page home.js does, and these
+  // sections only follow the language (the bubble chart redraws, everything else is paired spans).
+  const OWN = document.body.classList.contains("page-market");
   const toggle = $("#lang-toggle");
-  toggle.setAttribute("aria-pressed", String(JA()));
-  toggle.addEventListener("click", () => {
-    document.documentElement.lang = JA() ? "en" : "ja";
+  if (OWN && toggle) {
     toggle.setAttribute("aria-pressed", String(JA()));
-    try { localStorage.setItem("jizen-lang", document.documentElement.lang); } catch (e) { /* private mode */ }
-    if (lastBubble) drawBubble(lastBubble);
-  });
-  const bar = $(".scroll-progress i");
-  const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; };
-  document.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+    toggle.addEventListener("click", () => {
+      document.documentElement.lang = JA() ? "en" : "ja";
+      toggle.setAttribute("aria-pressed", String(JA()));
+      try { localStorage.setItem("jizen-lang", document.documentElement.lang); } catch (e) { /* private mode */ }
+    });
+    const bar = $(".scroll-progress i");
+    const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; };
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  new MutationObserver(() => { if (lastBubble) drawBubble(lastBubble); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   // ---------- motion helpers ----------
   let io = null;
@@ -59,32 +64,33 @@
 
   // ---------- words we use (our own copy: the terms a newcomer trips on) ----------
   const GLOSSARY = [
-    { term: "通関士", read: "tsūkanshi", icon: "badge-check",
-      en: "Licensed customs specialist. Passes a national exam, then reviews and signs each declaration. 8,372 in Japan.",
+    { term: "通関士", en_term: "Licensed customs broker", read: "tsūkanshi", icon: "badge-check",
+      en: "Passes a national exam, then reviews and signs each declaration. 8,372 in Japan.",
       ja: "国家試験に合格し、申告書を審査・記名する有資格者。国内8,372人。" },
-    { term: "通関業者", read: "tsūkan gyōsha", icon: "building-2",
-      en: "Customs broker firm. A licensed company that files declarations for importers. 988 firms in Japan.",
+    { term: "通関業者", en_term: "Customs broker firm", read: "tsūkan gyōsha", icon: "building-2",
+      en: "A licensed company that files declarations for importers. 988 firms in Japan.",
       ja: "輸入者に代わって申告する許可を持つ会社。国内988社。" },
-    { term: "輸入者", read: "yunyūsha", icon: "factory",
-      en: "Importer. Owns the goods and pays the duty, including the back tax when an audit finds an error.",
+    { term: "輸入者", en_term: "Importer", read: "yunyūsha", icon: "factory",
+      en: "Owns the goods and pays the duty, including the back tax when an audit finds an error.",
       ja: "貨物の持ち主で、関税を払う人。事後調査で誤りが見つかれば追徴税も払う。" },
-    { term: "事後調査", read: "jigo chōsa", icon: "search-check",
-      en: "Post-clearance audit. Customs re-checks past declarations months later. 72.3% of audited importers had under-declared.",
+    { term: "事後調査", en_term: "Post-clearance audit", read: "jigo chōsa", icon: "search-check",
+      en: "Customs re-checks past declarations months later. 72.3% of audited importers had under-declared.",
       ja: "許可の数か月後に税関が過去の申告を調べること。調査対象の72.3%に申告漏れ等。" },
-    { term: "加算要素", read: "kasan yōso", icon: "hand-coins",
-      en: "Add-ons (US: assists). Money paid to the supplier outside the invoice, like moulds or free parts, that belongs in the customs value.",
+    { term: "加算要素", en_term: "Add-ons (US: assists)", read: "kasan yōso", icon: "hand-coins",
+      en: "Money paid to the supplier outside the invoice, like moulds or free parts, that belongs in the customs value.",
       ja: "インボイス外で仕入先に払った金型代や無償提供部品など、課税価格に含めるべき費用。" },
-    { term: "HS", read: "HS code", icon: "network",
+    { term: "HSコード", en_term: "HS code", read: "Harmonized System", icon: "network",
       en: "The world's product classification. The first 6 digits are shared by 212 economies; Japan adds 3, the US 4.",
       ja: "世界共通の品目分類。最初の6桁は212の国・地域で共通。日本は3桁、米国は4桁を追加。" },
-    { term: "CIF / FOB", read: "valuation basis", icon: "ship",
+    { term: "CIF / FOB", en_term: "CIF / FOB", read: "valuation basis", icon: "ship",
       en: "Whether freight and insurance are in the customs value. Japan, the EU and the UK include them (CIF); the US does not (FOB).",
       ja: "運賃・保険料を課税価格に含めるか。日本・EU・英国は含む (CIF)、米国は含まない (FOB)。" },
   ];
   function renderGlossary() {
+    if (!$("#glossary")) return;
     $("#glossary").innerHTML = GLOSSARY.map((g, i) => `
       <div class="gl" style="--i:${i}">
-        <dt>${ic(g.icon)}<span class="gl-term" lang="ja">${esc(g.term)}</span><span class="gl-read">${esc(g.read)}</span></dt>
+        <dt>${ic(g.icon)}<span class="gl-term">${T(g.en_term, g.term)}</span><span class="gl-read t" lang="en">${esc(g.read)}</span></dt>
         <dd>${T(g.en, g.ja)}</dd>
       </div>`).join("");
   }
@@ -99,8 +105,8 @@
       who: ["Owns the goods. Pays the supplier for the invoice, and sometimes separately for moulds or free parts.", "貨物の持ち主。インボイス代金のほか、金型代や無償部品を別に払うことがある。"],
       fear: ["Paying back tax and penalties when an audit finds an add-on that was left out.", "事後調査で加算漏れが見つかり、追徴税と加算税を払うこと。"],
       gives: ["Every payment made outside the invoice is kept per supplier and raised on the next declaration.", "インボイス外の支払いを仕入先ごとに記憶し、次の申告で必ず確認。"] },
-    { id: "broker", icon: "badge-check", en: "Broker firm · 通関士", ja: "通関業者 · 通関士", jizen: true, segs: ["broker_firm", "us_broker", "uk_declarant"],
-      who: ["Turns the invoice into a declaration: codes, values, add-ons. The 通関士 reviews and signs.", "インボイスを申告書にする (税番・価格・加算)。通関士が審査して記名。"],
+    { id: "broker", icon: "badge-check", en: "Broker firm · licensed broker", ja: "通関業者 · 通関士", jizen: true, segs: ["broker_firm", "us_broker", "uk_declarant"],
+      who: ["Turns the invoice into a declaration: codes, values, add-ons. A licensed broker reviews and signs it.", "インボイスを申告書にする (税番・価格・加算)。通関士が審査して記名。"],
       fear: ["Six times the volume with the same people, and a wrong declaration in their name.", "人数は同じで件数は6倍。自分の名前で誤った申告を出すこと。"],
       gives: ["Each line checked against this importer's own approvals; only new items become questions.", "各行をその輸入者の承認履歴と照合。新しい品目だけが質問になる。"] },
     { id: "customs", icon: "landmark", en: "Customs · NACCS", ja: "税関 · NACCS", segs: [],
@@ -115,6 +121,7 @@
   let segById = {};
   function renderChain() {
     const el = $("#chain");
+    if (!el) return;
     el.innerHTML = `
       <ol class="ch-steps" role="tablist" aria-label="${JA() ? "輸入の流れ" : "Steps of one import"}">
         ${CHAIN.map((c, i) => `
@@ -169,7 +176,7 @@
       <article class="seg-card seg-card--${st.cls} reveal" id="seg-${esc(s.id)}" data-seg="${esc(s.id)}" style="--i:${i}" tabindex="-1">
         <header>
           <span class="seg-ico">${ic(s.icon)}</span>
-          <div class="seg-names"><h4>${T(s.name_en, s.name_ja)}</h4><span class="seg-alt">${esc(JA() ? s.name_en : s.name_ja)}</span></div>
+          <div class="seg-names"><h4>${T(s.name_en, s.name_ja)}</h4><span class="seg-alt t" lang="ja">${esc(s.name_en)}</span></div>
           <span class="seg-stage">${T(st.en, st.ja)}<b>#${s.priority}</b></span>
         </header>
         <p class="seg-who">${T(s.who_en, s.who_ja)}</p>
@@ -189,8 +196,6 @@
       </article>`;
     }).join("");
     // the alt name flips with the language (the other language's name is "what we call them" there)
-    const flipAlt = () => $$(".seg-card").forEach((card) => { const s = segById[card.dataset.seg]; $(".seg-alt", card).textContent = JA() ? s.name_en : s.name_ja; });
-    toggle.addEventListener("click", flipAlt);
     $$(".seg-card").forEach((card) => {
       card.addEventListener("mouseenter", () => hiBubble(card.dataset.seg, true));
       card.addEventListener("mouseleave", () => hiBubble(card.dataset.seg, false));
@@ -329,7 +334,7 @@
     const rows = c.matrix.rows;
     const crit = c.matrix.criteria;
     const word = { 2: ["Yes", "あり"], 1: ["Partly", "一部"], 0: ["No public claim", "公表なし"] };
-    const short = (n) => n.replace(/\s*AI税番判定サポート/, "").replace(/ Tariff Code Classification/, "").replace(/ Classify$/, "");
+    const short = (n) => n.replace(/\s*AI税番判定サポート/, "").replace(/ AI Tariff Classification Support/, "").replace(/ Tariff Code Classification/, "").replace(/ Classify$/, "");
     $("#matrix").innerHTML = `<table class="matrix">
       <caption class="sr">${T("Feature comparison", "機能比較")}</caption>
       <thead><tr><th scope="col" class="mx-crit">${T("What it does", "できること")}</th>${rows.map((r, j) => `<th scope="col" class="${r.competitor_id === "jizen" ? "mx-us" : ""}" data-col="${j}"><button type="button" data-comp="${esc(r.competitor_id)}" title="${esc(r.name)}">${esc(short(r.name))}</button></th>`).join("")}</tr></thead>
@@ -360,7 +365,7 @@
     $("#comps").innerHTML = c.competitors.map((k, i) => `
       <article class="comp reveal" id="comp-${esc(k.id)}" data-region="${region(k)}" style="--i:${i % 3}" tabindex="-1">
         <header>
-          <div><h4>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.name)}${ic("arrow-up-right")}</a>` : esc(k.name)}</h4>
+          <div><h4>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${T(k.name, k.name_ja || k.name)}${ic("arrow-up-right")}</a>` : T(k.name, k.name_ja || k.name)}</h4>
             <p class="comp-kind">${TT(k.kind)}</p></div>
           <span class="chip chip--country">${ic("map-pin")}${esc(k.country)}</span>
         </header>
@@ -424,6 +429,7 @@
   // ---------- measured results (written by the test run) ----------
   function renderResults(r) {
     const el = $("#results-body");
+    if (!el) return;
     if (!r || !r.headline) {
       el.innerHTML = `<p class="res-empty reveal">${ic("flask-conical")}${T("The next test run publishes its numbers here. Until then, see the measured removal table on the home page.", "次の試験結果がここに表示されます。それまではホームの「外すと」表をご覧ください。")} <a class="inline-link" href="/#remove">${T("Open it", "開く")}</a></p>`;
       return;
@@ -491,6 +497,7 @@
 
   // ---------- hero doors ----------
   function renderDoors(cu, co, sc, re) {
+    if (!$("#mk-doors")) return;
     const doors = [
       { href: "#customers", icon: "users-round", n: cu ? cu.segments.length : null, en: "customer types, and what we call them", ja: "種類の顧客と、その呼び名" },
       { href: "#competitors", icon: "swords", n: co ? co.competitors.length : null, en: "competitors compared, honestly", ja: "社の競合と正直に比較" },
@@ -507,19 +514,20 @@
   }
 
   function renderSources(lists) {
+    if (!$("#sources")) return;
     const seen = new Set(), out = [];
     lists.flat().filter(Boolean).forEach((s) => { if (s.url && !seen.has(s.url)) { seen.add(s.url); out.push(s); } });
-    $("#sources").innerHTML = out.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("");
+    $("#sources").innerHTML = out.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${T(s.title, s.title_ja || s.title)}</a></li>`).join("");
   }
 
   async function main() {
     renderGlossary();
     const [cu, co, sc, re] = await Promise.all(["customers", "competitors", "scale", "results"].map((n) => getJSON(`/static/content/${n}.json`)));
-    const fail = (sel) => { $(sel).innerHTML = `<p class="res-empty">${ic("circle-alert")}${T("This part could not be loaded. Reload the page.", "読み込めませんでした。再読み込みしてください。")}</p>`; };
-    if (cu) renderSegments(cu); else fail("#segments");
+    const fail = (sel) => { if (!$(sel)) return; $(sel).innerHTML = `<p class="res-empty">${ic("circle-alert")}${T("This part could not be loaded. Reload the page.", "読み込めませんでした。再読み込みしてください。")}</p>`; };
+    if (cu && $("#segments")) renderSegments(cu); else fail("#segments");
     renderChain();
-    const s1 = co ? renderCompetitors(co) : (fail("#matrix"), []);
-    const s2 = sc ? renderScale(sc) : (fail("#scale-board"), []);
+    const s1 = co && $("#ahead-lag") ? renderCompetitors(co) : (fail("#matrix"), []);
+    const s2 = sc && $("#scale-board") ? renderScale(sc) : (fail("#scale-board"), []);
     renderResults(re);
     renderDoors(cu, co, sc, re);
     renderSources([cu ? cu.sources : [], s1, s2]);

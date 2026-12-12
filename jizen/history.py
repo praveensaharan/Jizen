@@ -13,6 +13,7 @@ from PIL import Image
 
 from jizen.data import JST, fmt_hs, hs_tree, load_importers
 from jizen.models import ConfirmRequest, ConfirmResult, Declaration
+from jizen.names import broker_en
 
 SUMMARY_KEYS = ["decl_id", "received_at", "importer_id", "supplier_name", "invoice_no", "currency", "lines", "green", "asked",
                 "questions", "flags", "goods_value_jpy", "addon_jpy", "outside_invoice_flagged_jpy", "taxable_jpy",
@@ -152,7 +153,8 @@ class History:
                         "flags": list(r.get("flags") or []), "goods_value_jpy": r.get("goods_value_jpy", 0),
                         "addon_jpy": r.get("addon_jpy", 0), "outside_invoice_flagged_jpy": r.get("outside_invoice_flagged_jpy", 0),
                         "taxable_jpy": r.get("taxable_jpy", 0), "chapters": json.loads(r.get("chapters_json") or "{}"),
-                        "broker": r.get("broker") or "", "status": r.get("status"), "seeded": bool(r.get("seeded")),
+                        "broker": r.get("broker") or "", "broker_en": broker_en(r.get("broker")),
+                        "status": r.get("status"), "seeded": bool(r.get("seeded")),
                         "country": r.get("country") or "JP",
                         "_rows": r.get("rows_json")})
         return out
@@ -248,7 +250,7 @@ def summary(hist: History, year=None, quarter=None, month=None, importer_id=None
         b = brokers.setdefault(r["broker"] or "?", [0, 0])
         b[0] += 1
         b[1] += r["lines"]
-    by_broker = sorted(({"name": n, "declarations": v[0], "lines_approved": v[1]} for n, v in brokers.items()),
+    by_broker = sorted(({"name": n, "name_en": broker_en(n), "declarations": v[0], "lines_approved": v[1]} for n, v in brokers.items()),
                        key=lambda x: -x["declarations"])
     from jizen.countries import profile
     by_country = []
@@ -264,7 +266,7 @@ def summary(hist: History, year=None, quarter=None, month=None, importer_id=None
 
 
 def export(hist: History, fmt: str, year=None, quarter=None, month=None, importer_id=None, status="all", q=None,
-           country=None) -> tuple[str, str, str]:
+           country=None, lang: str = "ja") -> tuple[str, str, str]:
     """(body, media type, filename)."""
     p = period(year, quarter, month)
     if p["year"] is None:
@@ -284,16 +286,18 @@ def export(hist: History, fmt: str, year=None, quarter=None, month=None, importe
                     "amount", "currency", "value_jpy", "status", "basis", "approved_by"])
         for i in items:
             for r in json.loads(i["_rows"] or "[]"):
-                w.writerow([i["decl_id"], i["received_at"][:16], i["importer_name_ja"], i["supplier_name"] or "", i["invoice_no"] or "",
-                            r["line"], r["desc"], r["hs"], r["qty"], r["unit"] or "", r["amount"], i["currency"] or "",
-                            r["value_jpy"], r["status"], r["basis"], r["approved_by"]])
+                w.writerow([i["decl_id"], i["received_at"][:16], i["importer_name_en" if lang == "en" else "importer_name_ja"],
+                            i["supplier_name"] or "", i["invoice_no"] or "", r["line"], r["desc"], r["hs"], r["qty"], r["unit"] or "",
+                            r["amount"], i["currency"] or "", r["value_jpy"], r["status"], r["basis"],
+                            broker_en(r["approved_by"]) if lang == "en" else r["approved_by"]])
         name = f"jizen_{label}_lines.csv"
     else:
         w.writerow(["decl_id", "received_at", "importer", "supplier", "invoice_no", "currency", "lines", "auto_passed", "asked",
                     "goods_value_jpy", "addon_jpy", "outside_invoice_flagged_jpy", "taxable_jpy", "broker", "status"])
         for i in items:
-            w.writerow([i["decl_id"], i["received_at"][:16], i["importer_name_ja"], i["supplier_name"] or "", i["invoice_no"] or "",
-                        i["currency"] or "", i["lines"], i["green"], i["asked"], i["goods_value_jpy"], i["addon_jpy"],
-                        i["outside_invoice_flagged_jpy"], i["taxable_jpy"], i["broker"], i["status"]])
+            w.writerow([i["decl_id"], i["received_at"][:16], i["importer_name_en" if lang == "en" else "importer_name_ja"],
+                        i["supplier_name"] or "", i["invoice_no"] or "", i["currency"] or "", i["lines"], i["green"], i["asked"],
+                        i["goods_value_jpy"], i["addon_jpy"], i["outside_invoice_flagged_jpy"], i["taxable_jpy"],
+                        i["broker_en"] if lang == "en" else i["broker"], i["status"]])
         name = f"jizen_{label}.csv"
     return "﻿" + buf.getvalue(), "text/csv; charset=utf-8", name

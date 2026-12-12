@@ -9,11 +9,31 @@
    "start_ja": "URLを開き、スマホでインボイスを撮るだけ。インストール・設定なし。",
    "start_en": "Open the URL and photograph the invoice. Nothing to install or set up.",
    "features": [
-    {"ja": "スマホで撮影 → 約10秒で審査画面", "en": "Phone photo → review screen in about 10 s", "next": false},
-    {"ja": "自分の承認履歴が使うほど育ち、同じ品目は次回から緑", "en": "Your approval memory grows as you work; the same item is green next time", "next": false},
-    {"ja": "サンプルと動作確認ボタンで、印刷なしですぐ試せる", "en": "Try it at once with sample invoices and the system check", "next": false},
-    {"ja": "Excel用CSV・JSONで書き出し", "en": "Export to Excel-ready CSV or JSON", "next": false},
-    {"ja": "無料枠のあと、申告1件ごとの従量課金", "en": "Free tier, then pay per declaration", "next": true}
+    {
+     "ja": "スマホで撮影 → 約10秒で審査画面",
+     "en": "Phone photo → review screen in about 10 s",
+     "next": false
+    },
+    {
+     "ja": "自分の承認履歴が使うほど育ち、同じ品目は次回から緑",
+     "en": "Your approval memory grows as you work; the same item is green next time",
+     "next": false
+    },
+    {
+     "ja": "サンプルと動作確認ボタンで、印刷なしですぐ試せる",
+     "en": "Try it at once with sample invoices and the system check",
+     "next": false
+    },
+    {
+     "ja": "Excel用CSV・JSONで書き出し",
+     "en": "Export to Excel-ready CSV or JSON",
+     "next": false
+    },
+    {
+     "ja": "無料枠のあと、申告1件ごとの従量課金",
+     "en": "Free tier, then pay per declaration",
+     "next": true
+    }
    ]
   },
   {
@@ -21,17 +41,45 @@
    "name_ja": "企業・チーム",
    "name_en": "Enterprise",
    "for_ja": "複数の通関士がいる通関業者、輸入部門のある企業",
-   "for_en": "Broker firms with several 通関士, and companies with an import team",
+   "for_en": "Broker firms with several licensed customs brokers, and companies with an import team",
    "start_ja": "過去の申告履歴 (CSV) と顧客・仕入先を取り込み、初日から記憶ありで開始。",
    "start_en": "Load past declarations, clients and suppliers from CSV, so the memory works from day one.",
    "features": [
-    {"ja": "承認履歴をチームで共有: 佐藤さんの承認が田中さんの次の申告を緑にする", "en": "Shared memory: an approval by 佐藤 turns 田中's next declaration green", "next": false},
-    {"ja": "監査ログ: 誰が・いつ・何を承認したか (事後調査への備え)", "en": "Audit log: who approved what, and when (ready for a post-clearance audit)", "next": false},
-    {"ja": "顧客 (輸入者) ごとの記憶と、インボイス外の支払い (金型代・無償提供部品) の管理", "en": "Per-client memory, and payments made outside the invoice (moulds, free parts)", "next": false},
-    {"ja": "API・JSON・申告入力CSVで通関ソフトやERPと連携", "en": "API, JSON and entry CSV to connect broker software or an ERP", "next": false},
-    {"ja": "作成者 → 通関士の二段階承認", "en": "Two-step approval: preparer → 通関士", "next": true},
-    {"ja": "SSO・権限管理・国内リージョン／オンプレミス", "en": "SSO, roles, Japan-region or on-premises hosting", "next": true},
-    {"ja": "NACCSへの直接連携", "en": "Direct NACCS filing", "next": true}
+    {
+     "ja": "承認履歴をチームで共有: 佐藤さんの承認が田中さんの次の申告を緑にする",
+     "en": "Shared memory: an approval by Sato turns Tanaka's next declaration green",
+     "next": false
+    },
+    {
+     "ja": "監査ログ: 誰が・いつ・何を承認したか (事後調査への備え)",
+     "en": "Audit log: who approved what, and when (ready for a post-clearance audit)",
+     "next": false
+    },
+    {
+     "ja": "顧客 (輸入者) ごとの記憶と、インボイス外の支払い (金型代・無償提供部品) の管理",
+     "en": "Per-client memory, and payments made outside the invoice (moulds, free parts)",
+     "next": false
+    },
+    {
+     "ja": "API・JSON・申告入力CSVで通関ソフトやERPと連携",
+     "en": "API, JSON and entry CSV to connect broker software or an ERP",
+     "next": false
+    },
+    {
+     "ja": "作成者 → 通関士の二段階承認",
+     "en": "Two-step approval: preparer → licensed broker",
+     "next": true
+    },
+    {
+     "ja": "SSO・権限管理・国内リージョン／オンプレミス",
+     "en": "SSO, roles, Japan-region or on-premises hosting",
+     "next": true
+    },
+    {
+     "ja": "NACCSへの直接連携",
+     "en": "Direct NACCS filing",
+     "next": true
+    }
    ]
   }
  ]

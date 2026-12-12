@@ -536,7 +536,7 @@ GROUPS = [("generated_clean", {"rule", "demo"}, "Jizen-layout invoices, clean", 
           ("ipp_benchmark", {"ipp"}, "Public benchmark invoices (synthetic handwriting)", "公開ベンチマーク (手書き風)"),
           ("real_modern", {"real_modern"}, "Real photos: TW/IN/PT/US-CN invoices", "実写: 台湾・インド・ポルトガル・米中"),
           ("real_stress", {"real_stress"}, "Real photos: JP slips, 1857–1918 bills", "実写: 日本の伝票・19世紀の請求書"),
-          ("user_data", {"user_data"}, "Your invoices", "お客様のインボイス")]
+          ("user_data", {"user_data"}, "Supplier-style invoices, phone photos (generated)", "仕入先形式のインボイス・スマホ撮影 (生成)")]
 
 
 def _ratio(a, b):
@@ -686,7 +686,44 @@ def write_summary(records: list[dict], env: Env) -> None:
         (pub / "results.json").write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _patch_nothink(models: set[str]) -> None:
+    """Experiment only (no jizen code changes): ask these models to answer without hidden reasoning."""
+    import itsumono.llm as L
+    tl = threading.local()
+    orig_extra, orig_complete = L.NebiusLLM._extra_params, L._OpenAICompatLLM._complete
+
+    def _extra_params(self):
+        p = dict(orig_extra(self))
+        if getattr(tl, "model", None) in models:
+            p["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+        return p
+
+    def _complete(self, model, *a, **k):
+        tl.model = model
+        try:
+            return orig_complete(self, model, *a, **k)
+        finally:
+            tl.model = None
+    L.NebiusLLM._extra_params = _extra_params
+    L._OpenAICompatLLM._complete = _complete
+
+
+def _write_experiment(records: list[dict], env: Env, started: float) -> int:
+    rs = reader_stats(records)
+    n_fail = sum(1 for r in records if r["fails"])
+    doc = {"run_at": datetime.now(JST).isoformat(timespec="seconds"), "suffix": OUT_SUFFIX, "seconds": round(time.monotonic() - started),
+           "cases": len(records), "cases_failed": n_fail, "reader_stats": rs, "records": records}
+    (HERE / f"report{OUT_SUFFIX}.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    print(json.dumps({k: v for k, v in doc.items() if k != "records"}, ensure_ascii=False, indent=1))
+    return 1 if n_fail else 0
+
+
+OUT_SUFFIX = ""  # set by --out-suffix: experiment runs write report{suffix}.* / results{suffix}.json and nothing else
+
+
 def write_report(records: list[dict], env: Env, started: float, golden: dict, update_golden: bool) -> int:
+    if OUT_SUFFIX:
+        return _write_experiment(records, env, started)
     old_golden = json.loads((HERE / "golden.json").read_text(encoding="utf-8")) if (HERE / "golden.json").is_file() else {}
     drift = []
     if env.offline and old_golden:
@@ -818,7 +855,13 @@ def main(argv=None) -> int:
     ap.add_argument("--cache-dir", default=str(HERE / "cache"))
     ap.add_argument("--update-golden", action="store_true")
     ap.add_argument("--summary-only", action="store_true", help="rebuild report.md/summary.json from results.json, no run")
+    ap.add_argument("--nothink", default="", help="experiment: send these reader models enable_thinking=false (comma list)")
+    ap.add_argument("--out-suffix", default="", help="experiment: write report<suffix>.* only (no golden/summary/publish)")
     a = ap.parse_args(argv)
+    global OUT_SUFFIX
+    OUT_SUFFIX = a.out_suffix
+    if a.nothink:
+        _patch_nothink(set(a.nothink.split(",")))
     env = Env(a.offline, Path(a.cache_dir))
     started = time.monotonic()
     if a.summary_only:

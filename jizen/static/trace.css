@@ -94,3 +94,5 @@
   .jt-lanes { grid-template-columns: repeat(2, 1fr); }
   .jt-log li { grid-template-columns: 40px 1fr; } .jt-log .who { grid-column: 2; } .jt-log .what { grid-column: 1 / -1; } .jt-log .meta { grid-column: 1 / -1; text-align: left; }
 }
+/* one language at a time (html lang: English by default, Japanese after the toggle) */
+html:not([lang="ja"]) .jt .t[lang="ja"], html[lang="ja"] .jt .t[lang="en"] { display: none !important; }

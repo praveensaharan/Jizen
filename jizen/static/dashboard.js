@@ -11,6 +11,12 @@
   const PAGE = 12;
   const MONTHS_JA = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
   const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  /* one language at a time: <html lang> is "en" (default) or "ja", stored under the home page's key */
+  const JA = () => document.documentElement.lang === "ja";
+  const t = (ja, en) => (JA() ? ja : en);
+  const BROKER_EN = { "田中": "Tanaka", "佐藤": "Sato", "鈴木": "Suzuki" };
+  const brokerName = (ja, en) => (ja ? t(ja, en || BROKER_EN[ja] || ja) : "—");
+  const importerName = (it) => t(shortName(it.importer_name_ja || it.name_ja), it.importer_name_en || it.name_en || "");
 
   const state = { year: 2026, quarter: "", month: "", importer: "", status: "all", q: "", sort: { key: "received_at", dir: -1 }, page: 0,
                   mock: params.get("mock") === "1", items: [], importers: [], animate: true };
@@ -34,7 +40,8 @@
     const m = [1, 2, 2.5, 5, 10].find((x) => x * p >= raw) * p;
     return { max: m * steps, step: m };
   }
-  const monthLabel = (ym) => { const m = +ym.slice(5, 7); return MONTHS_JA[m - 1]; };
+  const monthLabel = (ym) => { const m = +ym.slice(5, 7); return t(MONTHS_JA[m - 1], MONTHS_EN[m - 1]); };
+  const monthLong = (ym) => { const m = +ym.slice(5, 7); return t(`${ym.slice(0, 4)}年${m}月`, `${MONTHS_EN[m - 1]} ${ym.slice(0, 4)}`); };
   const monthLabelEn = (ym) => MONTHS_EN[+ym.slice(5, 7) - 1];
 
   /* ---------------- tiny DOM helpers ---------------- */
@@ -87,6 +94,9 @@
   const CHAPTERS = { "39": "Plastics and articles thereof", "42": "Articles of leather; handbags and similar containers", "44": "Wood and articles of wood",
     "48": "Paper and paperboard", "63": "Other made up textile articles", "69": "Ceramic products", "70": "Glass and glassware",
     "73": "Articles of iron or steel", "84": "Machinery and mechanical appliances", "85": "Electrical machinery and equipment", "96": "Miscellaneous manufactured articles" };
+  const CHAPTERS_JA = { "39": "プラスチック製品", "40": "ゴム製品", "42": "革製品・バッグ類", "44": "木材・木製品", "48": "紙・板紙", "63": "紡織用繊維のその他の製品",
+    "69": "陶磁製品", "70": "ガラス・ガラス製品", "73": "鉄鋼製品", "84": "機械類", "85": "電気機器", "96": "雑品" };
+  const chapterDesc = (r) => t(CHAPTERS_JA[r.chapter] || r.desc || "", (r.desc || "").split(/[;,]/)[0]);
   function buildMock() {
     let seed = 20261212;
     const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
@@ -131,7 +141,7 @@
       return { decl_id: `${imp}-${iso.slice(0, 19).replace(/\D/g, "")}-${Math.floor(rnd() * 0xffffff).toString(16).padStart(6, "0")}`,
         received_at: iso, importer_id: imp, importer_name_ja: io.name_ja, importer_name_en: io.name_en, supplier_name: sup, invoice_no: inv, currency: "USD",
         lines, green, asked: lines - green, flags, goods_value_jpy: goods, addon_jpy: addon, outside_invoice_flagged_jpy: flagged, taxable_jpy: goods + addon,
-        chapters, broker, status: "confirmed", seeded: true };
+        chapters, broker, broker_en: BROKER_EN[broker] || broker, status: "confirmed", seeded: true };
     }
   }
   let MOCK = null;
@@ -170,7 +180,7 @@
     const chap = {};
     items.forEach((x) => Object.entries(x.chapters || {}).forEach(([c, v]) => { chap[c] = chap[c] || { chapter: c, desc: CHAPTERS[c] || "", value_jpy: 0, lines: 0 }; chap[c].value_jpy += v; chap[c].lines += 1; }));
     const br = {};
-    conf.forEach((x) => { const b = x.broker || "?"; br[b] = br[b] || { name: b, declarations: 0, lines_approved: 0 }; br[b].declarations++; br[b].lines_approved += x.lines; });
+    conf.forEach((x) => { const b = x.broker || "?"; br[b] = br[b] || { name: b, name_en: BROKER_EN[b] || b, declarations: 0, lines_approved: 0 }; br[b].declarations++; br[b].lines_approved += x.lines; });
     const label = f.month ? `${f.year}-${String(f.month).padStart(2, "0")}` : f.quarter ? `${f.year} Q${f.quarter}` : `${f.year}`;
     return { period: { label, year: +f.year, quarter: f.quarter ? +f.quarter : null }, kpis, by_month, by_quarter, by_importer,
       by_chapter: Object.values(chap).sort((a, b) => b.value_jpy - a.value_jpy), by_broker: Object.values(br).sort((a, b) => b.lines_approved - a.lines_approved) };
@@ -210,7 +220,7 @@
 
   function monthChart(node, rows, selected) {
     const W = Math.max(280, node.clientWidth), H = 260, m = { t: 16, r: 8, b: 40, l: 52 };
-    if (!rows.some((r) => r.taxable_jpy > 0)) return emptyChart(node, "この期間のデータはありません / No data in this period");
+    if (!rows.some((r) => r.taxable_jpy > 0)) return emptyChart(node, t("この期間のデータはありません", "No data in this period"));
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const { max, step } = niceMax(Math.max(...rows.map((r) => r.taxable_jpy)));
     const y = (v) => m.t + ih - (v / max) * ih;
@@ -224,18 +234,18 @@
       const cx = m.l + band * i + band / 2, x = cx - bw / 2;
       const goods = Math.max(0, r.taxable_jpy - (r.addon_jpy || 0)), add = r.addon_jpy || 0;
       const g = s("g", { class: "col" + (selected && r.month.endsWith("-" + String(selected).padStart(2, "0")) ? " sel" : selected ? " dim" : ""), tabindex: 0, role: "button",
-        "aria-label": `${monthLabelEn(r.month)}: taxable ${fmtYen(r.taxable_jpy)}, added outside invoice ${fmtYen(add)}` });
+        "aria-label": t(`${monthLong(r.month)}: 課税価格 ${fmtYen(r.taxable_jpy)}、インボイス外の加算 ${fmtYen(add)}`, `${monthLong(r.month)}: taxable ${fmtYen(r.taxable_jpy)}, added outside the invoice ${fmtYen(add)}`) });
       const yg = y(goods), ya = y(goods + add);
       const gap = add > 0 && goods > 0 ? 2 : 0; // 2px surface gap between stacked segments
       if (goods > 0) g.append(bar(x, yg, bw, y(0) - yg, add > 0 ? 0 : 4, "s1" + anim("grow-y"), delay(i)));
       if (add > 0) g.append(bar(x, ya, bw, Math.max(1, yg - ya - gap), 4, "s2" + anim("grow-y"), delay(i + 0.5)));
       if (band >= 34 || i % 2 === 0 || rows.length <= 6) g.append(s("text", { class: "tick month-label", x: cx, y: H - m.b + 16, "text-anchor": "middle", text: monthLabel(r.month) }));
       g.append(s("rect", { class: "hit", x: m.l + band * i, y: m.t, width: band, height: ih + 24 }));
-      const tt = (e) => showTip(e, `${r.month} · ${r.declarations} 件 declarations`, [
-        { value: fmtYen(r.taxable_jpy), label: "課税価格 / taxable" },
-        { value: fmtYen(goods), label: "商品 / goods", color: css("--series-1") },
-        { value: fmtYen(add), label: "インボイス外の加算 / added", color: css("--series-2") },
-        { value: fmtPct(r.auto_rate), label: "自動通過 / auto-pass" }]);
+      const tt = (e) => showTip(e, t(`${monthLong(r.month)} · 申告 ${r.declarations}件`, `${monthLong(r.month)} · ${r.declarations} declarations`), [
+        { value: fmtYen(r.taxable_jpy), label: t("課税価格", "taxable value") },
+        { value: fmtYen(goods), label: t("商品価格", "goods"), color: css("--series-1") },
+        { value: fmtYen(add), label: t("インボイス外の加算", "added: outside the invoice"), color: css("--series-2") },
+        { value: fmtPct(r.auto_rate), label: t("質問なしで通過", "passed without a question") }]);
       g.addEventListener("pointerenter", tt); g.addEventListener("pointermove", moveTip); g.addEventListener("pointerleave", hideTip);
       g.addEventListener("focus", tt); g.addEventListener("blur", hideTip);
       const pickMonth = () => { hideTip(); setMonth(+r.month.slice(5, 7)); };
@@ -260,7 +270,7 @@
 
   function rateChart(node, rows) {
     const pts = rows.filter((r) => r.auto_rate != null);
-    if (!pts.length) return emptyChart(node, "データなし / No data");
+    if (!pts.length) return emptyChart(node, t("データなし", "No data"));
     const W = Math.max(240, node.clientWidth), H = 260, m = { t: 20, r: 40, b: 40, l: 40 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     const x = (i) => m.l + (rows.length === 1 ? iw / 2 : (i / (rows.length - 1)) * iw);
@@ -301,7 +311,7 @@
       const r = rows[bi];
       xh.setAttribute("x1", x(bi)); xh.setAttribute("x2", x(bi)); xh.setAttribute("visibility", "visible");
       if (r.auto_rate != null) { hd.setAttribute("cx", x(bi)); hd.setAttribute("cy", y(r.auto_rate)); hd.setAttribute("visibility", "visible"); } else hd.setAttribute("visibility", "hidden");
-      showTip(e, `${r.month}`, [{ value: fmtPct(r.auto_rate), label: "自動通過率 / auto-pass", color: css("--series-1") }, { value: fmtInt(r.questions), label: "質問 / questions" }, { value: fmtInt(r.declarations), label: "申告 / declarations" }]);
+      showTip(e, monthLong(r.month), [{ value: fmtPct(r.auto_rate), label: t("質問なしで通過", "passed without a question"), color: css("--series-1") }, { value: fmtInt(r.questions), label: t("質問", "questions") }, { value: fmtInt(r.declarations), label: t("申告", "declarations") }]);
     });
     hit.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); hd.setAttribute("visibility", "hidden"); hideTip(); });
     svg.append(hit);
@@ -316,7 +326,7 @@
 
   function hbar(node, rows, { label, sub, value, fmt, tipTitle, tipRows, max: maxN = 6 }) {
     rows = rows.filter((r) => value(r) > 0).slice(0, maxN);
-    if (!rows.length) return emptyChart(node, "データなし / No data");
+    if (!rows.length) return emptyChart(node, t("データなし", "No data"));
     const W = Math.max(240, node.clientWidth), rowH = 40, m = { t: 4, r: 64, b: 4, l: 0 };
     const H = m.t + m.b + rows.length * rowH;
     const labelW = Math.min(150, W * 0.42), iw = W - labelW - m.r;
@@ -352,14 +362,14 @@
   /* ---------------- declarations table ---------------- */
   function sortedItems() {
     const { key, dir } = state.sort;
-    const val = (it) => key === "auto_ratio" ? (it.lines ? it.green / it.lines : 0) : it[key] ?? "";
+    const val = (it) => key === "auto_ratio" ? (it.lines ? it.green / it.lines : 0) : key === "importer" ? importerName(it) : key === "broker" ? brokerName(it.broker, it.broker_en) : it[key] ?? "";
     return [...state.items].sort((a, b) => { const va = val(a), vb = val(b); return (typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb), "ja")) * dir; });
   }
   function renderTable() {
     const all = sortedItems(), pages = Math.max(1, Math.ceil(all.length / PAGE));
     state.page = Math.min(state.page, pages - 1);
     const rows = all.slice(state.page * PAGE, state.page * PAGE + PAGE);
-    $("#table-count").textContent = `${fmtInt(all.length)} 件 / declarations · 行をクリックで審査画面へ / click a row to open it`;
+    $("#table-count").textContent = t(`${fmtInt(all.length)}件 · 行をクリックすると審査画面で開きます`, `${fmtInt(all.length)} declarations · click a row to open it`);
     $("#empty").hidden = all.length > 0;
     $("#pg-text").textContent = `${state.page + 1} / ${pages}`;
     $("#pg-prev").disabled = state.page === 0; $("#pg-next").disabled = state.page >= pages - 1;
@@ -369,18 +379,18 @@
       const dt = it.received_at.slice(2, 16).replace("T", " ");
       const ratio = it.lines ? it.green / it.lines : 0;
       const open = () => { location.href = "/app#" + encodeURIComponent(it.decl_id); };
-      const tr = h("tr", { tabindex: 0, style: delay(i), title: "審査画面で開く / Open in the review app", onclick: open,
+      const tr = h("tr", { tabindex: 0, style: delay(i), title: t("審査画面で開く", "Open in the review app"), onclick: open,
         onkeydown: (e) => { if (e.key === "Enter") open(); } },
         h("td", { class: "mono", text: dt }),
-        h("td", { class: "imp-name" }, shortName(it.importer_name_ja), h("small", { text: it.importer_name_en || "" })),
+        h("td", { class: "imp-name", title: importerName(it), text: importerName(it) }),
         h("td", { class: "hide-sm sup", title: it.supplier_name || "", text: it.supplier_name || "—" }),
-        h("td", { class: "mono" }, it.invoice_no || "—", it.seeded ? h("span", { class: "seeded", title: "合成デモ履歴 / synthetic demo history", text: "demo" }) : null),
+        h("td", { class: "mono" }, it.invoice_no || "—", it.seeded ? h("span", { class: "seeded", title: t("合成デモ履歴", "synthetic demo history"), text: t("デモ", "demo") }) : null),
         h("td", { class: "num", text: fmtInt(it.lines) }),
         h("td", { class: "hide-sm" }, h("span", { class: "ratio" }, h("span", { class: "bar" }, h("i", { style: `width:${Math.round(ratio * 100)}%` })), h("span", { text: `${it.green} / ${it.asked}` }))),
         h("td", { class: "num", text: fmtYen(it.taxable_jpy) }),
         h("td", { class: "num" }, it.outside_invoice_flagged_jpy > 0 ? h("span", { class: "flagged" }, icon("shield-alert"), fmtYen(it.outside_invoice_flagged_jpy)) : h("span", { class: "zero", text: "—" })),
-        h("td", { class: "hide-sm", text: it.broker || "—" }),
-        h("td", {}, it.status === "confirmed" ? h("span", { class: "status confirmed" }, icon("circle-check"), "確定") : h("span", { class: "status draft" }, icon("pencil-line"), "下書き")));
+        h("td", { class: "hide-sm", text: brokerName(it.broker, it.broker_en) }),
+        h("td", {}, it.status === "confirmed" ? h("span", { class: "status confirmed" }, icon("circle-check"), t("確定", "Confirmed")) : h("span", { class: "status draft" }, icon("pencil-line"), t("下書き", "Draft"))));
       return tr;
     }));
     $$("#decl-table th[data-sort]").forEach((th) => { if (th.dataset.sort === state.sort.key) th.setAttribute("aria-sort", state.sort.dir > 0 ? "ascending" : "descending"); else th.removeAttribute("aria-sort"); });
@@ -392,23 +402,23 @@
   let lastContext = null, lastFocus = null;
   function periodLabel() {
     const y = state.year;
-    if (state.month) return `${y}年${state.month}月 · ${MONTHS_EN[state.month - 1]} ${y}`;
-    if (state.quarter) return `${y} Q${state.quarter}`;
-    return `${y}年 通年 · Full year ${y}`;
+    if (state.month) return t(`${y}年${state.month}月`, `${MONTHS_EN[state.month - 1]} ${y}`);
+    if (state.quarter) return t(`${y}年 第${state.quarter}四半期 (Q${state.quarter})`, `Q${state.quarter} ${y}`);
+    return t(`${y}年 通年`, `Full year ${y}`);
   }
   function renderCharts() {
     if (!lastContext || !lastFocus) return;
     monthChart($("#ch-month"), lastContext.by_month, state.month);
     rateChart($("#ch-rate"), lastContext.by_month);
-    hbar($("#ch-importer"), lastFocus.by_importer || [], { label: (r) => shortName(r.name_ja), sub: (r) => `${r.declarations} 件`, value: (r) => r.taxable_jpy, fmt: fmtYenC,
-      tipTitle: (r) => `${r.name_ja} · ${r.name_en}`, tipRows: (r) => [{ value: fmtYen(r.taxable_jpy), label: "課税価格 / taxable", color: css("--series-1") }, { value: fmtYen(r.addon_jpy), label: "インボイス外の加算 / added" }, { value: fmtInt(r.declarations), label: "申告 / declarations" }] });
-    hbar($("#ch-chapter"), lastFocus.by_chapter || [], { label: (r) => `Ch.${r.chapter}`, sub: (r) => (r.desc || "").split(/[;,]/)[0], value: (r) => r.value_jpy, fmt: fmtYenC,
-      tipTitle: (r) => `第${r.chapter}類 · Chapter ${r.chapter}`, tipRows: (r) => [{ value: fmtYen(r.value_jpy), label: "商品価格 / goods value", color: css("--series-1") }, { value: fmtInt(r.lines), label: "行 / lines" }, { value: r.desc || "", label: "" }] });
-    hbar($("#ch-broker"), lastFocus.by_broker || [], { label: (r) => r.name, sub: (r) => `${r.declarations} 件`, value: (r) => r.lines_approved, fmt: (v) => `${fmtInt(v)} 行`,
-      tipTitle: (r) => `通関士 ${r.name}`, tipRows: (r) => [{ value: fmtInt(r.lines_approved), label: "承認した行 / lines approved", color: css("--series-1") }, { value: fmtInt(r.declarations), label: "申告 / declarations" }] });
-    tableView($("#tb-month"), [["月 / Month"], ["申告 / Decl.", 1], ["課税価格 / Taxable", 1], ["加算 / Added", 1], ["自動通過 / Auto-pass", 1]],
-      lastContext.by_month.map((r) => [r.month, fmtInt(r.declarations), fmtYen(r.taxable_jpy), fmtYen(r.addon_jpy), fmtPct(r.auto_rate)]));
-    tableView($("#tb-rate"), [["月 / Month"], ["自動通過 / Auto-pass", 1], ["質問 / Questions", 1]], lastContext.by_month.map((r) => [r.month, fmtPct(r.auto_rate), fmtInt(r.questions)]));
+    hbar($("#ch-importer"), lastFocus.by_importer || [], { label: (r) => importerName(r), sub: (r) => t(`申告 ${r.declarations}件`, `${r.declarations} declarations`), value: (r) => r.taxable_jpy, fmt: fmtYenC,
+      tipTitle: (r) => t(r.name_ja, r.name_en), tipRows: (r) => [{ value: fmtYen(r.taxable_jpy), label: t("課税価格", "taxable value"), color: css("--series-1") }, { value: fmtYen(r.addon_jpy), label: t("インボイス外の加算", "added: outside the invoice") }, { value: fmtInt(r.declarations), label: t("申告", "declarations") }] });
+    hbar($("#ch-chapter"), lastFocus.by_chapter || [], { label: (r) => t(`第${r.chapter}類`, `Ch.${r.chapter}`), sub: (r) => chapterDesc(r), value: (r) => r.value_jpy, fmt: fmtYenC,
+      tipTitle: (r) => t(`第${r.chapter}類 ${CHAPTERS_JA[r.chapter] || ""}`, `Chapter ${r.chapter}`), tipRows: (r) => [{ value: fmtYen(r.value_jpy), label: t("商品価格", "goods value"), color: css("--series-1") }, { value: fmtInt(r.lines), label: t("行", "lines") }, ...(JA() ? [] : [{ value: "", label: r.desc || "" }])] });
+    hbar($("#ch-broker"), lastFocus.by_broker || [], { label: (r) => brokerName(r.name, r.name_en), sub: (r) => t(`申告 ${r.declarations}件`, `${r.declarations} declarations`), value: (r) => r.lines_approved, fmt: (v) => t(`${fmtInt(v)}行`, `${fmtInt(v)} lines`),
+      tipTitle: (r) => t(`通関士 ${r.name}`, `Broker ${brokerName(r.name, r.name_en)}`), tipRows: (r) => [{ value: fmtInt(r.lines_approved), label: t("承認した行", "lines approved"), color: css("--series-1") }, { value: fmtInt(r.declarations), label: t("申告", "declarations") }] });
+    tableView($("#tb-month"), [[t("月", "Month")], [t("申告", "Declarations"), 1], [t("課税価格", "Taxable"), 1], [t("インボイス外の加算", "Added outside invoice"), 1], [t("質問なしで通過", "Passed without a question"), 1]],
+      lastContext.by_month.map((r) => [monthLong(r.month), fmtInt(r.declarations), fmtYen(r.taxable_jpy), fmtYen(r.addon_jpy), fmtPct(r.auto_rate)]));
+    tableView($("#tb-rate"), [[t("月", "Month")], [t("質問なしで通過", "Passed without a question"), 1], [t("質問", "Questions"), 1]], lastContext.by_month.map((r) => [monthLong(r.month), fmtPct(r.auto_rate), fmtInt(r.questions)]));
   }
 
   let seq = 0;
@@ -431,7 +441,7 @@
     } catch (e) {
       if (my !== seq) return;
       if (!state.mock) { state.mock = true; MOCK = MOCK || buildMock(); setSource(); return load(); }
-      toast("読み込みに失敗しました / Could not load the history");
+      toast(t("履歴を読み込めませんでした", "Could not load the history"));
     } finally {
       if (my === seq) $("#frame").classList.remove("loading");
       icons();
@@ -439,7 +449,7 @@
   }
 
   /* ---------------- exports and report ---------------- */
-  function exportFilters() { return { year: state.year, quarter: state.quarter, month: state.month, importer_id: state.importer, status: state.status, q: state.q }; }
+  function exportFilters() { return { year: state.year, quarter: state.quarter, month: state.month, importer_id: state.importer, status: state.status, q: state.q, lang: JA() ? "ja" : "en" }; }
   function updateExports() {
     for (const [id, fmt] of [["#x-csv", "csv"], ["#x-lines", "lines"], ["#x-json", "json"]]) {
       const a = $(id);
@@ -452,40 +462,44 @@
     let body, type, ext;
     if (fmt === "json") { body = JSON.stringify({ period: lastFocus?.period, kpis: lastFocus?.kpis, items }, null, 1); type = "application/json"; ext = "json"; }
     else {
-      const cols = fmt === "lines" ? ["decl_id", "received_at", "importer_id", "invoice_no", "chapter", "value_jpy", "broker"] : ["decl_id", "received_at", "importer_id", "supplier_name", "invoice_no", "currency", "goods_value_jpy", "addon_jpy", "taxable_jpy", "lines", "green", "asked", "broker", "status"];
-      const rows = fmt === "lines" ? items.flatMap((it) => Object.entries(it.chapters || {}).map(([c, v]) => ({ ...it, chapter: c, value_jpy: v }))) : items;
+      const cols = fmt === "lines" ? ["decl_id", "received_at", "importer", "invoice_no", "chapter", "value_jpy", "broker"] : ["decl_id", "received_at", "importer", "supplier_name", "invoice_no", "currency", "goods_value_jpy", "addon_jpy", "taxable_jpy", "lines", "green", "asked", "broker", "status"];
+      const base = items.map((it) => ({ ...it, importer: importerName(it), broker: it.broker ? brokerName(it.broker, it.broker_en) : "" }));
+      const rows = fmt === "lines" ? base.flatMap((it) => Object.entries(it.chapters || {}).map(([c, v]) => ({ ...it, chapter: c, value_jpy: v }))) : base;
       const esc = (v) => { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
       body = "﻿" + [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\r\n"); type = "text/csv"; ext = "csv";
     }
     const a = h("a", { href: URL.createObjectURL(new Blob([body], { type })), download: `jizen_${label}${fmt === "lines" ? "_lines" : ""}.${ext}` });
     document.body.append(a); a.click(); a.remove();
-    toast("デモデータを書き出しました / Exported (demo data)");
+    toast(t("デモデータを書き出しました", "Exported (demo data)"));
   }
   function buildReport() {
-    const r = $("#print-report"), k = lastFocus?.kpis || {};
-    const imp = state.importer ? (state.importers.find((i) => i.id === state.importer) || {}).name_ja : "全輸入者 / All importers";
-    const table = (head, rows) => h("table", {}, h("thead", {}, h("tr", {}, head.map(([t, n]) => h("th", { class: n ? "num" : null, text: t })))), h("tbody", {}, rows.map((row) => h("tr", {}, row.map((c, i) => h("td", { class: head[i][1] ? "num" : null, text: c }))))));
-    r.replaceChildren(
-      h("h1", { text: `輸入申告 事前チェック報告 · ${periodLabel()}` }),
-      h("p", { class: "meta", text: `Jizen 事前 · ${imp} · 状態 ${state.status} · 作成 ${new Date().toLocaleString("ja-JP")}${state.mock ? " · デモデータ / demo data" : ""}` }),
-      h("div", { class: "kgrid" }, [["申告 / Declarations", fmtInt(k.declarations)], ["課税価格 / Taxable value", fmtYen(k.taxable_jpy)], ["インボイス外の指摘 / Outside invoice caught", fmtYen(k.outside_invoice_flagged_jpy)],
-        ["うち加算 / Added", fmtYen(k.addon_jpy)], ["自動通過率 / Auto-pass", fmtPct(k.auto_rate)], ["質問 / Questions", fmtInt(k.questions)]].map(([a, b]) => h("div", {}, a, h("b", { text: b })))),
-      h("h2", { text: "月別 / By month" }),
-      table([["月 / Month"], ["申告", 1], ["課税価格", 1], ["加算", 1], ["自動通過", 1]], (lastContext?.by_month || []).map((x) => [x.month, fmtInt(x.declarations), fmtYen(x.taxable_jpy), fmtYen(x.addon_jpy), fmtPct(x.auto_rate)])),
-      h("h2", { text: "輸入者別 / By importer" }),
-      table([["輸入者 / Importer"], ["申告", 1], ["課税価格", 1], ["加算", 1]], (lastFocus?.by_importer || []).map((x) => [x.name_ja, fmtInt(x.declarations), fmtYen(x.taxable_jpy), fmtYen(x.addon_jpy)])),
-      h("h2", { text: "HS類別 / By chapter" }),
-      table([["類 / Chapter"], ["品目 / Description"], ["行", 1], ["商品価格", 1]], (lastFocus?.by_chapter || []).map((x) => [x.chapter, x.desc || "", fmtInt(x.lines), fmtYen(x.value_jpy)])),
-      h("h2", { text: `申告一覧 / Declarations (${state.items.length})` }),
-      table([["日時"], ["輸入者"], ["インボイス"], ["行", 1], ["課税価格", 1], ["インボイス外", 1], ["通関士"], ["状態"]],
-        sortedItems().map((it) => [it.received_at.slice(0, 16).replace("T", " "), shortName(it.importer_name_ja), it.invoice_no || "", fmtInt(it.lines), fmtYen(it.taxable_jpy), fmtYen(it.outside_invoice_flagged_jpy), it.broker || "", it.status === "confirmed" ? "確定" : "下書き"])));
+    const rep = $("#print-report"), k = lastFocus?.kpis || {};
+    const impObj = state.importers.find((i) => i.id === state.importer);
+    const imp = impObj ? t(impObj.name_ja, impObj.name_en) : t("全輸入者", "All importers");
+    const statusTxt = { all: t("すべて", "all"), confirmed: t("確定", "confirmed"), draft: t("下書き", "draft") }[state.status];
+    const table = (head, rows) => h("table", {}, h("thead", {}, h("tr", {}, head.map(([label, n]) => h("th", { class: n ? "num" : null, text: label })))), h("tbody", {}, rows.map((row) => h("tr", {}, row.map((c, i) => h("td", { class: head[i][1] ? "num" : null, text: c }))))));
+    rep.replaceChildren(
+      h("h1", { text: t(`輸入申告 事前チェック報告 · ${periodLabel()}`, `Import declarations: pre-audit report · ${periodLabel()}`) }),
+      h("p", { class: "meta", text: t(`Jizen · ${imp} · 状態: ${statusTxt} · 作成 ${new Date().toLocaleString("ja-JP")}${state.mock ? " · デモデータ" : ""}`,
+                                     `Jizen · ${imp} · status: ${statusTxt} · created ${new Date().toLocaleString("en-GB")}${state.mock ? " · demo data" : ""}`) }),
+      h("div", { class: "kgrid" }, [[t("申告", "Declarations"), fmtInt(k.declarations)], [t("課税価格", "Taxable value"), fmtYen(k.taxable_jpy)], [t("インボイス外の支払いを指摘", "Outside-invoice payments caught"), fmtYen(k.outside_invoice_flagged_jpy)],
+        [t("うち課税価格に加算", "Added to the taxable value"), fmtYen(k.addon_jpy)], [t("質問なしで通過", "Passed without a question"), fmtPct(k.auto_rate)], [t("質問", "Questions asked"), fmtInt(k.questions)]].map(([a, b]) => h("div", {}, a, h("b", { text: b })))),
+      h("h2", { text: t("月別", "By month") }),
+      table([[t("月", "Month")], [t("申告", "Declarations"), 1], [t("課税価格", "Taxable"), 1], [t("加算", "Added"), 1], [t("質問なしで通過", "Passed without a question"), 1]], (lastContext?.by_month || []).map((x) => [monthLong(x.month), fmtInt(x.declarations), fmtYen(x.taxable_jpy), fmtYen(x.addon_jpy), fmtPct(x.auto_rate)])),
+      h("h2", { text: t("輸入者別", "By importer") }),
+      table([[t("輸入者", "Importer")], [t("申告", "Declarations"), 1], [t("課税価格", "Taxable"), 1], [t("加算", "Added"), 1]], (lastFocus?.by_importer || []).map((x) => [t(x.name_ja, x.name_en), fmtInt(x.declarations), fmtYen(x.taxable_jpy), fmtYen(x.addon_jpy)])),
+      h("h2", { text: t("HS類別", "By HS chapter") }),
+      table([[t("類", "Chapter")], [t("品目", "Description")], [t("行", "Lines"), 1], [t("商品価格", "Goods value"), 1]], (lastFocus?.by_chapter || []).map((x) => [x.chapter, chapterDesc(x), fmtInt(x.lines), fmtYen(x.value_jpy)])),
+      h("h2", { text: t(`申告一覧 (${state.items.length}件)`, `Declarations (${state.items.length})`) }),
+      table([[t("日時", "Date")], [t("輸入者", "Importer")], [t("インボイス", "Invoice")], [t("行", "Lines"), 1], [t("課税価格", "Taxable"), 1], [t("インボイス外", "Outside invoice"), 1], [t("通関士", "Broker")], [t("状態", "Status")]],
+        sortedItems().map((it) => [it.received_at.slice(0, 16).replace("T", " "), importerName(it), it.invoice_no || "", fmtInt(it.lines), fmtYen(it.taxable_jpy), fmtYen(it.outside_invoice_flagged_jpy), brokerName(it.broker, it.broker_en), it.status === "confirmed" ? t("確定", "Confirmed") : t("下書き", "Draft")])));
   }
 
   /* ---------------- controls ---------------- */
   function setMonth(m) { state.month = state.month === m ? "" : m; state.page = 0; syncMonthChip(); load(); }
   function syncMonthChip() {
     $("#month-chip-wrap").hidden = !state.month;
-    if (state.month) $("#month-chip-text").textContent = `${MONTHS_JA[state.month - 1]} · ${MONTHS_EN[state.month - 1]}`;
+    if (state.month) $("#month-chip-text").textContent = t(MONTHS_JA[state.month - 1], MONTHS_EN[state.month - 1]);
   }
   function seg(groupSel, attr, onPick) {
     $$(`${groupSel} button`).forEach((b) => b.addEventListener("click", () => {
@@ -493,11 +507,39 @@
       onPick(b.dataset[attr]);
     }));
   }
-  function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 2600); }
+  function toast(msg) { const el = $("#toast"); el.textContent = msg; el.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { el.hidden = true; }, 2600); }
   function setSource() {
     const n = $("#source-note");
     n.className = "source " + (state.mock ? "mock" : "live");
-    n.replaceChildren(icon(state.mock ? "flask-conical" : "database"), h("span", { text: state.mock ? "デモデータ (合成) / Demo data (synthetic)" : "Neo4j に保存された申告 / Declarations stored in Neo4j" }));
+    n.replaceChildren(icon(state.mock ? "flask-conical" : "database"),
+      h("span", { text: state.mock ? t("デモデータ(合成)", "Demo data (synthetic)") : t("Neo4j に保存された申告", "Declarations stored in Neo4j") }));
+    icons();
+  }
+  // everything that is written by script, in the current language
+  function paintChrome() {
+    document.title = t("申告履歴 · Jizen", "Declaration history · Jizen");
+    $("#f-q").placeholder = t("インボイス番号・仕入先・品名", "Invoice no., supplier or item");
+    const ySel = $("#f-year");
+    $$("option", ySel).forEach((o) => { o.textContent = t(`${o.value}年`, o.value); });
+    const iSel = $("#f-importer"), cur = state.importer;
+    iSel.replaceChildren(h("option", { value: "", text: t("全輸入者", "All importers") }),
+      ...state.importers.map((i) => h("option", { value: i.id, text: `${t(shortName(i.name_ja), i.name_en)} (${i.code || i.id})` })));
+    iSel.value = cur;
+    $("#period-label").textContent = periodLabel();
+    $("#lang-toggle").setAttribute("aria-pressed", String(JA()));
+    $("#lang-toggle").setAttribute("aria-label", t("Switch to English", "日本語に切り替え"));
+    syncMonthChip();
+    setSource();
+  }
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("jizen-lang", lang); } catch (e) { /* private mode */ }
+    paintChrome();
+    if (lastContext) {
+      const a = state.animate; state.animate = false;
+      setKpis(lastFocus.kpis || {}); renderCharts(); renderTable(); updateExports();
+      state.animate = a;
+    }
     icons();
   }
 
@@ -506,10 +548,10 @@
     // years: this year and the two before
     const y0 = new Date().getFullYear();
     state.year = +(params.get("year") || y0);
-    $("#f-year").replaceChildren(...[y0, y0 - 1, y0 - 2].map((y) => h("option", { value: y, text: `${y}年`, selected: y === state.year })));
+    $("#f-year").replaceChildren(...[y0, y0 - 1, y0 - 2].map((y) => h("option", { value: y, text: String(y), selected: y === state.year })));
     try { state.importers = state.mock ? MOCK_IMPORTERS : await getJSON("/api/importers"); } catch (e) { state.importers = MOCK_IMPORTERS; }
-    $("#f-importer").append(...state.importers.map((i) => h("option", { value: i.id, text: `${i.name_ja} (${i.code || i.id})` })));
-    setSource();
+    paintChrome();
+    $("#lang-toggle").addEventListener("click", () => setLang(JA() ? "en" : "ja"));
     $("#f-year").addEventListener("change", (e) => { state.year = +e.target.value; state.month = ""; state.page = 0; syncMonthChip(); load(); });
     seg("#f-quarter", "q", (q) => { state.quarter = q; state.month = ""; state.page = 0; syncMonthChip(); load(); });
     seg("#f-status", "s", (st) => { state.status = st; state.page = 0; load(); });
@@ -529,6 +571,12 @@
     }));
     for (const id of ["#x-csv", "#x-lines", "#x-json"]) $(id).addEventListener("click", (e) => { if (state.mock) { e.preventDefault(); mockDownload($(id).dataset.fmt); } });
     $("#x-print").addEventListener("click", () => { buildReport(); window.print(); });
+    // step 2 is the obvious next move: the jump link scrolls to the export buttons and nudges them
+    $(".jump").addEventListener("click", (e) => {
+      e.preventDefault();
+      $("#t-decl").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+      const ex = $(".export"); ex.classList.remove("pulse"); void ex.offsetWidth; ex.classList.add("pulse");
+    });
     let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { const a = state.animate; state.animate = false; renderCharts(); state.animate = a; }, 120); }).observe($(".grid"));
     icons();
     await load();

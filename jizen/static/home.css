@@ -65,7 +65,6 @@ svg.lucide { flex: none; }
 .split-head h2 { grid-column: 1 / span 7; }
 .split-head .lead { grid-column: 8 / span 5; color: var(--color-muted); }
 .h2-2 { display: block; margin-top: var(--space-xs); font-size: var(--text-title); letter-spacing: 0; color: var(--color-muted); font-weight: 500; }
-html[lang="ja"] .h2-2 { display: none; }
 figure { margin: 0; }
 .shot figcaption, .hero-stage figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); max-width: 70ch; }
 .frame { border-radius: var(--radius-card); outline: 1px solid var(--color-frame); outline-offset: -1px; background: var(--color-card); overflow: hidden; box-shadow: var(--shadow-1); transition: box-shadow var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
@@ -448,3 +447,50 @@ html[lang="ja"] .plan h3 > span[lang="ja"]:not(.t) { display: none; }
 @media (max-width: 60rem) { .agents li .ag-why { grid-template-columns: minmax(0, 1fr); } .ag-why-m { grid-column: 1; } }
 .rows-grid .two-readers { grid-column: 2; margin-top: 0; }
 @media (max-width: 60rem) { .rows-grid .two-readers { grid-column: 1; } }
+
+/* ---------- easier to follow (RoleEdge / okaeri): live badge, chapter numbers, two-tone headings, the stack ---------- */
+.eyebrow--live { gap: 10px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-pass); box-shadow: 0 0 0 0 oklch(62.7% 0.17 149 / 0.5); animation: live 2s ease-out infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 oklch(62.7% 0.17 149 / 0.5); } 70% { box-shadow: 0 0 0 7px oklch(62.7% 0.17 149 / 0); } 100% { box-shadow: 0 0 0 0 oklch(62.7% 0.17 149 / 0); } }
+.hero h1 > .t[lang="en"] { display: block; }
+html[lang="ja"] .hero h1 > .t[lang="en"] { display: none; }
+.hero .h1-2 { font-weight: 700; color: var(--color-muted); max-width: 26ch; }
+/* a heading in two tones: the claim in ink, the consequence in grey */
+.h2-2 { display: block; margin-top: 0.08em; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; color: color-mix(in oklab, var(--color-ink) 42%, var(--color-paper)); }
+.sec--field .h2-2 { color: color-mix(in oklab, var(--color-on-field) 55%, var(--color-field)); }
+.sec-num { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 var(--space-sm); padding: 4px 14px 4px 4px; border-radius: var(--radius-pill); background: var(--color-card); border: 1px solid var(--color-rule); font-size: var(--text-sm); font-weight: 700; color: var(--color-ink-2); width: fit-content; }
+.sec-num b { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font: 700 var(--text-xs) var(--font-outlier); letter-spacing: 0.04em; }
+.sec--field .sec-num { background: color-mix(in oklab, var(--color-on-field) 8%, transparent); border-color: color-mix(in oklab, var(--color-on-field) 20%, transparent); color: var(--color-on-field); }
+.sec--field .sec-num b { background: var(--color-accent); }
+.split-head .sec-num { grid-column: 1 / -1; }
+.try-side .sec-num { margin-bottom: var(--space-md); }
+.stack-strip { position: relative; overflow: hidden; border-block: 1px solid var(--color-rule); background: var(--color-card); padding-block: 14px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.stack-track { display: flex; width: max-content; animation: stack 46s linear infinite; }
+.stack-strip:hover .stack-track { animation-play-state: paused; }
+.stack-track ul { display: flex; gap: var(--space-xl); margin: 0; padding: 0 var(--space-xl) 0 0; list-style: none; }
+.stack-track li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-size: var(--text-sm); color: var(--color-muted); }
+.stack-track li b { color: var(--color-ink); font-weight: 700; }
+.stack-track li svg { width: 18px; height: 18px; color: var(--color-ink-2); }
+@keyframes stack { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .stack-track { animation: none; flex-wrap: wrap; width: auto; } .stack-track ul[aria-hidden] { display: none; } .live-dot { animation: none; } }
+
+/* ---------- the dark hero (RoleEdge): near-black field, white headline, grey second tone, a faint grid ---------- */
+.hero--dark { background: var(--color-field); color: var(--color-on-field); }
+.hero--dark::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(color-mix(in oklab, var(--color-on-field) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--color-on-field) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%); }
+.hero--dark .hero-glow { background: radial-gradient(closest-side, oklch(54% 0.2 31 / 0.35), transparent 70%), radial-gradient(closest-side at 80% 70%, oklch(45% 0.12 256 / 0.45), transparent 70%); filter: blur(30px); }
+.hero--dark h1 { color: var(--color-on-field); }
+.hero--dark h1 em { color: oklch(70% 0.17 33); }
+.hero--dark .h1-2 { color: color-mix(in oklab, var(--color-on-field) 52%, var(--color-field)); }
+.hero--dark .lead { color: var(--color-on-field-soft); max-width: 46ch; }
+.hero--dark .eyebrow { background: color-mix(in oklab, var(--color-on-field) 7%, transparent); border-color: color-mix(in oklab, var(--color-on-field) 18%, transparent); color: var(--color-on-field); }
+.hero--dark .btn { background: var(--color-on-field); color: var(--color-field); border-color: var(--color-on-field); }
+.hero--dark .btn:hover { background: oklch(100% 0 0); box-shadow: 0 10px 30px -10px oklch(100% 0 0 / 0.35); }
+.hero--dark .btn--quiet { background: transparent; color: var(--color-on-field); border-color: color-mix(in oklab, var(--color-on-field) 30%, transparent); }
+.hero--dark .btn--quiet:hover { background: color-mix(in oklab, var(--color-on-field) 10%, transparent); color: var(--color-on-field); }
+.hero--dark .trust { color: var(--color-on-field-soft); }
+.hero--dark .trust svg { color: var(--color-on-field); }
+.hero--dark .hero-stage figcaption { color: var(--color-on-field-soft); }
+.hero--dark .stage-frame { box-shadow: 0 40px 80px -30px oklch(0% 0 0 / 0.7), 0 0 0 1px color-mix(in oklab, var(--color-on-field) 12%, transparent); }
+.hero--dark .stage-chips li { color: var(--color-ink); }

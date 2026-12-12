@@ -10,6 +10,7 @@ import io
 import re
 
 from jizen.countries import profile as country_profile
+from jizen.names import broker_en
 from jizen.data import fmt_hs
 from jizen.models import ConfirmRequest, Declaration
 
@@ -72,18 +73,24 @@ def to_csv(d: Declaration, req: ConfirmRequest | None, broker: str | None) -> st
     return "﻿" + buf.getvalue()
 
 
-def to_entry_csv(d: Declaration, req: ConfirmRequest | None, broker: str | None) -> str:
+def to_entry_csv(d: Declaration, req: ConfirmRequest | None, broker: str | None, lang: str = "ja") -> str:
     """One row per declaration line with Japanese headings, for keying into or importing to broker software.
     Not an official NACCS file: the 9-digit statistical code and the freight/insurance amounts are left to the broker."""
     head = ["申告番号(内部)", "輸入者コード", "仕入書番号", "欄", "品名", "HS(6桁)", "国別コード / national code", "数量", "単位",
             "仕入書価格", "通貨", "換算レート", "課税価格(円・運賃保険料前)", "うち加算額(円)", "取引条件", "原産国", "状態", "根拠", "承認者"]
+    if lang == "en":
+        head = ["Declaration (internal)", "Importer code", "Invoice no.", "Line", "Description", "HS (6 digits)", "National code",
+                "Quantity", "Unit", "Invoice amount", "Currency", "Exchange rate", "Taxable value (JPY, before freight)",
+                "Of which added (JPY)", "Terms", "Origin", "Status", "Basis", "Approved by"]
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(head)
     for r in rows(d, req, broker):
         w.writerow([r["decl_id"], r["importer_code"], r["invoice_no"], r["line"], r["description"], r["hs6"], r["national_code"],
                     r["qty"], r["unit"], r["amount"], r["currency"], r["fx_rate"], r["taxable_value_jpy_before_freight"],
-                    r["addon_alloc_jpy"], r["incoterms"], r["origin"], "確定" if req else "未確定", r["basis"], r["approved_by"]])
+                    r["addon_alloc_jpy"], r["incoterms"], r["origin"],
+                    ("confirmed" if req else "draft") if lang == "en" else ("確定" if req else "未確定"), r["basis"],
+                    broker_en(r["approved_by"]) if lang == "en" else r["approved_by"]])
     return "﻿" + buf.getvalue()
 
 

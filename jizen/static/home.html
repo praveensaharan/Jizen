@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/static/home.css">
 <link rel="stylesheet" href="/static/arch.css">
 <link rel="stylesheet" href="/static/trace.css">
-<link rel="stylesheet" href="/static/home-market.css">
+<link rel="stylesheet" href="/static/market.css">
 <script>document.documentElement.classList.add('js'); try { if (localStorage.getItem('jizen-lang') === 'ja') document.documentElement.lang = 'ja'; } catch (e) {}</script>
 </head>
 <body>
@@ -26,36 +26,34 @@
     <a class="wordmark" href="/" aria-label="Jizen home"><span class="seal" lang="ja">事前</span><span>Jizen</span></a>
     <nav aria-label="Sections">
       <a href="#problem"><span class="t" lang="en">Problem</span><span class="t" lang="ja">課題</span></a>
-      <a href="#global"><span class="t" lang="en">Global</span><span class="t" lang="ja">世界</span></a>
       <a href="#how"><span class="t" lang="en">How it works</span><span class="t" lang="ja">仕組み</span></a>
       <a href="#architecture"><span class="t" lang="en">Architecture</span><span class="t" lang="ja">構成</span></a>
-      <a href="#remove"><span class="t" lang="en">Remove a part</span><span class="t" lang="ja">外すと</span></a>
+      <a href="#results"><span class="t" lang="en">Proof</span><span class="t" lang="ja">検証</span></a>
+      <a href="#customers"><span class="t" lang="en">Customers</span><span class="t" lang="ja">顧客</span></a>
+      <a href="#competitors"><span class="t" lang="en">Competitors</span><span class="t" lang="ja">競合</span></a>
+      <a href="#scale"><span class="t" lang="en">Scale</span><span class="t" lang="ja">拡大</span></a>
       <a href="#export"><span class="t" lang="en">Plans</span><span class="t" lang="ja">プラン</span></a>
-      <a href="#try"><span class="t" lang="en">Try it</span><span class="t" lang="ja">試す</span></a>
-      <a class="nav-page" href="/dashboard"><i data-lucide="layout-dashboard"></i><span class="t" lang="en">Dashboard</span><span class="t" lang="ja">ダッシュボード</span></a>
-      <a class="nav-page" href="/market"><i data-lucide="telescope"></i><span class="t" lang="en">Market</span><span class="t" lang="ja">市場</span></a>
     </nav>
     <a class="nav-icon" href="/dashboard" aria-label="Dashboard"><i data-lucide="layout-dashboard"></i></a>
-    <a class="nav-icon" href="/architecture" aria-label="Architecture"><i data-lucide="workflow"></i></a>
     <button class="lang-toggle" type="button" id="lang-toggle" hidden><i data-lucide="languages"></i><span class="t" lang="en">日本語</span><span class="t" lang="ja">English</span></button>
-    <a class="btn btn--nav" href="/app"><i data-lucide="scan-line"></i><span class="t" lang="en">Open the review app</span><span class="t" lang="ja">審査画面へ</span></a>
+    <a class="btn btn--nav" href="/app"><i data-lucide="scan-line"></i><span class="t" lang="en">Open the live demo</span><span class="t" lang="ja">デモを開く</span></a>
   </div>
 </header>
 
 <main>
 <!-- hero: the real review screen, alive -->
-<section class="hero">
+<section class="hero hero--dark">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-text">
-      <p class="eyebrow reveal"><i data-lucide="stamp"></i><span class="t" lang="en">For licensed customs brokers · 通関士</span><span class="t" lang="ja">通関士のための申告前チェック</span></p>
-      <h1 class="reveal d1"><span lang="ja">事後調査の前に、<br><em>事前</em>チェック。</span><span class="h1-2">The audit before customs' audit.</span></h1>
-      <p class="lead t reveal d2" lang="en">Two AIs read the supplier's invoice, Neo4j remembers what your brokers approved, code checks the money, and a person decides.</p>
+      <p class="eyebrow eyebrow--live reveal"><span class="live-dot" aria-hidden="true"></span><span class="t" lang="en">Live demo · for licensed customs brokers</span><span class="t" lang="ja">通関士のための申告前チェック</span></p>
+      <h1 class="reveal d1"><span class="t" lang="en">The audit <em>before</em> customs' audit.</span><span class="t" lang="ja">事後調査の前に、<br><em>事前</em>チェック。</span></h1>
+      <p class="lead t reveal d2" lang="en">Jizen checks each import declaration the way customs will, before you file it. Two AIs read the supplier's invoice, Neo4j remembers what your brokers approved, code checks the money, and a licensed broker decides.</p>
       <p class="lead t reveal d2" lang="ja">2つのAIがインボイスを読み、Neo4jが通関士の承認を記憶し、コードが金額を検証し、人が決める。</p>
       <div class="actions reveal d3">
         <a class="btn" href="#try"><i data-lucide="play"></i><span class="t" lang="en">Run a sample</span><span class="t" lang="ja">サンプルを試す</span></a>
-        <a class="btn btn--quiet" href="/app"><i data-lucide="scan-line"></i><span class="t" lang="en">Open the review app</span><span class="t" lang="ja">審査画面を開く</span></a>
-        <a class="btn btn--quiet" href="/architecture"><i data-lucide="workflow"></i><span class="t" lang="en">See the architecture</span><span class="t" lang="ja">構成を見る</span></a>
+        <a class="btn btn--quiet" href="/app"><i data-lucide="scan-line"></i><span class="t" lang="en">Open the live demo</span><span class="t" lang="ja">デモを開く</span></a>
+        <a class="btn btn--quiet" href="#how"><i data-lucide="arrow-down"></i><span class="t" lang="en">How it works</span><span class="t" lang="ja">仕組みを見る</span></a>
       </div>
       <ul class="trust reveal d3">
         <li><i data-lucide="cpu"></i>Nebius Token Factory</li>
@@ -65,13 +63,13 @@
     </div>
     <figure class="hero-stage reveal d2" id="hero-stage">
       <div class="stage-frame">
-        <img src="/static/shots/review-set-c.png" width="1446" height="1356" alt="Jizen's review screen for invoice INV-SB-0412: a red flag says this supplier was paid ¥1,800,000 for a mould outside the invoice and asks whether to add it to the taxable value" fetchpriority="high">
+        <img src="/static/shots/review-set-c.png" width="1460" height="1374" alt="Jizen's review screen for invoice INV-SB-0412: a red flag says this supplier was paid ¥1,800,000 for a mould outside the invoice and asks whether to add it to the taxable value" fetchpriority="high">
         <i class="stage-beam" aria-hidden="true"></i>
       </div>
       <ul class="stage-chips" aria-hidden="true">
         <li class="c1 k-model"><i data-lucide="scan-eye"></i><b><span class="t" lang="en">Reader A</span><span class="t" lang="ja">読み取りA</span></b><span>5 lines · 5.4 s</span><i data-lucide="check" class="ok"></i></li>
         <li class="c2 k-model"><i data-lucide="scan-text"></i><b><span class="t" lang="en">Reader B</span><span class="t" lang="ja">読み取りB</span></b><span>5 lines · 5.6 s</span><i data-lucide="check" class="ok"></i></li>
-        <li class="c3 k-graph"><i data-lucide="database"></i><b>Neo4j</b><span><span class="t" lang="en">approved by 佐藤 · 07/10</span><span class="t" lang="ja">佐藤さんが承認 · 07/10</span></span></li>
+        <li class="c3 k-graph"><i data-lucide="database"></i><b>Neo4j</b><span><span class="t" lang="en">approved by Sato · 07/10</span><span class="t" lang="ja">佐藤さんが承認 · 07/10</span></span></li>
         <li class="c4 k-alert"><i data-lucide="banknote"></i><b>¥1,800,000</b><span><span class="t" lang="en">mould paid outside the invoice</span><span class="t" lang="ja">インボイス外の金型代</span></span></li>
         <li class="c5 k-code"><i data-lucide="calculator"></i><b>8,700 ≠ 1,000 × 7.80</b><span><span class="t" lang="en">sum caught</span><span class="t" lang="ja">計算誤りを検出</span></span></li>
       </ul>
@@ -80,11 +78,28 @@
   </div>
 </section>
 
+<!-- built with: the stack, as a slow marquee (okaeri / RoleEdge) -->
+<div class="stack-strip" aria-label="Built with">
+  <div class="stack-track">
+    <ul>
+      <li><i data-lucide="cpu"></i><b>Nebius</b> Token Factory</li>
+      <li><i data-lucide="scan-eye"></i><b>Qwen3.8-27B</b> <span class="t" lang="en">reader A</span><span class="t" lang="ja">読み取りA</span></li>
+      <li><i data-lucide="scan-text"></i><b>Nemotron-3.5-Super-VL</b> <span class="t" lang="en">reader B</span><span class="t" lang="ja">読み取りB</span></li>
+      <li><i data-lucide="search"></i><b>Qwen3-Embedding-8B</b> <span class="t" lang="en">HS search</span><span class="t" lang="ja">HS検索</span></li>
+      <li><i data-lucide="sparkles"></i><b>gpt-oss-120b</b> <span class="t" lang="en">classifier</span><span class="t" lang="ja">分類の提案</span></li>
+      <li><i data-lucide="share-2"></i><b>Neo4j</b> Aura <span class="t" lang="en">memory + vector index</span><span class="t" lang="ja">記憶とベクトル索引</span></li>
+      <li><i data-lucide="calculator"></i><b>Python</b> <span class="t" lang="en">checks</span><span class="t" lang="ja">検算</span></li>
+      <li><i data-lucide="user-check"></i><b><span class="t" lang="en">A licensed broker</span><span class="t" lang="ja">通関士</span></b> <span class="t" lang="en">decides</span><span class="t" lang="ja">が決める</span></li>
+    </ul>
+  </div>
+</div>
+
 <!-- the numbers, as MOF published them -->
 <section class="sec" id="problem" aria-labelledby="problem-title">
   <div class="container">
     <div class="head split-head reveal">
-      <h2 id="problem-title"><span class="t" lang="en">Right invoice, wrong declaration</span><span class="t" lang="ja">インボイスは正しく、申告が誤る</span><span class="h2-2" lang="ja">インボイスは正しく、申告が誤る</span></h2>
+      <p class="sec-num"><b>01</b><span class="t" lang="en">The problem</span><span class="t" lang="ja">課題</span></p>
+      <h2 id="problem-title"><span class="t" lang="en">Right invoice, wrong declaration</span><span class="t" lang="ja">インボイスは正しく、申告が誤る</span><span class="h2-2"><span class="t" lang="en">That's where audits find 84% of the errors.</span><span class="t" lang="ja">インボイスは正しく、申告が誤る</span></span></h2>
       <p class="lead t" lang="en">Japan's Ministry of Finance published this a month ago. Most errors are made after the invoice, when a person types the declaration.</p>
       <p class="lead t" lang="ja">財務省が先月公表。誤りの多くは、インボイスの後、人が申告を入力するときに起きる。</p>
     </div>
@@ -94,7 +109,7 @@
       <div class="fig-card reveal d2"><i data-lucide="file-check-2"></i><dd class="fig" data-count="84.0" data-dec="1" data-suffix="%">84.0%</dd><dt><span class="t" lang="en">right invoice, wrong declaration</span><span class="t" lang="ja">インボイスは正しく、申告が誤り</span></dt></div>
       <div class="fig-card reveal"><i data-lucide="package-check"></i><dd class="fig" data-count="190" data-prefix="≈" data-suffix="M">≈190M</dd><dt><span class="t" lang="en">import permits in 2024, up 35%</span><span class="t" lang="ja">2024年の輸入許可件数 (約35%増)</span></dt></div>
       <div class="fig-card reveal d1"><i data-lucide="trending-up"></i><dd class="fig" data-count="6" data-suffix="×">6×</dd><dt><span class="t" lang="en">permits since 2016; broker revenue flat</span><span class="t" lang="ja">2016年比の件数。通関業収入は横ばい</span></dt></div>
-      <div class="fig-card reveal d2"><i data-lucide="users"></i><dd class="fig" data-count="8372" data-sep="1">8,372</dd><dt><span class="t" lang="en">licensed <span lang="ja">通関士</span> (2026)</span><span class="t" lang="ja">通関士の人数 (2026年)</span></dt></div>
+      <div class="fig-card reveal d2"><i data-lucide="users"></i><dd class="fig" data-count="8372" data-sep="1">8,372</dd><dt><span class="t" lang="en">licensed customs brokers in Japan (2026)</span><span class="t" lang="ja">通関士の人数 (2026年)</span></dt></div>
     </dl>
     <div class="split reveal" id="split">
       <p class="split-title"><span class="t" lang="en">Why errors happen (MOF, share of cases)</span><span class="t" lang="ja">申告漏れ等が起きた要因 (財務省)</span></p>
@@ -106,11 +121,147 @@
   </div>
 </section>
 
+<!-- who's who: the words, then where each person sits in one import -->
+<section class="sec sec--tint mk-sec" id="who" aria-labelledby="who-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <p class="sec-num"><b>02</b><span class="t" lang="en">Who's who</span><span class="t" lang="ja">登場人物</span></p>
+      <h2 id="who-title"><span class="t" lang="en">Four hands touch every import.</span><span class="t" lang="ja">1件の輸入に4者が関わる。</span><span class="h2-2"><span class="t" lang="en">Jizen sits between two of them.</span><span class="t" lang="ja">Jizenはその2者の間に入る。</span></span></h2>
+      <p class="lead"><span class="t" lang="en">Customs has its own words. Here they are in plain English, then where each person sits in one import and what Jizen gives them.</span><span class="t" lang="ja">通関には独特の用語があります。まず言葉、次に1件の輸入のどこに誰がいて、Jizenが何を渡すか。</span></p>
+    </div>
+    <h3 class="mk-sub reveal"><i data-lucide="book-open-check"></i><span class="t" lang="en">Words we use</span><span class="t" lang="ja">用語</span></h3>
+    <dl class="glossary reveal" id="glossary"></dl>
+
+    <h3 class="mk-sub reveal"><i data-lucide="workflow"></i><span class="t" lang="en">Where they sit in one import</span><span class="t" lang="ja">1件の輸入の流れと登場人物</span></h3>
+    <p class="mk-hint reveal"><span class="t" lang="en">Select a step to see who is there, what they fear, and what Jizen gives them.</span><span class="t" lang="ja">各段階を選ぶと、そこにいる人・困りごと・Jizenが渡すものが表示されます。</span></p>
+    <div class="chain reveal" id="chain"></div>
+  </div>
+</section>
+
+
+
+
+<!-- how it works: six steps that light up in turn -->
+<section class="sec" id="how" aria-labelledby="how-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <p class="sec-num"><b>03</b><span class="t" lang="en">How it works</span><span class="t" lang="ja">仕組み</span></p>
+      <h2 id="how-title"><span class="t" lang="en">Two readers, then the memory</span><span class="t" lang="ja">2つの読み取り、そして記憶</span><span class="h2-2"><span class="t" lang="en">Then a person decides.</span><span class="t" lang="ja">モデルが提案し、グラフが記憶し、コードが検証し、人が決める</span></span></h2>
+      <p class="lead t" lang="en">Two models read it apart; a disagreement becomes a question. Only a past human approval turns a line green.</p>
+      <p class="lead t" lang="ja">2つのモデルが別々に読み、食い違いは質問になる。緑にできるのは過去の人の承認だけ。</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="k-input"><span class="st-ico"><i data-lucide="smartphone"></i></span><b><span class="t" lang="en">Photo</span><span class="t" lang="ja">撮影</span></b><small><span class="t" lang="en">one phone photo</span><span class="t" lang="ja">スマホで1枚</span></small></li>
+      <li class="k-model"><span class="st-ico"><i data-lucide="scan-eye"></i></span><b><span class="t" lang="en">Two readers</span><span class="t" lang="ja">2つの読み取り</span></b><small><span class="t" lang="en">never see each other</span><span class="t" lang="ja">互いを見ない</span></small></li>
+      <li class="k-graph"><span class="st-ico"><i data-lucide="database"></i></span><b><span class="t" lang="en">Memory</span><span class="t" lang="ja">承認履歴</span></b><small><span class="t" lang="en">who approved, when</span><span class="t" lang="ja">誰が・いつ承認</span></small></li>
+      <li class="k-model"><span class="st-ico"><i data-lucide="sparkles"></i></span><b><span class="t" lang="en">Search & propose</span><span class="t" lang="ja">検索と提案</span></b><small><span class="t" lang="en">new words only</span><span class="t" lang="ja">新しい言葉だけ</span></small></li>
+      <li class="k-code"><span class="st-ico"><i data-lucide="calculator"></i></span><b><span class="t" lang="en">Checks</span><span class="t" lang="ja">検算</span></b><small><span class="t" lang="en">sums, terms, conflicts</span><span class="t" lang="ja">計算・条件・矛盾</span></small></li>
+      <li class="k-human"><span class="st-ico"><i data-lucide="user-check"></i></span><b><span class="t" lang="en">Broker decides</span><span class="t" lang="ja">通関士が決める</span></b><small><span class="t" lang="en">and Neo4j learns</span><span class="t" lang="ja">Neo4jが学習</span></small></li>
+    </ol>
+    <figure class="shot shot--wide reveal">
+      <div class="frame"><img src="/static/shots/trace-set-c.png" width="1904" height="1198" alt="Jizen's processing record for INV-SB-0388: Reader A and Reader B read the photo in parallel, Neo4j finds the approved codes and two payments outside the invoice, and the whole run is ready in 7.3 seconds" loading="lazy"></div>
+      <figcaption><span class="t" lang="en">The live record of one run: amber is a model, green the graph, blue code. Ready in 7.3 s.</span><span class="t" lang="ja">1回の処理の記録: 黄はモデル、緑はグラフ、青はコード。7.3秒で完了。</span></figcaption>
+    </figure>
+    <div class="how-pair">
+      <figure class="shot shot--graph reveal">
+        <div class="frame"><img src="/static/shots/graph-minami-crop.png" width="2140" height="590" alt="Neo4j graph for Minami Denshi: each invoice wording links to its approved HS code with the broker's name and date; two red edges are payments to Shenzhen Brightway outside the invoice" loading="lazy"></div>
+        <figcaption><span class="t" lang="en">Every approval in Neo4j has a name and a date.</span><span class="t" lang="ja">Neo4jの承認には、すべて名前と日付がある。</span></figcaption>
+      </figure>
+      <dl class="checks reveal d1">
+        <div><i data-lucide="banknote"></i><dt><span class="t" lang="en">Paid outside the invoice</span><span class="t" lang="ja">インボイス外の支払い</span></dt><dd><span class="t" lang="en">Moulds, free parts</span><span class="t" lang="ja">金型代・無償提供部品</span></dd></div>
+        <div><i data-lucide="ship"></i><dt><span class="t" lang="en">FOB terms</span><span class="t" lang="ja">FOB条件</span></dt><dd><span class="t" lang="en">Freight to add</span><span class="t" lang="ja">運賃・保険料の加算</span></dd></div>
+        <div><i data-lucide="git-compare-arrows"></i><dt><span class="t" lang="en">A code that contradicts you</span><span class="t" lang="ja">承認と違う税番</span></dt><dd><span class="t" lang="en">Your approvals win</span><span class="t" lang="ja">自社の承認と照合</span></dd></div>
+        <div><i data-lucide="calculator"></i><dt><span class="t" lang="en">Misreads and sums</span><span class="t" lang="ja">読み違い・計算</span></dt><dd><span class="t" lang="en">Two readers, code</span><span class="t" lang="ja">2つのAIとコード</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- architecture: the interactive diagram -->
+<section class="sec sec--tint" id="architecture" aria-labelledby="arch-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <p class="sec-num"><b>04</b><span class="t" lang="en">Architecture</span><span class="t" lang="ja">構成</span></p>
+      <h2 id="arch-title"><span class="t" lang="en">How the data flows</span><span class="t" lang="ja">データの流れ</span><span class="h2-2"><span class="t" lang="en">From a phone photo to a filed declaration.</span><span class="t" lang="ja">Nebius が読み、Neo4j が覚え、コードが確かめる</span></span></h2>
+      <p class="lead"><span class="t" lang="en">Press Play to follow one real scan, or click a part. Take a part away to see what breaks.</span><span class="t" lang="ja">「再生」で1回のスキャンを追う。各部分をクリック、外すと何が起きるかも分かる。</span></p>
+    </div>
+    <div data-arch class="reveal"></div>
+  </div>
+</section>
+
+<!-- the agents, as rows -->
+<section class="sec" id="models" aria-labelledby="models-title">
+  <div class="container rows-grid">
+    <div class="head reveal">
+      <p class="sec-num"><b>05</b><span class="t" lang="en">The models</span><span class="t" lang="ja">モデル</span></p>
+      <h2 id="models-title"><span class="t" lang="en">Four models, one graph, one licensed broker.</span><span class="t" lang="ja">4つのモデル、1つのグラフ、1人の通関士</span></h2>
+      <p class="lead" id="live-models"><span class="t" lang="en">On Nebius Token Factory and Neo4j</span><span class="t" lang="ja">Nebius Token Factory と Neo4j で動作</span><span class="live"></span></p>
+    </div>
+    <ol class="agents">
+      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="scan-eye"></i></span><h3><span class="t" lang="en">Reader A</span><span class="t" lang="ja">読み取りA</span></h3><code data-model="reader_a">Qwen/Qwen3.8-27B</code><p><span class="t" lang="en">Never sees B</span><span class="t" lang="ja">Bの答えを見ない</span></p></li>
+      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="scan-text"></i></span><h3><span class="t" lang="en">Reader B</span><span class="t" lang="ja">読み取りB</span></h3><code data-model="reader_b">nvidia/Nemotron-3.5-Super-VL</code><p><span class="t" lang="en">Never sees A</span><span class="t" lang="ja">Aの答えを見ない</span></p></li>
+      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="search"></i></span><h3><span class="t" lang="en">HS search</span><span class="t" lang="ja">HS検索</span></h3><code data-model="embed">Qwen/Qwen3-Embedding-8B</code><p><span class="t" lang="en">Searches 5,613 subheadings</span><span class="t" lang="ja">5,613のHS小項目を検索</span></p></li>
+      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="sparkles"></i></span><h3><span class="t" lang="en">Classifier</span><span class="t" lang="ja">分類の提案</span></h3><code data-model="pick">openai/gpt-oss-120b</code><p><span class="t" lang="en">Proposes, never decides</span><span class="t" lang="ja">提案のみ、決めない</span></p></li>
+      <li class="k-graph reveal"><span class="ag-ico"><i data-lucide="database"></i></span><h3><span class="t" lang="en">Memory</span><span class="t" lang="ja">記憶</span></h3><code data-model="graph">Neo4j</code><p><span class="t" lang="en">Who approved, and when</span><span class="t" lang="ja">誰が・いつ承認したか</span></p></li>
+      <li class="k-code reveal"><span class="ag-ico"><i data-lucide="calculator"></i></span><h3><span class="t" lang="en">Checks</span><span class="t" lang="ja">検算</span></h3><code>Python</code><p><span class="t" lang="en">Sums, terms, conflicts</span><span class="t" lang="ja">計算・条件・矛盾</span></p></li>
+      <li class="k-human reveal"><span class="ag-ico"><i data-lucide="user-check"></i></span><h3><span class="t" lang="en">Licensed broker</span><span class="t" lang="ja">通関士</span></h3><code><span class="t" lang="en">a person</span><span class="t" lang="ja">人</span></code><p><span class="t" lang="en">Decides and signs</span><span class="t" lang="ja">判断し、確定する</span></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- the green rule -->
+<section class="sec sec--field" id="rule" aria-label="The green rule">
+  <div class="container rule-grid">
+    <span class="rule-ico reveal" aria-hidden="true"><i data-lucide="shield-check"></i></span>
+    <div>
+      <p class="statement t reveal" lang="en">A line turns green only when your approvals, both readers and the sums agree. A model's pick never does.</p>
+      <p class="statement t reveal" lang="ja">緑になるのは、承認履歴・2つの読み・検算がそろったときだけ。AIの提案は緑にならない。</p>
+    </div>
+  </div>
+</section>
+
+<!-- remove a part: measured -->
+<section class="sec" id="remove" aria-labelledby="remove-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <p class="sec-num"><b>06</b><span class="t" lang="en">Proof</span><span class="t" lang="ja">検証</span></p>
+      <h2 id="remove-title"><span class="t" lang="en">Take one part away</span><span class="t" lang="ja">1つ外すとどうなるか</span><span class="h2-2"><span class="t" lang="en">See what breaks. Measured, not claimed.</span><span class="t" lang="ja">何が壊れるか。主張ではなく計測。</span></span></h2>
+      <p class="lead" id="ablation-on"><span class="t" lang="en">Measured on six demo invoices, 24 lines, live models. Click a row to see it in the diagram.</span><span class="t" lang="ja">デモ用インボイス6枚・24行で実測。行をクリックすると構成図で確認できます。</span></p>
+    </div>
+    <div class="table-wrap reveal" id="ablation">
+      <table class="abl">
+        <thead><tr><th scope="col"><span class="t" lang="en">Removed</span><span class="t" lang="ja">外したもの</span></th><th scope="col" class="num"><span class="t" lang="en">No question</span><span class="t" lang="ja">質問なし</span></th><th scope="col" class="num"><span class="t" lang="en">Questions</span><span class="t" lang="ja">質問</span></th><th scope="col" class="num"><span class="t" lang="en">Wrong</span><span class="t" lang="ja">誤り</span></th><th scope="col" class="num"><span class="t" lang="en">Undeclared</span><span class="t" lang="ja">申告漏れ</span></th><th scope="col"><span class="t" lang="en">Result</span><span class="t" lang="ja">結果</span></th></tr></thead>
+        <tbody>
+          <tr class="is-full" data-row="full"><th scope="row"><i data-lucide="circle-check"></i><span class="t" lang="en">Nothing</span><span class="t" lang="ja">なし</span></th><td class="num">16</td><td class="num">18</td><td class="num">0</td><td class="num">¥0</td><td><span class="t" lang="en">Only conflicts asked</span><span class="t" lang="ja">食い違いだけ質問</span></td></tr>
+          <tr data-row="no_memory" data-arch-remove="memory" tabindex="0"><th scope="row"><i data-lucide="database"></i><span class="t" lang="en">Neo4j memory</span><span class="t" lang="ja">Neo4jの記憶</span></th><td class="num">0</td><td class="num">34</td><td class="num">0</td><td class="num">¥0</td><td><span class="t" lang="en">Asks everything</span><span class="t" lang="ja">すべて質問</span></td></tr>
+          <tr data-row="one_reader" data-arch-remove="readerB" tabindex="0"><th scope="row"><i data-lucide="scan-text"></i><span class="t" lang="en">Second reader</span><span class="t" lang="ja">2つ目の読み取り</span></th><td class="num">0</td><td class="num">34</td><td class="num">0</td><td class="num">¥0</td><td><span class="t" lang="en">Nothing green</span><span class="t" lang="ja">緑はゼロ</span></td></tr>
+          <tr data-row="no_addons" data-arch-remove="valuation" tabindex="0"><th scope="row"><i data-lucide="banknote"></i><span class="t" lang="en">Outside-invoice check</span><span class="t" lang="ja">インボイス外の支払い</span></th><td class="num">16</td><td class="num">14</td><td class="num">0</td><td class="num">¥4,240,000</td><td><span class="t" lang="en">Moulds undeclared</span><span class="t" lang="ja">金型代が申告漏れ</span></td></tr>
+          <tr data-row="trust_supplier_code"><th scope="row"><i data-lucide="copy"></i><span class="t" lang="en">All: copy supplier codes</span><span class="t" lang="ja">全部 (仕入先コードのまま)</span></th><td class="num">24</td><td class="num">0</td><td class="num">6</td><td class="num">¥4,240,000</td><td><span class="t" lang="en">Wrong codes filed</span><span class="t" lang="ja">誤った税番で申告</span></td></tr>
+          <tr data-row="trust_model" data-arch-remove="broker" tabindex="0"><th scope="row"><i data-lucide="user-x"></i><span class="t" lang="en">The person: AI decides</span><span class="t" lang="ja">人 (AIが決める)</span></th><td class="num">24</td><td class="num">0</td><td class="num">8</td><td class="num">¥4,240,000</td><td><span class="t" lang="en">AI guesses wrong</span><span class="t" lang="ja">AIが推測で誤る</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- measured results -->
+<section class="sec sec--tint mk-sec" id="results" aria-labelledby="results-title">
+  <div class="container">
+    <div class="head split-head reveal">
+      <p class="sec-num"><b>07</b><span class="t" lang="en">Results</span><span class="t" lang="ja">検証結果</span></p>
+      <h2 id="results-title"><span class="t" lang="en">Measured, not claimed</span><span class="t" lang="ja">主張ではなく計測</span></h2>
+      <p class="lead"><span class="t" lang="en">Every number below comes from a test run on invoices whose answers we know. The one that matters most: lines marked green that were wrong.</span><span class="t" lang="ja">以下の数字はすべて、正解がわかっているインボイスでの試験結果です。最も重要なのは「緑なのに誤り」の件数です。</span></p>
+    </div>
+    <div id="results-body"></div>
+  </div>
+</section>
+
 <!-- global: the same rule in every port -->
 <section class="sec sec--world" id="global" aria-labelledby="global-title">
   <div class="container">
     <div class="head split-head reveal">
-      <h2 id="global-title"><span class="t" lang="en">The same problem in every port</span><span class="t" lang="ja">世界で同じ問題</span><span class="h2-2" lang="ja">世界で同じ問題</span></h2>
+      <p class="sec-num"><b>08</b><span class="t" lang="en">Every country</span><span class="t" lang="ja">世界</span></p>
+      <h2 id="global-title"><span class="t" lang="en">The same problem in every port</span><span class="t" lang="ja">世界で同じ問題</span><span class="h2-2"><span class="t" lang="en">Same rules, a different basis.</span><span class="t" lang="ja">世界で同じ問題</span></span></h2>
       <p class="lead"><span class="t" lang="en">Every WTO member applies the Customs Valuation Agreement: under Article 8, assists such as moulds and parts supplied free, and royalties, must be added to the price. 212 countries and economies classify goods with the same HS codes.</span><span class="t" lang="ja">WTO加盟国はすべて関税評価協定を適用: 第8条により、金型や無償提供部品などの「アシスト」やロイヤルティは価格に加算が必要。212の国・地域が同じHSコードで分類している。</span></p>
     </div>
     <div class="route reveal" aria-hidden="true">
@@ -158,115 +309,70 @@
   </div>
 </section>
 
-<!-- how it works: six steps that light up in turn -->
-<section class="sec sec--tint" id="how" aria-labelledby="how-title">
+<!-- customers: who we sell to first -->
+<section class="sec mk-sec" id="customers" aria-labelledby="customers-title">
   <div class="container">
     <div class="head split-head reveal">
-      <h2 id="how-title"><span class="t" lang="en">Two readers, then the memory</span><span class="t" lang="ja">2つの読み取り、そして記憶</span><span class="h2-2" lang="ja">モデルが提案し、グラフが記憶し、コードが検証し、人が決める</span></h2>
-      <p class="lead t" lang="en">Two models read it apart; a disagreement becomes a question. Only a past human approval turns a line green.</p>
-      <p class="lead t" lang="ja">2つのモデルが別々に読み、食い違いは質問になる。緑にできるのは過去の人の承認だけ。</p>
+      <p class="sec-num"><b>09</b><span class="t" lang="en">Customers</span><span class="t" lang="ja">顧客</span></p>
+      <h2 id="customers-title"><span class="t" lang="en">Who we sell to first.</span><span class="t" lang="ja">最初に売る相手。</span><span class="h2-2"><span class="t" lang="en">And what we call each of them.</span><span class="t" lang="ja">それぞれの呼び名。</span></span></h2>
+      <p class="lead"><span class="t" lang="en">Six kinds of customer, scored on how much it hurts, whether they would pay, and how easily we reach them. Sizes and sources are on each card.</span><span class="t" lang="ja">6種類の顧客を、困りごとの大きさ・支払意欲・到達しやすさで評価。規模と出典は各カードに。</span></p>
     </div>
-    <ol class="steps" id="steps">
-      <li class="k-input"><span class="st-ico"><i data-lucide="smartphone"></i></span><b><span class="t" lang="en">Photo</span><span class="t" lang="ja">撮影</span></b><small><span class="t" lang="en">one phone photo</span><span class="t" lang="ja">スマホで1枚</span></small></li>
-      <li class="k-model"><span class="st-ico"><i data-lucide="scan-eye"></i></span><b><span class="t" lang="en">Two readers</span><span class="t" lang="ja">2つの読み取り</span></b><small><span class="t" lang="en">never see each other</span><span class="t" lang="ja">互いを見ない</span></small></li>
-      <li class="k-graph"><span class="st-ico"><i data-lucide="database"></i></span><b><span class="t" lang="en">Memory</span><span class="t" lang="ja">承認履歴</span></b><small><span class="t" lang="en">who approved, when</span><span class="t" lang="ja">誰が・いつ承認</span></small></li>
-      <li class="k-model"><span class="st-ico"><i data-lucide="sparkles"></i></span><b><span class="t" lang="en">Search & propose</span><span class="t" lang="ja">検索と提案</span></b><small><span class="t" lang="en">new words only</span><span class="t" lang="ja">新しい言葉だけ</span></small></li>
-      <li class="k-code"><span class="st-ico"><i data-lucide="calculator"></i></span><b><span class="t" lang="en">Checks</span><span class="t" lang="ja">検算</span></b><small><span class="t" lang="en">sums, terms, conflicts</span><span class="t" lang="ja">計算・条件・矛盾</span></small></li>
-      <li class="k-human"><span class="st-ico"><i data-lucide="user-check"></i></span><b><span class="t" lang="en">Broker decides</span><span class="t" lang="ja">通関士が決める</span></b><small><span class="t" lang="en">and Neo4j learns</span><span class="t" lang="ja">Neo4jが学習</span></small></li>
-    </ol>
-    <figure class="shot shot--wide reveal">
-      <div class="frame"><img src="/static/shots/trace-set-c.png" width="1960" height="1140" alt="Jizen's processing record for INV-SB-0412: Reader A and Reader B read the photo in parallel, Neo4j finds the approved codes and two payments outside the invoice, and the whole run is ready in 7.3 seconds" loading="lazy"></div>
-      <figcaption><span class="t" lang="en">The live record of one run: amber is a model, green the graph, blue code. Ready in 7.3 s.</span><span class="t" lang="ja">1回の処理の記録: 黄はモデル、緑はグラフ、青はコード。7.3秒で完了。</span></figcaption>
-    </figure>
-    <div class="how-pair">
-      <figure class="shot shot--graph reveal">
-        <div class="frame"><img src="/static/shots/graph-minami-crop.png" width="2160" height="600" alt="Neo4j graph for Minami Denshi: each invoice wording links to its approved HS code with the broker's name and date; two red edges are payments to Shenzhen Brightway outside the invoice" loading="lazy"></div>
-        <figcaption><span class="t" lang="en">Every approval in Neo4j has a name and a date.</span><span class="t" lang="ja">Neo4jの承認には、すべて名前と日付がある。</span></figcaption>
+    <div class="seg-layout">
+      <figure class="bubble-card reveal" id="bubble-card">
+        <figcaption>
+          <b><span class="t" lang="en">Pain vs willingness to pay</span><span class="t" lang="ja">困りごとの大きさ × 支払意欲</span></b>
+          <span class="bc-note" id="bubble-note"></span>
+        </figcaption>
+        <div class="bubble-wrap" id="bubble"></div>
+        <button class="btn btn--quiet btn--sm" type="button" id="bubble-table-toggle" aria-expanded="false" aria-controls="bubble-table"><i data-lucide="table-2"></i><span class="t" lang="en">Show as a table</span><span class="t" lang="ja">表で見る</span></button>
+        <div class="table-wrap" id="bubble-table" hidden></div>
       </figure>
-      <dl class="checks reveal d1">
-        <div><i data-lucide="banknote"></i><dt><span class="t" lang="en">Paid outside the invoice</span><span class="t" lang="ja">インボイス外の支払い</span></dt><dd><span class="t" lang="en">Moulds, free parts</span><span class="t" lang="ja">金型代・無償提供部品</span></dd></div>
-        <div><i data-lucide="ship"></i><dt><span class="t" lang="en">FOB terms</span><span class="t" lang="ja">FOB条件</span></dt><dd><span class="t" lang="en">Freight to add</span><span class="t" lang="ja">運賃・保険料の加算</span></dd></div>
-        <div><i data-lucide="git-compare-arrows"></i><dt><span class="t" lang="en">A code that contradicts you</span><span class="t" lang="ja">承認と違う税番</span></dt><dd><span class="t" lang="en">Your approvals win</span><span class="t" lang="ja">自社の承認と照合</span></dd></div>
-        <div><i data-lucide="calculator"></i><dt><span class="t" lang="en">Misreads and sums</span><span class="t" lang="ja">読み違い・計算</span></dt><dd><span class="t" lang="en">Two readers, code</span><span class="t" lang="ja">2つのAIとコード</span></dd></div>
-      </dl>
+      <aside class="seg-rank reveal d1" aria-labelledby="rank-title">
+        <h4 id="rank-title"><span class="t" lang="en">The order we go after them</span><span class="t" lang="ja">攻める順番</span></h4>
+        <ol id="seg-rank"></ol>
+      </aside>
     </div>
+    <div class="segments" id="segments"></div>
   </div>
 </section>
 
-<!-- architecture: the interactive diagram -->
-<section class="sec" id="architecture" aria-labelledby="arch-title">
+<!-- competitors -->
+<section class="sec sec--tint mk-sec" id="competitors" aria-labelledby="competitors-title">
   <div class="container">
     <div class="head split-head reveal">
-      <h2 id="arch-title"><span class="t" lang="en">How the data flows</span><span class="t" lang="ja">データの流れ</span><span class="h2-2" lang="ja">Nebius が読み、Neo4j が覚え、コードが確かめる</span></h2>
-      <p class="lead"><span class="t" lang="en">Press Play to follow one real scan, or click a part. Take a part away to see what breaks.</span><span class="t" lang="ja">「再生」で1回のスキャンを追う。各部分をクリック、外すと何が起きるかも分かる。</span> <a class="inline-link" href="/architecture"><span class="t" lang="en">Full page</span><span class="t" lang="ja">全画面で見る</span><i data-lucide="arrow-up-right"></i></a></p>
+      <p class="sec-num"><b>10</b><span class="t" lang="en">Competitors</span><span class="t" lang="ja">競合</span></p>
+      <h2 id="competitors-title"><span class="t" lang="en">Where we're ahead, and where we lag</span><span class="t" lang="ja">勝っているところ、負けているところ</span></h2>
+      <p class="lead"><span class="t" lang="en">Most tools make typing the declaration faster. Jizen checks what customs actually finds in audits. That is our edge, and it is narrow. Here is the honest side-by-side.</span><span class="t" lang="ja">多くのツールは申告の入力を速くします。Jizenは税関が実際の調査で見つけるものを確認します。それが強みで、範囲は狭い。正直な比較です。</span></p>
     </div>
-    <div data-arch class="reveal"></div>
+    <div class="ahead-lag" id="ahead-lag"></div>
+
+    <div class="matrix-head reveal">
+      <h3 class="mk-sub"><i data-lucide="list-checks"></i><span class="t" lang="en">Side by side</span><span class="t" lang="ja">機能比較</span></h3>
+      <ul class="m-legend" aria-label="Legend">
+        <li><span class="mg mg-2" aria-hidden="true"></span><span class="t" lang="en">Yes</span><span class="t" lang="ja">あり</span></li>
+        <li><span class="mg mg-1" aria-hidden="true"></span><span class="t" lang="en">Partly</span><span class="t" lang="ja">一部</span></li>
+        <li><span class="mg mg-0" aria-hidden="true"></span><span class="t" lang="en">No public claim</span><span class="t" lang="ja">公表なし</span></li>
+      </ul>
+    </div>
+    <div class="table-wrap matrix-wrap reveal" id="matrix"></div>
+    <p class="mk-fine reveal" id="matrix-note"></p>
+
+    <h3 class="mk-sub reveal"><i data-lucide="swords"></i><span class="t" lang="en">Each competitor</span><span class="t" lang="ja">競合ごと</span></h3>
+    <div class="comp-filter reveal" id="comp-filter" role="group" aria-label="Filter competitors"></div>
+    <div class="comps" id="comps"></div>
   </div>
 </section>
 
-<!-- the agents, as rows -->
-<section class="sec sec--tint" id="models" aria-labelledby="models-title">
-  <div class="container rows-grid">
-    <div class="head reveal">
-      <h2 id="models-title"><span class="t" lang="en">Four models, one graph, one <span lang="ja">通関士</span></span><span class="t" lang="ja">4つのモデル、1つのグラフ、1人の通関士</span></h2>
-      <p class="lead" id="live-models"><span class="t" lang="en">On Nebius Token Factory and Neo4j</span><span class="t" lang="ja">Nebius Token Factory と Neo4j で動作</span><span class="live"></span></p>
-    </div>
-    <ol class="agents">
-      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="scan-eye"></i></span><h3><span class="t" lang="en">Reader A</span><span class="t" lang="ja">読み取りA</span></h3><code data-model="reader_a">Qwen/Qwen3.8-27B</code><p><span class="t" lang="en">Never sees B</span><span class="t" lang="ja">Bの答えを見ない</span></p></li>
-      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="scan-text"></i></span><h3><span class="t" lang="en">Reader B</span><span class="t" lang="ja">読み取りB</span></h3><code data-model="reader_b">nvidia/Nemotron-3.5-Super-VL</code><p><span class="t" lang="en">Never sees A</span><span class="t" lang="ja">Aの答えを見ない</span></p></li>
-      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="search"></i></span><h3><span class="t" lang="en">HS search</span><span class="t" lang="ja">HS検索</span></h3><code data-model="embed">Qwen/Qwen3-Embedding-8B</code><p><span class="t" lang="en">Searches 5,613 subheadings</span><span class="t" lang="ja">5,613のHS小項目を検索</span></p></li>
-      <li class="k-model reveal"><span class="ag-ico"><i data-lucide="sparkles"></i></span><h3><span class="t" lang="en">Classifier</span><span class="t" lang="ja">分類の提案</span></h3><code data-model="pick">openai/gpt-oss-120b</code><p><span class="t" lang="en">Proposes, never decides</span><span class="t" lang="ja">提案のみ、決めない</span></p></li>
-      <li class="k-graph reveal"><span class="ag-ico"><i data-lucide="database"></i></span><h3><span class="t" lang="en">Memory</span><span class="t" lang="ja">記憶</span></h3><code data-model="graph">Neo4j</code><p><span class="t" lang="en">Who approved, and when</span><span class="t" lang="ja">誰が・いつ承認したか</span></p></li>
-      <li class="k-code reveal"><span class="ag-ico"><i data-lucide="calculator"></i></span><h3><span class="t" lang="en">Checks</span><span class="t" lang="ja">検算</span></h3><code>Python</code><p><span class="t" lang="en">Sums, terms, conflicts</span><span class="t" lang="ja">計算・条件・矛盾</span></p></li>
-      <li class="k-human reveal"><span class="ag-ico"><i data-lucide="user-check"></i></span><h3><span lang="ja">通関士</span></h3><code><span class="t" lang="en">a person</span><span class="t" lang="ja">人</span></code><p><span class="t" lang="en">Decides and signs</span><span class="t" lang="ja">判断し、確定する</span></p></li>
-    </ol>
-    <p class="two-readers reveal" id="two-readers" hidden></p>
-  </div>
-</section>
-
-<!-- the green rule -->
-<section class="sec sec--field" id="rule" aria-label="The green rule">
-  <div class="container rule-grid">
-    <span class="rule-ico reveal" aria-hidden="true"><i data-lucide="shield-check"></i></span>
-    <div>
-      <p class="statement t reveal" lang="en">A line turns green only when your approvals, both readers and the sums agree. A model's pick never does.</p>
-      <p class="statement t reveal" lang="ja">緑になるのは、承認履歴・2つの読み・検算がそろったときだけ。AIの提案は緑にならない。</p>
-    </div>
-  </div>
-</section>
-
-<!-- remove a part: measured -->
-<section class="sec" id="remove" aria-labelledby="remove-title">
+<!-- scale -->
+<section class="sec sec--field mk-sec" id="scale" aria-labelledby="scale-title">
   <div class="container">
     <div class="head split-head reveal">
-      <h2 id="remove-title"><span class="t" lang="en">Take one part away</span><span class="t" lang="ja">1つ外すとどうなるか</span><span class="h2-2" lang="ja">1つ外すとどうなるか</span></h2>
-      <p class="lead" id="ablation-on"><span class="t" lang="en">Measured on six demo invoices, 24 lines, live models. Click a row to see it in the diagram.</span><span class="t" lang="ja">デモ用インボイス6枚・24行で実測。行をクリックすると構成図で確認できます。</span></p>
+      <p class="sec-num"><b>11</b><span class="t" lang="en">At scale</span><span class="t" lang="ja">拡大時の課題</span></p>
+      <h2 id="scale-title"><span class="t" lang="en">What gets hard when we scale</span><span class="t" lang="ja">拡大すると何が難しくなるか</span></h2>
+      <p class="lead"><span class="t" lang="en">The engine works on one desk. These are the problems that grow with every broker, country and invoice we add, and what we plan to do about each.</span><span class="t" lang="ja">エンジンは1つの机では動きます。通関業者・国・インボイスが増えるほど大きくなる問題と、それぞれの対策です。</span></p>
     </div>
-    <div class="table-wrap reveal" id="ablation">
-      <table class="abl">
-        <thead><tr><th scope="col"><span class="t" lang="en">Removed</span><span class="t" lang="ja">外したもの</span></th><th scope="col" class="num"><span class="t" lang="en">No question</span><span class="t" lang="ja">質問なし</span></th><th scope="col" class="num"><span class="t" lang="en">Questions</span><span class="t" lang="ja">質問</span></th><th scope="col" class="num"><span class="t" lang="en">Wrong</span><span class="t" lang="ja">誤り</span></th><th scope="col" class="num"><span class="t" lang="en">Undeclared</span><span class="t" lang="ja">申告漏れ</span></th><th scope="col"><span class="t" lang="en">Result</span><span class="t" lang="ja">結果</span></th></tr></thead>
-        <tbody>
-          <tr class="is-full" data-row="full"><th scope="row"><i data-lucide="circle-check"></i><span class="t" lang="en">Nothing</span><span class="t" lang="ja">なし</span></th><td class="num">16</td><td class="num">18</td><td class="num">0</td><td class="num">¥0</td><td><span class="t" lang="en">Only conflicts asked</span><span class="t" lang="ja">食い違いだけ質問</span></td></tr>
-          <tr data-row="no_memory" data-arch-remove="memory" tabindex="0"><th scope="row"><i data-lucide="database"></i><span class="t" lang="en">Neo4j memory</span><span class="t" lang="ja">Neo4jの記憶</span></th><td class="num">0</td><td class="num">34</td><td class="num">0</td><td class="num">¥0</td><td><span class="t" lang="en">Asks everything</span><span class="t" lang="ja">すべて質問</span></td></tr>
-          <tr data-row="one_reader" data-arch-remove="readerB" tabindex="0"><th scope="row"><i data-lucide="scan-text"></i><span class="t" lang="en">Second reader</span><span class="t" lang="ja">2つ目の読み取り</span></th><td class="num">0</td><td class="num">34</td><td class="num">0</td><td class="num">¥0</td><td><span class="t" lang="en">Nothing green</span><span class="t" lang="ja">緑はゼロ</span></td></tr>
-          <tr data-row="no_addons" data-arch-remove="valuation" tabindex="0"><th scope="row"><i data-lucide="banknote"></i><span class="t" lang="en">Outside-invoice check</span><span class="t" lang="ja">インボイス外の支払い</span></th><td class="num">16</td><td class="num">14</td><td class="num">0</td><td class="num">¥4,240,000</td><td><span class="t" lang="en">Moulds undeclared</span><span class="t" lang="ja">金型代が申告漏れ</span></td></tr>
-          <tr data-row="trust_supplier_code"><th scope="row"><i data-lucide="copy"></i><span class="t" lang="en">All: copy supplier codes</span><span class="t" lang="ja">全部 (仕入先コードのまま)</span></th><td class="num">24</td><td class="num">0</td><td class="num">6</td><td class="num">¥4,240,000</td><td><span class="t" lang="en">Wrong codes filed</span><span class="t" lang="ja">誤った税番で申告</span></td></tr>
-          <tr data-row="trust_model" data-arch-remove="broker" tabindex="0"><th scope="row"><i data-lucide="user-x"></i><span class="t" lang="en">The person: AI decides</span><span class="t" lang="ja">人 (AIが決める)</span></th><td class="num">24</td><td class="num">0</td><td class="num">8</td><td class="num">¥4,240,000</td><td><span class="t" lang="en">AI guesses wrong</span><span class="t" lang="ja">AIが推測で誤る</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- market: who pays, where we stand, what breaks at scale (home-market.js renders from content/*.json; full page /market) -->
-<section class="sec hm-sec" id="market" aria-labelledby="market-title">
-  <div class="container">
-    <div class="head split-head reveal">
-      <h2 id="market-title"><span class="t" lang="en">Who pays, who else is here, what breaks first</span><span class="t" lang="ja">誰が払い、誰と競い、何が先に壊れるか</span><span class="h2-2" lang="ja">誰が払い、誰と競い、何が先に壊れるか</span></h2>
-      <p class="lead t" lang="en">Honest numbers with sources: where we win, where we lag, and what we would fix before scaling.</p>
-      <p class="lead t" lang="ja">出典つきの正直な数字。勝てるところ、負けているところ、広げる前に直すこと。</p>
-    </div>
-    <div id="hm-root"><p class="hm-note"><a href="/market">/market</a></p></div>
+    <div class="scale-filter reveal" id="scale-filter" role="group" aria-label="Filter by when"></div>
+    <div class="scale-board" id="scale-board"></div>
   </div>
 </section>
 
@@ -274,7 +380,8 @@
 <section class="sec sec--tint" id="export" aria-labelledby="export-title">
   <div class="container">
     <div class="head split-head reveal">
-      <h2 id="export-title"><span class="t" lang="en">One broker's memory, or a firm's</span><span class="t" lang="ja">個人でも、チームでも</span><span class="h2-2" lang="ja">個人でも、チームでも</span></h2>
+      <p class="sec-num"><b>12</b><span class="t" lang="en">Plans</span><span class="t" lang="ja">プラン</span></p>
+      <h2 id="export-title"><span class="t" lang="en">One broker's memory, or a firm's</span><span class="t" lang="ja">個人でも、チームでも</span><span class="h2-2"><span class="t" lang="en">Start alone. Share it with your team.</span><span class="t" lang="ja">一人で始め、チームで共有。</span></span></h2>
       <p class="lead t" lang="en">Start with one phone. Grow into a shared memory with an audit trail.</p>
       <p class="lead t" lang="ja">まずはスマホ1台から。やがて監査記録つきのチームの記憶へ。</p>
     </div>
@@ -306,6 +413,7 @@
 <section class="sec" id="try" aria-labelledby="try-title">
   <div class="container try-grid">
     <div class="try-side">
+      <p class="sec-num"><b>13</b><span class="t" lang="en">Try it</span><span class="t" lang="ja">試す</span></p>
       <h2 id="try-title" class="reveal"><span class="t" lang="en">Find the ¥1.8M mould yourself</span><span class="t" lang="ja">¥1.8Mの金型を見つけてみる</span></h2>
       <p class="lead try-lead t" lang="en">No printing needed. Run a sample and watch every model, graph query and check as it happens.</p>
       <p class="lead try-lead t" lang="ja">印刷は不要。サンプルを実行すると、モデル・グラフ・検算の動きがその場で見えます。</p>
@@ -347,24 +455,26 @@
       <ul class="limits">
         <li><span class="t" lang="en">HS to six digits; nine for chapters 73 and 85</span><span class="t" lang="ja">HSは6桁まで。9桁と税率は第73類・第85類のみ</span></li>
         <li><span class="t" lang="en">Demo exchange rate; freight asked, not read</span><span class="t" lang="ja">為替はデモ用の固定レート。運賃は質問のみ</span></li>
-        <li><span class="t" lang="en">It proposes; the <span lang="ja">通関士</span> decides</span><span class="t" lang="ja">提案まで。決めるのは通関士</span></li>
+        <li><span class="t" lang="en">It proposes; the licensed broker decides</span><span class="t" lang="ja">提案まで。決めるのは通関士</span></li>
       </ul>
       <details class="sources">
         <summary><span class="t" lang="en">Sources</span><span class="t" lang="ja">出典</span></summary>
         <ul>
-          <li lang="ja">財務省「令和7事務年度の関税等の申告に係る輸入事後調査の結果」2026-11-11 (別添1、全体版 p.5)</li>
-          <li lang="ja">財務省 少額輸入貨物WG「急増する少額輸入貨物の現状と課題」2025-06-12、p.1</li>
-          <li lang="ja">日本通関業連合会 資料 (国土交通省 総合物流施策大綱 検討会 第6回)、p.5〜6</li>
-          <li lang="ja">税関 カスタムスアンサー 8101 (通関士数、2026-04-01)</li>
+          <li><span class="t" lang="en">Ministry of Finance, results of post-clearance audits of import declarations, FY2025 (2026-11-11), Annex 1, p.5</span><span class="t" lang="ja">財務省「令和7事務年度の関税等の申告に係る輸入事後調査の結果」2026-11-11 (別添1、全体版 p.5)</span></li>
+          <li><span class="t" lang="en">Ministry of Finance, low-value imports working group: the rapid growth of low-value imports (2025-06-12), p.1</span><span class="t" lang="ja">財務省 少額輸入貨物WG「急増する少額輸入貨物の現状と課題」2025-06-12、p.1</span></li>
+          <li><span class="t" lang="en">Japan Customs Brokers Association, deck for the MLIT logistics policy council, 6th meeting, pp.5–6</span><span class="t" lang="ja">日本通関業連合会 資料 (国土交通省 総合物流施策大綱 検討会 第6回)、p.5〜6</span></li>
+          <li><span class="t" lang="en">Japan Customs, Customs Answer 8101: number of licensed customs brokers (2026-04-01)</span><span class="t" lang="ja">税関 カスタムスアンサー 8101 (通関士数、2026-04-01)</span></li>
         </ul>
+        <ul id="sources"></ul>
       </details>
     </div>
   </div>
 </footer>
+<div class="bubble-tip" id="bubble-tip" role="tooltip" hidden></div>
 <script src="/static/vendor/lucide.min.js"></script>
 <script src="/static/trace.js"></script>
 <script src="/static/arch.js"></script>
 <script src="/static/home.js"></script>
-<script src="/static/home-market.js"></script>
+<script src="/static/market.js"></script>
 </body>
 </html>

@@ -17,8 +17,9 @@
   },
   {
    "id": "tariff",
-   "title": "実行関税率表 2026-12-03 (one of seven 2026 editions)",
-   "url": "https://www.customs.go.jp/tariff/2026_12_03/index.htm"
+   "title": "Japan's applied tariff schedule, edition of 2026-12-03 (one of seven 2026 editions)",
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/index.htm",
+   "title_ja": "実行関税率表 2026-12-03 (one of seven 2026 editions)"
   },
   {
    "id": "hs2028",
@@ -32,8 +33,9 @@
   },
   {
    "id": "tsukangyo",
-   "title": "通関業法 (Customs Brokerage Act)",
-   "url": "https://hourei.net/law/342AC0000000122"
+   "title": "Customs Brokerage Act (Japan)",
+   "url": "https://hourei.net/law/342AC0000000122",
+   "title_ja": "通関業法 (Customs Brokerage Act)"
   },
   {
    "id": "cbp_h350722",
@@ -62,8 +64,9 @@
   },
   {
    "id": "jcba",
-   "title": "日本通関業連合会 deck for MLIT (volume 6x since 2016, revenue flat)",
-   "url": "https://www.mlit.go.jp/seisakutokatsu/freight/content/001911628.pdf"
+   "title": "Japan Customs Brokers Association deck for MLIT (volume 6x since 2016, revenue flat)",
+   "url": "https://www.mlit.go.jp/seisakutokatsu/freight/content/001911628.pdf",
+   "title_ja": "日本通関業連合会 deck for MLIT (volume 6x since 2016, revenue flat)"
   },
   {
    "id": "results",
@@ -98,7 +101,7 @@
    "title_ja": "NACCSへの申告連携",
    "problem_en": "Brokers re-type our output into NACCS today, and re-typing is where the 84% of errors happen. A direct link needs each broker's NACCS user ID and connection tests.",
    "problem_ja": "現在は出力をNACCSへ打ち直しており、そこが84%の誤りが生まれる工程。直接連携には各社のNACCS利用者IDと接続試験が必要。",
-   "mitigation_en": "Start with a file handoff to one pilot broker's software; then prepare IDA through the Cyber Port API (106 NACCS codes, ¥6,600 per company per month) and let the 通関士 send IDC.",
+   "mitigation_en": "Start with a file handoff to one pilot broker's software; then prepare IDA through the Cyber Port API (106 NACCS codes, ¥6,600 per company per month) and let the licensed broker send IDC.",
    "mitigation_ja": "まずパイロット1社の通関ソフトへのファイル連携。次にサイバーポートAPI (106業務、月額6,600円/社) でIDAを作成し、IDCは通関士が送信。",
    "source_ids": [
     "cyberport",
@@ -161,9 +164,9 @@
    "when": "now",
    "title_en": "Stay a tool, not a broker",
    "title_ja": "通関業者ではなくツールに徹する",
-   "problem_en": "Preparing declarations for others is licensed work (通関業法; in the US, CBP H350722 says OCR deciding entry data is customs business).",
+   "problem_en": "Preparing declarations for others is licensed work (Japan's Customs Brokerage Act; in the US, CBP H350722 says OCR deciding entry data is customs business).",
    "problem_ja": "他人のための申告書作成は許可が必要な業務 (通関業法。米国でもCBP H350722はOCRで申告内容を決めることを通関業務と判断)。",
-   "mitigation_en": "Sell to licensed brokers and self-filing importers; the 通関士 reviews and signs every declaration; confirm the reading with counsel before launch.",
+   "mitigation_en": "Sell to licensed brokers and self-filing importers; the licensed broker reviews and signs every declaration; confirm the reading with counsel before launch.",
    "mitigation_ja": "通関業者と自社申告の輸入者に販売。すべての申告を通関士が審査・記名。開始前に弁護士へ確認。",
    "source_ids": [
     "tsukangyo",
@@ -210,7 +213,7 @@
    "title_ja": "通関業者の実データでの精度はまだない",
    "problem_en": "Our live run covers 105 documents, including 29 real public photos: 0 wrong greens in 314 lines and 97.3% of numbers correct. But the answer keys for those photos were transcribed by AI, and none of the invoices is a broker's own with verified answers.",
    "problem_ja": "実測は105件 (うち公開されている実写真29枚): 314行で誤った緑0件、数値の97.3%が正確。ただし実写真の正解はAIが書き起こしたもので、通関業者自身の請求書を人が確認した正解データはまだない。",
-   "mitigation_en": "A pilot with 1–2 broker firms on their own invoices, with answers verified by their 通関士: track auto-rate, questions per declaration and add-ons caught. Add the public HSCodeComp benchmark for the model tier.",
+   "mitigation_en": "A pilot with 1–2 broker firms on their own invoices, with answers verified by their licensed brokers: track auto-rate, questions per declaration and add-ons caught. Add the public HSCodeComp benchmark for the model tier.",
    "mitigation_ja": "1〜2社の通関業者と、自社の請求書・通関士が確認した正解でパイロット。自動化率・申告あたりの質問数・検出した加算要素を追跡。モデル部分は公開ベンチマークHSCodeCompでも測定。",
    "source_ids": [
     "results",

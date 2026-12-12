@@ -31,6 +31,24 @@ const state = {
 const REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const $ = (sel) => document.querySelector(sel);
+// ---------- language: English by default; Japanese after the toggle (localStorage 'jizen-lang', shared with the home page) ----------
+const JA = () => document.documentElement.lang === "ja";
+const BROKER_EN = { "田中": "Tanaka", "佐藤": "Sato", "鈴木": "Suzuki", "山田": "Yamada", "高橋": "Takahashi" };
+const enNames = (t) => (typeof t === "string" ? t.replace(/田中|佐藤|鈴木|山田|高橋/g, (m) => BROKER_EN[m]) : t);
+const L = (en, ja) => (JA() ? (ja ?? en) : enNames(en));
+const BROKER_JA = Object.fromEntries(Object.entries(BROKER_EN).map(([j, e]) => [e.toLowerCase(), j]));
+function brokerName(n, en) { if (!n) return ""; return JA() ? n : (en || BROKER_EN[n] || n); }
+function brokerToStore(n) { const v = String(n || "").trim(); return BROKER_JA[v.toLowerCase()] || v; }
+function shortEn(name) { return String(name || "").replace(/,?\s*(Co\.,?\s*Ltd\.?|Inc\.?|LLC|Ltd\.?|JSC)$/i, "").trim(); }
+function impName(imp) { if (!imp) return ""; return JA() ? shortJa(imp.name_ja) : shortEn(imp.name_en || imp.name_ja); }
+function applyLang() {
+  document.querySelectorAll("[data-title-en]").forEach((e) => { e.title = L(e.dataset.titleEn, e.dataset.titleJa); });
+  document.querySelectorAll("[data-aria-en]").forEach((e) => { e.setAttribute("aria-label", L(e.dataset.ariaEn, e.dataset.ariaJa)); });
+  document.querySelectorAll("option[data-en]").forEach((o) => { o.textContent = L(o.dataset.en, o.dataset.ja); });
+  document.title = L("Jizen — check an import declaration before customs does", "事前 Jizen — 申告前チェック");
+  const b = $("#broker");
+  if (b) { const v = brokerToStore(b.value); b.value = brokerName(v); }
+}
 const ic = (name) => `<i data-lucide="${name}"></i>`;
 function icons() { if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) { /* icons are decoration */ } } }
 function countUp(root) {
@@ -90,23 +108,24 @@ function shortJa(name) {
 }
 const STATUS_LABEL = {
   green: ["OK", "OK"],
-  amber: ["要確認", "Check"],
-  red: ["要対応", "Fix"],
+  amber: ["要確認", "Question"],
+  red: ["要対応", "Needs a code"],
 };
 const STEP_LABEL = {
-  precedent: ["この輸入者の承認済み", "approved for this importer"],
-  printed: ["仕入先の記載", "printed by supplier"],
-  other_importer: ["他の顧客の承認", "another client's approval"],
+  precedent: ["この輸入者の承認済み", "Approved before for this importer"],
+  printed: ["仕入先の記載", "Printed by the supplier"],
+  other_importer: ["他の顧客の承認", "Approved for another client"],
   vector: ["AIの候補", "AI suggestion"],
-  manual: ["検索", "search"],
+  manual: ["検索", "Search result"],
 };
+const lab = (pair) => L(pair[1], pair[0]);
 
 // ---------- toasts / overlay ----------
 const TOAST_ICON = { learn: "git-branch-plus", warn: "triangle-alert", err: "octagon-alert", info: "inbox", "": "circle-check" };
 function toast(ja, en, kind = "", ms = 7000) {
   const el = document.createElement("div");
   el.className = "toast " + kind;
-  el.innerHTML = `${ic(TOAST_ICON[kind] || "info")}<div>${esc(ja)}${en ? `<span class="en">${esc(en)}</span>` : ""}</div>`;
+  el.innerHTML = `${ic(TOAST_ICON[kind] || "info")}<div>${esc(L(en || ja, ja))}</div>`;
   $("#toasts").appendChild(el);
   icons();
   setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 380); }, ms);
@@ -126,23 +145,22 @@ function hideOverlay() {
 let liveTrace = null;
 function scanOverlay(traceId, imageUrl) {
   showOverlay(`<div id="live-trace"></div>
-    <div class="foot en">${ic("info")}終わると審査画面に切り替わります / The review opens when it finishes</div>`, true);
+    <div class="foot en">${ic("info")}${L("The review opens by itself when this finishes", "終わると審査画面に切り替わります")}</div>`, true);
   liveTrace = window.JizenTrace ? JizenTrace.live($("#live-trace"), traceId, {
     image: imageUrl, title_ja: "読み取り中… 2つのAIが別々に読んでいます", title_en: "Reading: two AIs read it independently, then the graph and the code check it",
   }) : null;
 }
 async function showTrace(declId) {
   const r = await api("GET", `/api/declarations/${encodeURIComponent(declId)}/trace`);
-  if (!r.ok) { toast("この申告の処理記録はありません (サーバー再起動前の申告)", "No trace for this declaration (made before a restart)", "warn"); return; }
-  showOverlay(`<div id="done-trace"></div><div class="foot"><button class="btn" type="button" data-action="close-overlay">${ic("x")}閉じる / Close</button></div>`, true);
+  if (!r.ok) { toast("この申告の処理記録はありません (サーバー再起動前の申告)", "No record for this declaration (it was made before a restart)", "warn"); return; }
+  showOverlay(`<div id="done-trace"></div><div class="foot"><button class="btn" type="button" data-action="close-overlay">${ic("x")}${L("Close", "閉じる")}</button></div>`, true);
   JizenTrace.show($("#done-trace"), r.data, { image: `/api/declarations/${encodeURIComponent(declId)}/image`,
     title_ja: "この申告の処理の記録", title_en: "How this declaration was read and checked" });
 }
 function readingOverlay() {
   const t0 = Date.now();
   showOverlay(`<div class="spinner"></div>
-    <h3>読み取り中… 2つのAIが別々に読んでいます</h3>
-    <p class="en">Reading… two AIs read it independently</p>
+    <h3>${L("Reading… two AIs read it independently", "読み取り中… 2つのAIが別々に読んでいます")}</h3>
     <div class="secs" id="secs">0 s</div>`);
   overlayTimer = setInterval(() => {
     const s = $("#secs");
@@ -316,7 +334,7 @@ async function loadCountries() {
   try { saved = localStorage.getItem(COUNTRY_KEY); } catch (e) { saved = null; }
   state.country = profileOf(saved) ? saved : (r.data.default || (state.countries[0] || {}).code);
   const sel = $("#country");
-  sel.innerHTML = state.countries.map((c) => `<option value="${esc(c.code)}" title="${esc(c.name_en)} · ${esc(c.basis)} · ${esc(c.filing)}">${esc(c.code)} · ${esc(c.name_ja)} (${esc(c.basis)})</option>`).join("");
+  sel.innerHTML = state.countries.map((c) => `<option value="${esc(c.code)}" title="${esc(c.name_en)} · ${esc(c.basis)} · ${esc(c.filing)}" data-en="${esc(c.code)} · ${esc(c.name_en)} (${esc(c.basis)})" data-ja="${esc(c.code)} · ${esc(c.name_ja)} (${esc(c.basis)})">${esc(L(`${c.code} · ${c.name_en} (${c.basis})`, `${c.code} · ${c.name_ja} (${c.basis})`))}</option>`).join("");
   sel.value = state.country;
   $("#country-box").hidden = false;
 }
@@ -324,20 +342,20 @@ function countryChip(d) {
   const p = profileOf(d.country || state.country);
   if (!p) return "";
   const basis = d.valuation_basis || p.basis;
-  return `<span class="country-chip" title="${esc(p.authority_en || "")} · ${esc(p.note_en || "")}">${ic("globe")}<b>${esc(p.name_ja)}</b>${p.name_ja !== p.name_en ? `<span class="en">${esc(p.name_en)}</span>` : ""}
-    <span class="sep">·</span>${esc(basis)}<span class="sep">·</span>${esc(p.filing)}${p.verified === false ? `<span class="unv" title="未検証のプロファイル / profile not yet verified">${ic("circle-alert")}</span>` : ""}</span>`;
+  return `<span class="country-chip" title="${esc(L(p.authority_en, p.authority_ja) || "")} · ${esc(L(p.note_en, p.note_ja) || "")}">${ic("globe")}<b>${esc(L(p.name_en, p.name_ja))}</b>
+    <span class="sep">·</span>${esc(basis)}<span class="sep">·</span>${esc(p.filing)}${p.verified === false ? `<span class="unv" title="${L("Profile not yet verified", "未検証のプロファイル")}">${ic("circle-alert")}</span>` : ""}</span>`;
 }
 function nationalHtml(d) {
   const p = profileOf(d.country || state.country);
   if (!p || !p.code_name_ja) return "";
-  return `<div class="natl">${ic("hash")}<span>${esc(p.code_name_ja)}: 要確認<span class="en"> / ${esc(p.code_name_en)}: to confirm</span></span></div>`;
+  return `<div class="natl">${ic("hash")}<span>${esc(L(p.code_name_en, p.code_name_ja))}: ${L("to confirm", "要確認")}</span></div>`;
 }
 
 // ---------- inbox ----------
 function renderInbox() {
   const ul = $("#inbox-list");
   if (!state.list.length) {
-    ul.innerHTML = `<li class="empty">申告はまだありません<br>No declarations yet</li>`;
+    ul.innerHTML = `<li class="empty">${L("No declarations yet. Try a sample above, or use your phone.", "申告はまだありません")}</li>`;
     return;
   }
   $("#inbox-count").textContent = state.list.length ? String(state.list.length) : "";
@@ -347,14 +365,14 @@ function renderInbox() {
     const arrive = state.arrived.has(s.decl_id) ? " arrive" : "";
     const confirmed = s.confirmed || state.confirmedIds.has(s.decl_id);
     return `<li class="inbox-item${active}${arrive}" data-id="${esc(s.decl_id)}">
-      <div class="who">${esc(shortJa(s.importer.name_ja))}<span class="time">${esc(hhmm(s.received_at))}</span></div>
+      <div class="who">${esc(impName(s.importer))}<span class="time">${esc(hhmm(s.received_at))}</span></div>
       <div class="meta">${esc(s.invoice_no || "—")} · ${esc(s.supplier_name || "")}</div>
       <div class="chips">
         ${c.green ? `<span class="mini green">${ic("circle-check")}${c.green}</span>` : ""}
         ${c.amber ? `<span class="mini amber">${ic("circle-help")}${c.amber}</span>` : ""}
         ${c.red ? `<span class="mini red">${ic("octagon-alert")}${c.red}</span>` : ""}
         ${s.flags ? `<span class="mini flag">${ic("file-search")}${s.flags}</span>` : ""}
-        ${confirmed ? `<span class="mini done">${ic("lock")}確定</span>` : ""}
+        ${confirmed ? `<span class="mini done">${ic("lock")}${L("Confirmed", "確定")}</span>` : ""}
       </div>
     </li>`;
   }).join("");
@@ -379,7 +397,7 @@ async function pollList() {
   } else if (fresh.length) {
     fresh.forEach((s) => state.arrived.add(s.decl_id));
     const newest = fresh[0];
-    toast(`新しい申告: ${shortJa(newest.importer.name_ja)} ${newest.invoice_no || ""}`, "New declaration arrived", "info", 4000);
+    toast(`新しい申告: ${shortJa(newest.importer.name_ja)} ${newest.invoice_no || ""}`, `New declaration: ${shortEn(newest.importer.name_en)} ${newest.invoice_no || ""}`, "info", 4000);
     await openDecl(newest.decl_id);
   }
   renderInbox();
@@ -432,10 +450,13 @@ function whoHtml(c) {
   const [ja, en] = STEP_LABEL[c.step] || ["", ""];
   if (c.step === "precedent" || c.step === "other_importer") {
     const other = c.step === "other_importer";
-    const by = c.approved_by ? `承認 ${esc(c.approved_by)} · ${esc(mmdd(c.approved_at))} · n=${c.n}` : esc(ja);
-    return `<div class="who">${ic(other ? "users" : "badge-check")}<span>${other ? "他の顧客で " : ""}${by}<br><span class="en">${other ? "another client · " : ""}approved by ${esc(c.approved_by || "?")}</span></span></div>`;
+    const who = brokerName(c.approved_by);
+    const by = c.approved_by
+      ? L(`${other ? "Another client: " : ""}approved by ${who} on ${mmdd(c.approved_at)} · used ${c.n}×`, `${other ? "他の顧客で " : ""}承認 ${who} · ${mmdd(c.approved_at)} · n=${c.n}`)
+      : L(en, ja);
+    return `<div class="who">${ic(other ? "users" : "badge-check")}<span>${esc(by)}</span></div>`;
   }
-  return `<div class="who model">${ic(c.step === "printed" ? "printer" : c.step === "manual" ? "search" : "sparkles")}<span>${esc(ja)} / ${esc(en)}</span></div>`;
+  return `<div class="who model">${ic(c.step === "printed" ? "printer" : c.step === "manual" ? "search" : "sparkles")}<span>${esc(L(en, ja))}</span></div>`;
 }
 function linesNeedingChoice(d) {
   return d.lines.filter((l) => l.status !== "green");
@@ -458,37 +479,53 @@ function renderReview() {
   let i = 0;  // stagger index
   const st = () => `stagger" style="--i:${i++}`;
   const exportBtns = ["csv", "entry", "json"].map((f) => `<a class="btn" href="/api/declarations/${encodeURIComponent(d.decl_id)}/export?format=${f}" download
-        title="${f === "csv" ? "明細CSV (Excel) / line CSV for Excel" : f === "entry" ? "申告入力用CSV (通関ソフトへ) / declaration-entry CSV for broker software" : "API形式のJSON (他システム連携) / full JSON for other systems"}">${ic(f === "json" ? "file-json" : f === "entry" ? "file-input" : "file-spreadsheet")}${f === "csv" ? "Excel CSV" : f === "entry" ? "申告入力CSV" : "JSON"}</a>`).join("");
+        title="${f === "csv" ? L("One row per line, opens in Excel", "明細CSV (Excel)") : f === "entry" ? L("Entry CSV for customs broker software", "申告入力用CSV (通関ソフトへ)") : L("Full JSON for other systems", "API形式のJSON (他システム連携)")}">${ic(f === "json" ? "file-json" : f === "entry" ? "file-input" : "file-spreadsheet")}${f === "csv" ? "Excel CSV" : f === "entry" ? L("Entry CSV", "申告入力CSV") : "JSON"}</a>`).join("").replace(/format=entry/g, JA() ? "format=entry" : "format=entry&amp;lang=en");
   let html = `<div class="decl-head ${st()}">
-    <span class="imp">${esc(shortJa(d.importer.name_ja))}<small>${esc(d.importer.name_en)} · ${esc(d.importer.code)}</small></span>
-    <span class="kv">仕入先 / Supplier <b>${esc(d.supplier ? d.supplier.name : "不明 / unknown")}</b></span>
-    <span class="kv">インボイス / Invoice <b>${esc(d.invoice_no || "—")}</b></span>
-    <span class="kv">条件 / Terms <b>${esc(d.incoterms || "—")}</b></span>
-    <span class="kv">通貨 / FX <b>${esc(d.currency || "—")} @ ¥${esc(d.fx_rate)}</b> <span class="en">(デモレート / demo rate)</span></span>
+    <span class="imp">${esc(impName(d.importer))}<small>${esc(JA() ? d.importer.name_en : d.importer.code)}${JA() ? " · " + esc(d.importer.code) : ""}</small></span>
+    <span class="kv">${L("Supplier", "仕入先")} <b>${esc(d.supplier ? d.supplier.name : L("unknown", "不明"))}</b></span>
+    <span class="kv">${L("Invoice", "インボイス")} <b>${esc(d.invoice_no || "—")}</b></span>
+    <span class="kv">${L("Terms", "条件")} <b>${esc(d.incoterms || "—")}</b></span>
+    <span class="kv">${L("Currency", "通貨")} <b>${esc(d.currency || "—")} @ ¥${esc(d.fx_rate)}</b> <span class="en">(${L("demo rate", "デモレート")})</span></span>
     ${countryChip(d)}
-    <span class="total"><span class="yen"${anim ? ` data-count="${sumYen}"` : ""}>${fmtYen(sumYen)}</span><span class="en">価格合計 / goods value</span></span>
+    <span class="total"><span class="yen"${anim ? ` data-count="${sumYen}"` : ""}>${fmtYen(sumYen)}</span><span class="en">${L("goods value", "価格合計")}</span></span>
   </div>
   <div class="decl-tools">
-    ${MOCK || past ? "" : `<button class="btn" data-action="show-trace" type="button">${ic("activity")}処理の記録 / Behind the scenes</button>`}
-    <span class="export">書き出し / Export: ${exportBtns}</span>
+    ${MOCK || past ? "" : `<button class="btn" data-action="show-trace" type="button">${ic("activity")}${L("How it was read", "処理の記録")}</button>`}
+    <span class="export">${L("Export", "書き出し")}: ${exportBtns}</span>
   </div>`;
-  if (past) html += `<div class="banner locked">${ic("lock")}<span>確定済み・閲覧のみ <span class="en">/ Confirmed, read-only${d.received_at ? ` · ${esc(String(d.received_at).slice(0, 10))}` : ""}</span></span><span class="stamp">確定済</span></div>`;
-  if (d.duplicate) html += `<div class="banner warn">${ic("copy")}<span>同じ画像が既に送信されています(重複) <span class="en">/ This image was already submitted (duplicate)</span></span></div>`;
-  if (d.readers_ok < 2) html += `<div class="banner warn">${ic("eye-off")}<span>1つのAIしか読めませんでした。緑にはなりません <span class="en">/ Only one reader succeeded, so no line can be green</span></span></div>`;
-  if (ro && !past) html += `<div class="banner ok">${ic("circle-check")}<span>確定済み <span class="en">/ Confirmed${state.result && state.result.already_confirmed ? " — 学習は二重に数えません / nothing new learned" : ""}</span></span></div>`;
+  if (past) html += `<div class="banner locked">${ic("lock")}<span>${L("Confirmed, read-only", "確定済み・閲覧のみ")}${d.received_at ? ` · ${esc(String(d.received_at).slice(0, 10))}` : ""}</span><span class="stamp">${L("DONE", "確定済")}</span></div>`;
+  if (d.duplicate) html += `<div class="banner warn">${ic("copy")}<span>${L("This image was already submitted (duplicate).", "同じ画像が既に送信されています (重複)")}</span></div>`;
+  if (d.readers_ok < 2) html += `<div class="banner warn">${ic("eye-off")}<span>${L("Only one of the two AI readers succeeded, so no line can be green.", "1つのAIしか読めませんでした。緑にはなりません")}</span></div>`;
+  if (ro && !past) html += `<div class="banner ok">${ic("circle-check")}<span>${L("Confirmed", "確定済み")}${state.result && state.result.already_confirmed ? L(" — already confirmed before, nothing new learned", " — 学習は二重に数えません") : ""}</span></div>`;
+
+  // what to do: one sentence and three numbered steps that tick off as the broker answers
+  const askLines = linesNeedingChoice(d);
+  const doneFlags = d.flags.filter((f) => state.flagAns[f.id]).length;
+  const doneLines = askLines.filter((l) => state.choices[l.idx]).length;
+  if (!ro) {
+    const stepLi = (num, done, en, ja, cnt) => `<li class="${done ? "done" : ""}"><span class="gn">${done ? ic("check") : num}</span><span><b>${L(en, ja)}</b><small>${cnt}</small></span></li>`;
+    html += `<div class="guide ${st()}">
+      <p class="guide-lead">${ic("compass")}<span>${L("Green lines are already confirmed. Answer each question below, then press Confirm.", "緑の明細は確認済み。下の質問に答えてから「確定」を押してください。")}</span></p>
+      <ol class="guide-steps">
+        ${stepLi(1, doneFlags === d.flags.length, "Answer the document checks", "書類チェックに回答", d.flags.length ? `${doneFlags} / ${d.flags.length}` : L("none", "なし"))}
+        ${stepLi(2, doneLines === askLines.length, "Pick a code for each question", "質問の明細でコードを選ぶ", askLines.length ? `${doneLines} / ${askLines.length}` : L("none", "なし"))}
+        ${stepLi(3, false, "Confirm with your name", "名前を入れて確定", L("saved as your approval", "承認として記録"))}
+      </ol>
+    </div>`;
+  }
 
   // flags
   if (d.flags.length) {
-    html += `<h3 class="section">${ic("file-search")}<b>書類全体のチェック</b> / Document checks (${d.flags.length})</h3>`;
+    html += `<h3 class="section">${ic("file-search")}<b>${L("1 · Document checks", "1 · 書類全体のチェック")}</b> <span class="sub">${L("Things customs audits look for on the whole invoice", "事後調査で確認される書類全体の点")}</span></h3>`;
     html += d.flags.map((f) => flagHtml(f, st(), ro, anim)).join("");
   }
   // lines
   const counts = { green: 0, amber: 0, red: 0 };
   d.lines.forEach((l) => counts[l.status]++);
-  html += `<h3 class="section">${ic("list-checks")}<b>明細</b> / Lines <span class="counts">
+  html += `<h3 class="section">${ic("list-checks")}<b>${L("2 · Invoice lines", "2 · 明細")}</b> <span class="counts">
     <span class="mini green">${ic("circle-check")}${counts.green} OK</span>
-    ${counts.amber ? `<span class="mini amber">${ic("circle-help")}${counts.amber} 要確認</span>` : ""}
-    ${counts.red ? `<span class="mini red">${ic("octagon-alert")}${counts.red} 要対応</span>` : ""}</span></h3>`;
+    ${counts.amber ? `<span class="mini amber">${ic("circle-help")}${counts.amber} ${L(counts.amber === 1 ? "question" : "questions", "要確認")}</span>` : ""}
+    ${counts.red ? `<span class="mini red">${ic("octagon-alert")}${counts.red} ${L("need a code", "要対応")}</span>` : ""}</span></h3>`;
   html += d.lines.map((l) => lineHtml(d, l, st(), ro, anim)).join("");
   if (state.result && state.result.decl_id === d.decl_id) html += resultHtml(state.result);
   det.innerHTML = html;
@@ -498,26 +535,32 @@ function renderReview() {
   if (anim) countUp(det);
   updateConfirmBar();
 }
+function mofCase(t) {
+  if (JA()) return t;
+  const m = String(t).match(/MOF\s*輸入事後調査\s*事例\s*(\d+)/);
+  if (m) return `Japan MOF post-clearance audit, case ${m[1]}`;
+  return /[\u3040-\u30ff\u4e00-\u9fff]/.test(t) ? "Japan MOF post-clearance audit case" : t;
+}
 function flagHtml(f, cls, ro, anim) {
   const addon = f.id.startsWith("addon:");
   const ev = f.evidence || {};
   const sel = state.flagAns[f.id];
   const evBits = [];
-  if (ev.ref) evBits.push(`参照 / Ref <b>${esc(ev.ref)}</b>`);
-  if (ev.paid_at) evBits.push(`支払日 / Paid <b>${esc(ev.paid_at)}</b>`);
-  if (ev.rule) evBits.push(`根拠 / Rule <b>${esc(ev.rule)}</b>`);
-  if (ev.mof_case) evBits.push(`<b>${esc(ev.mof_case)}</b>`);
-  const law = ev.law_ja || ev.law_en ? `<div class="law">${ic("landmark")}<span>根拠法 / Law: <b>${esc(ev.law_ja || "")}</b>${ev.law_en && ev.law_en !== ev.law_ja ? `<span class="en"> / ${esc(ev.law_en)}</span>` : ""}</span></div>` : "";
+  if (ev.ref) evBits.push(`${L("Ref", "参照")} <b>${esc(ev.ref)}</b>`);
+  if (ev.paid_at) evBits.push(`${L("Paid", "支払日")} <b>${esc(ev.paid_at)}</b>`);
+  if (ev.rule) evBits.push(`${L("Rule", "根拠")} <b>${esc(ev.rule)}</b>`);
+  if (ev.mof_case) evBits.push(`<b>${esc(mofCase(ev.mof_case))}</b>`);
+  const lawTxt = L(ev.law_en || ev.law_ja, ev.law_ja || ev.law_en);
+  const law = lawTxt ? `<div class="law">${ic("landmark")}<span>${L("Law", "根拠法")}: <b>${esc(lawTxt)}</b></span></div>` : "";
   return `<div class="flag-card ${esc(f.status)}${addon ? " addon" : ""}${sel ? " answered" : ""} ${cls}">
-    <div class="ftitle">${addon ? `<span class="tag">${ic("hand-coins")}インボイス外 / OUTSIDE INVOICE</span>` : ""}<span>${esc(f.title_ja)}</span><span class="en">${esc(f.title_en)}</span></div>
+    <div class="ftitle">${addon ? `<span class="tag">${ic("hand-coins")}${L("PAID OUTSIDE THE INVOICE", "インボイス外")}</span>` : ""}<span>${esc(L(f.title_en, f.title_ja))}</span></div>
     ${f.amount_jpy ? `<div class="amount"${anim ? ` data-count="${f.amount_jpy}"` : ""}>${fmtYen(f.amount_jpy)}</div>` : ""}
-    <p class="q">${esc(f.question_ja)}</p>
-    <p class="q en">${esc(f.question_en)}</p>
-    ${ev.note_ja ? `<div class="evidence">${esc(ev.note_ja)} <span class="en">${esc(ev.note_en || "")}</span></div>` : ""}
+    <p class="q">${esc(L(f.question_en, f.question_ja))}</p>
+    ${ev.note_ja || ev.note_en ? `<div class="evidence">${esc(L(ev.note_en || ev.note_ja, ev.note_ja || ev.note_en))}</div>` : ""}
     ${evBits.length ? `<div class="evidence">${evBits.join("<span>·</span>")}</div>` : ""}
     ${law}
-    ${addon && (!ev.country || ev.country === "JP") ? `<div class="why84">${ic("scale")}税関の事後調査で見つかる申告漏れの84%は「インボイスは正しいが申告が誤り」(財務省 2026-11-11) / 84% of errors customs finds: invoice right, declaration wrong</div>` : ""}
-    <div class="answers">${(f.answers || []).map((a) => `<button class="ans${sel === a.id ? " sel" : ""}" type="button" data-action="flag" data-flag="${esc(f.id)}" data-ans="${esc(a.id)}"${ro ? " disabled" : ""}>${esc(a.ja)}<span class="en">${esc(a.en)}</span><span class="tick">${ic("check")}</span></button>`).join("")}</div>
+    ${addon && (!ev.country || ev.country === "JP") ? `<div class="why84">${ic("scale")}${L("Why this matters: 84% of the errors Japan's customs audits find are “invoice right, declaration wrong” (Ministry of Finance, 2026-11-11).", "税関の事後調査で見つかる申告漏れの84%は「インボイスは正しいが申告が誤り」(財務省 2026-11-11)")}</div>` : ""}
+    <div class="answers">${(f.answers || []).map((a) => `<button class="ans${sel === a.id ? " sel" : ""}" type="button" data-action="flag" data-flag="${esc(f.id)}" data-ans="${esc(a.id)}"${ro ? " disabled" : ""}>${esc(L(a.en, a.ja))}<span class="tick">${ic("check")}</span></button>`).join("")}</div>
   </div>`;
 }
 function numsHtml(d, l, anim) {
@@ -540,19 +583,19 @@ function lineHtml(d, l, cls, ro, anim) {
   const ask = needs && !ro;
   let hs = "";
   if (ask && !chosen) {
-    hs = `<div class="hsbox"><div class="code pending">${shown ? "候補 " + esc(fmtHS(shown.hs)) + "?" : "未決定 / undecided"}</div>
+    hs = `<div class="hsbox"><div class="code pending">${shown ? L("Maybe ", "候補 ") + esc(fmtHS(shown.hs)) + "?" : L("No code yet", "未決定")}</div>
       ${shown ? `<div class="path">${pathHtml(shown)}</div>${whoHtml(shown)}${shown.reason ? `<div class="reason">${esc(shown.reason)}</div>` : ""}` : ""}${nationalHtml(d)}</div>`;
   } else if (shown || chosen) {
     const c = shown || { hs: chosen, path: [], step: "manual" };
     hs = `<div class="hsbox"><div class="code">${esc(fmtHS(c.hs))}</div><div class="path">${pathHtml(c)}</div>
-      ${chosen ? `<div class="who chosen">${ic("mouse-pointer-click")}<span>選択済み / chosen</span></div>` : whoHtml(c)}
+      ${chosen ? `<div class="who chosen">${ic("mouse-pointer-click")}<span>${L("Your choice", "選択済み")}</span></div>` : whoHtml(c)}
       ${c.reason && c.step !== "precedent" ? `<div class="reason">${esc(c.reason)}</div>` : ""}${nationalHtml(d)}</div>`;
   }
   const bad = (l.checks || []).filter((c) => !c.ok);
   const goodMath = (l.checks || []).find((c) => c.ok && c.id === "math");
   const checks = `<div class="checks">
-    ${bad.map((c) => `<div class="check bad">${ic("x")}${esc(c.msg_ja)} <span class="en">/ ${esc(c.msg_en)}</span></div>`).join("")}
-    ${goodMath && !bad.length ? `<div class="check ok">${ic("calculator")}${esc(goodMath.msg_ja)} / ${esc(goodMath.msg_en)}</div>` : ""}
+    ${bad.map((c) => `<div class="check bad">${ic("x")}${esc(L(c.msg_en, c.msg_ja))}</div>`).join("")}
+    ${goodMath && !bad.length ? `<div class="check ok">${ic("calculator")}${esc(L(goodMath.msg_en, goodMath.msg_ja))}</div>` : ""}
   </div>`;
   let q = "";
   if (ask) {
@@ -561,30 +604,29 @@ function lineHtml(d, l, cls, ro, anim) {
     const optBtn = (h) => {
       const c = candFor(l, h) || { hs: h, desc: "", step: "manual" };
       const [stj, ste] = STEP_LABEL[c.step] || ["", ""];
-      const extraInfo = c.step === "precedent" || c.step === "other_importer" ? ` · ${esc(c.approved_by || "")} ${esc(mmdd(c.approved_at))}` : "";
+      const extraInfo = c.step === "precedent" || c.step === "other_importer" ? ` · ${esc(brokerName(c.approved_by))} ${esc(mmdd(c.approved_at))}` : "";
       const sIcon = c.step === "precedent" ? "badge-check" : c.step === "other_importer" ? "users" : c.step === "manual" ? "search" : c.step === "printed" ? "printer" : "sparkles";
       return `<button class="opt${chosen === h ? " sel" : ""}" type="button" data-action="choose" data-idx="${l.idx}" data-hs="${esc(h)}">
         <span class="code">${esc(fmtHS(h))}</span><span class="odesc">${esc(c.desc || "")}</span>
-        <span class="ostep">${ic(sIcon)}${esc(stj)} / ${esc(ste)}${extraInfo}</span><span class="tick">${ic("check")}</span></button>`;
+        <span class="ostep">${ic(sIcon)}${esc(L(ste, stj))}${extraInfo}</span><span class="tick">${ic("check")}</span></button>`;
     };
     const showSearch = l.status === "red" || state.searchOpen[l.idx];
     q = `<div class="lq">
-      ${l.question_ja ? `<div class="q">${ic("message-circle-question")}${esc(l.question_ja)}</div>` : ""}
-      ${l.question_en ? `<div class="q en">${esc(l.question_en)}</div>` : ""}
+      ${l.question_en || l.question_ja ? `<div class="q">${ic("message-circle-question")}${esc(L(l.question_en || l.question_ja, l.question_ja || l.question_en))}</div>` : `<div class="q">${ic("message-circle-question")}${L("Which code is right for this line?", "この明細の税番はどれですか？")}</div>`}
       ${opts.length || extra.length ? `<div class="options">${opts.map(optBtn).join("")}${extra.map(optBtn).join("")}</div>` : ""}
-      ${showSearch ? `<div class="search"><input type="search" data-search="${l.idx}" placeholder="品名やHSコードで検索 / search by words or HS code" value="">
-        <button class="btn" type="button" data-action="search" data-idx="${l.idx}">${ic("search")}検索 / Search</button></div>`
-        : `<button class="linkish" type="button" data-action="opensearch" data-idx="${l.idx}">${ic("search")}別のコードを検索 / Search another code</button>`}
+      ${showSearch ? `<div class="search"><input type="search" data-search="${l.idx}" placeholder="${L("Search by product words or HS code", "品名やHSコードで検索")}" value="">
+        <button class="btn" type="button" data-action="search" data-idx="${l.idx}">${ic("search")}${L("Search", "検索")}</button></div>`
+        : `<button class="linkish" type="button" data-action="opensearch" data-idx="${l.idx}">${ic("search")}${L("None of these? Search another code", "別のコードを検索")}</button>`}
     </div>`;
   }
   const chipCls = chosen ? "chosen" : l.status;
   return `<div class="line-card ${esc(l.status)}${chosen ? " decided" : ""} ${cls}">
     <div class="line-grid">
-      <div><span class="chip ${esc(chipCls)}">${ic(chosen ? "check" : STATUS_ICON[l.status])}${chosen ? "選択済" : esc(sja)}<small>${chosen ? "Chosen" : esc(sen)}</small></span></div>
+      <div><span class="chip ${esc(chipCls)}">${ic(chosen ? "check" : STATUS_ICON[l.status])}${chosen ? L("Chosen", "選択済") : esc(L(sen, sja))}</span></div>
       <div>
-        <div class="ldesc"><span class="rowno">#${l.idx + 1}</span>${esc(a.desc)}${a.handwritten ? `<span class="badge-hand">${ic("pen-line")}手書き / handwritten</span>` : ""}</div>
-        ${a.desc_b && a.desc_b !== a.desc ? `<div class="descb">AI-B: ${esc(a.desc_b)}</div>` : ""}
-        ${a.origin ? `<div class="origin">原産地 / Origin ${esc(a.origin)}</div>` : ""}
+        <div class="ldesc"><span class="rowno">#${l.idx + 1}</span>${esc(a.desc)}${a.handwritten ? `<span class="badge-hand">${ic("pen-line")}${L("handwritten", "手書き")}</span>` : ""}</div>
+        ${a.desc_b && a.desc_b !== a.desc ? `<div class="descb">${L("Second AI read", "2つ目のAI")}: ${esc(a.desc_b)}</div>` : ""}
+        ${a.origin ? `<div class="origin">${L("Origin", "原産地")} ${esc(a.origin)}</div>` : ""}
       </div>
       ${numsHtml(d, l, anim)}
       ${hs}
@@ -598,12 +640,14 @@ function resultHtml(r) {
   const csvUrl = URL.createObjectURL(new Blob([r.csv], { type: "text/csv" }));
   const name = (state.current && state.current.invoice_no ? state.current.invoice_no : r.decl_id) + "_declaration.csv";
   return `<div class="result">
-    <h4>${ic("circle-check-big")}確定しました / Confirmed</h4>
-    ${r.learned.length ? `<ul>${r.learned.map((x, i) => `<li style="--i:${i}">${ic("git-branch-plus")}<span>学習 / Learned: 「${esc(x.desc)}」= <b>${esc(fmtHS(x.hs))}</b> (承認 ${esc(x.approved_by)}, n=${esc(x.n)})</span></li>`).join("")}</ul>` : ""}
-    <p><a class="btn" href="${csvUrl}" download="${esc(name)}">${ic("download")}CSVをダウンロード / Download CSV</a>
-       <button class="btn" type="button" data-action="goto-graph">${ic("network")}グラフで見る / See it in the graph</button></p>
-    <details open><summary>事前チェック報告 / Pre-audit report</summary>
-      <pre>${esc(r.report_ja)}</pre><pre>${esc(r.report_en)}</pre>
+    <h4>${ic("circle-check-big")}${L("Confirmed. Jizen learned your answers.", "確定しました")}</h4>
+    ${r.learned.length ? `<ul>${r.learned.map((x, i) => `<li style="--i:${i}">${ic("git-branch-plus")}<span>${JA()
+      ? `学習: 「${esc(x.desc)}」= <b>${esc(fmtHS(x.hs))}</b> (承認 ${esc(x.approved_by)}, n=${esc(x.n)})`
+      : `Learned: “${esc(x.desc)}” = <b>${esc(fmtHS(x.hs))}</b>, approved by ${esc(brokerName(x.approved_by))}. Next time these words are green.`}</span></li>`).join("")}</ul>` : ""}
+    <p><a class="btn" href="${csvUrl}" download="${esc(name)}">${ic("download")}${L("Download CSV", "CSVをダウンロード")}</a>
+       <button class="btn" type="button" data-action="goto-graph">${ic("network")}${L("See it in the memory graph", "グラフで見る")}</button></p>
+    <details open><summary>${L("Pre-audit report", "事前チェック報告")}</summary>
+      <pre>${esc(L(r.report_en, r.report_ja))}</pre>
     </details>
   </div>`;
 }
@@ -614,10 +658,10 @@ function updateConfirmBar() {
   const rem = $("#remaining");
   if (locked()) {
     rem.className = "remaining all";
-    rem.innerHTML = `${ic("lock")}確定済み・閲覧のみ / Confirmed, read-only`;
+    rem.innerHTML = `${ic("lock")}${L("Confirmed, read-only", "確定済み・閲覧のみ")}`;
     btn.disabled = true;
     btn.classList.add("done");
-    btn.innerHTML = `${ic("circle-check")}確定済み / Confirmed`;
+    btn.innerHTML = `${ic("circle-check")}${L("Confirmed", "確定済み")}`;
     $("#broker").disabled = true;
     icons();
     return;
@@ -631,24 +675,24 @@ function updateConfirmBar() {
   const pct = need ? Math.round(((need - left) / need) * 100) : 100;
   rem.className = "remaining" + (left ? "" : " all");
   rem.innerHTML = (left
-    ? `残り <b>${left}</b> 件 (明細 ${missLines} · 書類 ${missFlags}) / <b>${left}</b> left`
-    : `${ic("circle-check")}すべて回答済み / All answered`) + `<span class="meter"><i style="width:${pct}%"></i></span>`;
+    ? L(`<b>${left}</b> to answer (${missFlags} document · ${missLines} line)`, `残り <b>${left}</b> 件 (明細 ${missLines} · 書類 ${missFlags})`)
+    : `${ic("circle-check")}${L("All answered. Ready to confirm", "すべて回答済み")}`) + `<span class="meter"><i style="width:${pct}%"></i></span>`;
   btn.disabled = left > 0;
-  btn.innerHTML = `${ic("stamp")}確定 / Confirm`;
+  btn.innerHTML = `${ic("stamp")}${L("Confirm", "確定")}`;
   icons();
 }
 
 async function doConfirm() {
   const d = state.current;
   if (!d) return;
-  const broker = ($("#broker").value || "").trim() || "田中";
+  const broker = brokerToStore($("#broker").value) || "田中";
   const body = {
     broker,
     decisions: Object.entries(state.choices).map(([idx, hs]) => ({ idx: Number(idx), hs })),
     flags: Object.entries(state.flagAns).map(([id, answer]) => ({ id, answer })),
   };
   $("#confirm-btn").disabled = true;
-  $("#confirm-btn").innerHTML = `<span class="spinner" style="width:18px;height:18px;border-width:3px;margin:0"></span>確定中… / Confirming`;
+  $("#confirm-btn").innerHTML = `<span class="spinner" style="width:18px;height:18px;border-width:3px;margin:0"></span>${L("Confirming…", "確定中…")}`;
   const r = await api("POST", `/api/declarations/${encodeURIComponent(d.decl_id)}/confirm`, body);
   if (!r.ok) {
     const det = detailOf(r.data);
@@ -660,13 +704,13 @@ async function doConfirm() {
   state.result = res;
   state.confirmedIds.add(d.decl_id);
   if (res.already_confirmed) {
-    toast("確定済みです。学習は二重に数えません", "Already confirmed — nothing new learned", "warn");
+    toast("確定済みです。学習は二重に数えません", "Already confirmed earlier, so nothing new was learned", "warn");
   } else {
     const imp = shortJa(d.importer.name_ja);
     res.learned.forEach((x, i) => {
       state.highlight.add(x.desc);
       setTimeout(() => toast(`学習: ${imp}「${x.desc}」= ${fmtHS(x.hs)} (承認 ${x.approved_by})`,
-        `Learned: ${d.importer.name_en.split(" Co")[0]} '${x.desc}' = ${fmtHS(x.hs)} (approved by ${x.approved_by})`, "learn", 9000), 250 + i * 450);
+        `Learned: ${shortEn(d.importer.name_en)} “${x.desc}” = ${fmtHS(x.hs)} (approved by ${brokerName(x.approved_by)})`, "learn", 9000), 250 + i * 450);
     });
     if (!res.learned.length) toast("確定しました", "Confirmed", "", 4000);
   }
@@ -723,15 +767,14 @@ async function uploadFile(file, importerId) {
   if (overlayTimer) { clearInterval(overlayTimer); overlayTimer = null; }
   const det = detailOf(r.data);
   if (r.status === 422 && det.code === "importer_needed") {
-    showOverlay(`<h3>${ic("building-2")} 輸入者コードが読めませんでした</h3><p class="en">Couldn't read the importer code — pick the importer</p>
-      <div class="pick">${state.importers.map((i) => `<button class="btn" type="button" data-action="pick-importer" data-imp="${esc(i.id)}">${esc(shortJa(i.name_ja))}<span class="en">${esc(i.code)}</span></button>`).join("")}</div>
-      <p><button class="linkish" type="button" data-action="close-overlay">キャンセル / Cancel</button></p>`);
+    showOverlay(`<h3>${ic("building-2")} ${L("Which importer is this for?", "輸入者コードが読めませんでした")}</h3><p class="en">${L("The importer code on the invoice could not be read. Pick the importer.", "輸入者を選んでください")}</p>
+      <div class="pick">${state.importers.map((i) => `<button class="btn" type="button" data-action="pick-importer" data-imp="${esc(i.id)}">${esc(impName(i))}<span class="en">${esc(i.code)}</span></button>`).join("")}</div>
+      <p><button class="linkish" type="button" data-action="close-overlay">${L("Cancel", "キャンセル")}</button></p>`);
     return;
   }
-  showOverlay(`<h3>${ic("octagon-alert")} 読み取りに失敗しました</h3><p class="en">${esc(det.message_en || "Reading failed")}</p>
-    <p>${esc(det.message_ja || "")}</p>
-    <div class="pick"><button class="btn btn-primary" type="button" data-action="retry-upload">${ic("rotate-ccw")}再試行 / Retry</button>
-    <button class="btn" type="button" data-action="close-overlay">閉じる / Close</button></div>`);
+  showOverlay(`<h3>${ic("octagon-alert")} ${L("Reading failed", "読み取りに失敗しました")}</h3><p class="en">${esc(L(det.message_en || "The invoice could not be read.", det.message_ja || det.message_en || ""))}</p>
+    <div class="pick"><button class="btn btn-primary" type="button" data-action="retry-upload">${ic("rotate-ccw")}${L("Try again", "再試行")}</button>
+    <button class="btn" type="button" data-action="close-overlay">${L("Close", "閉じる")}</button></div>`);
 }
 
 // ---------- graph ----------
@@ -759,6 +802,25 @@ function pulseLearned(data, edgeIds, nodeIds) {
     if (++k > 11) { clearInterval(pulseTimer); pulseTimer = null; }
   }, 450);
 }
+// English labels for the graph the server draws in Japanese (importer names, payments outside the invoice, broker names)
+const ADDON_EN = { "金型代金": "Mould cost", "無償提供部品": "Free parts", "ロイヤルティ": "Royalty", "手数料": "Commission" };
+function graphLabel(n) {
+  if (JA() || !n.label) return n.label;
+  if (n.group === "importer") {
+    const imp = state.importers.find((i) => "imp:" + i.id === n.id);
+    const code = (n.label.split("\n")[1] || "");
+    return imp ? `${shortEn(imp.name_en)}\n${code}` : (n.title || n.label);
+  }
+  if (n.group === "addon") {
+    return n.label.replace(/^([^\s¥]+)/, (m) => ADDON_EN[m] || (/[\u3040-\u30ff\u4e00-\u9fff]/.test(m) ? "Paid outside" : m));
+  }
+  return n.label;
+}
+function edgeLabel(t) {
+  if (!t || JA()) return t;
+  if (t.includes(" / ")) return t.split(" / ").pop();
+  return t.replace(/[\u4e00-\u9fff]{1,4}/g, (m) => BROKER_EN[m] || m);
+}
 async function loadGraph(importerId) {
   if (!importerId) return;
   state.graphImporter = importerId;
@@ -768,24 +830,24 @@ async function loadGraph(importerId) {
   const msg = $("#graph-msg");
   if (typeof vis === "undefined") {
     msg.hidden = false;
-    msg.textContent = "グラフ表示ライブラリを読み込めません(オフライン?) / vis-network failed to load (offline?)";
+    msg.textContent = L("The graph library failed to load (offline?)", "グラフ表示ライブラリを読み込めません (オフライン?)");
     return;
   }
   const r = await api("GET", "/api/graph/" + encodeURIComponent(importerId));
-  if (!r.ok) { msg.hidden = false; msg.textContent = "グラフを取得できません / Could not load graph"; return; }
+  if (!r.ok) { msg.hidden = false; msg.textContent = L("Could not load the graph", "グラフを取得できません"); return; }
   msg.hidden = !!(r.data.nodes && r.data.nodes.length);
-  if (!msg.hidden) msg.textContent = "データがありません / No data";
+  if (!msg.hidden) msg.textContent = L("No data yet", "データがありません");
   const groupOf = new Map(r.data.nodes.map((n) => [n.id, n.group]));
   const nodes = r.data.nodes.map((n) => {
     const learned = n.group === "desc" && state.highlight.has(n.label);
-    return { id: n.id, label: n.label, group: learned ? "learned" : n.group, title: n.title || undefined };
+    return { id: n.id, label: graphLabel(n), group: learned ? "learned" : n.group, title: n.title || undefined };
   });
   const edges = r.data.edges.map((e, i) => {
     const addon = groupOf.get(e.from) === "addon" || groupOf.get(e.to) === "addon";
     const learned = groupOf.get(e.from) === "desc" && state.highlight.has((r.data.nodes.find((n) => n.id === e.from) || {}).label);
     const supplierEdge = groupOf.get(e.from) === "importer" && groupOf.get(e.to) === "supplier";
     return {
-      id: "e" + i, from: e.from, to: e.to, label: supplierEdge ? undefined : (e.label || undefined), arrows: "to",
+      id: "e" + i, from: e.from, to: e.to, label: supplierEdge ? undefined : (edgeLabel(e.label) || undefined), arrows: "to",
       dashes: !!e.dashes || addon,
       color: addon ? { color: "#c8381f" } : learned ? { color: LEARN } : { color: "#a5afbd" },
       width: addon || learned ? 3 : 1.5,
@@ -815,20 +877,20 @@ async function loadTeam() {
   msg.hidden = true;
   const [t, log] = await Promise.all([api("GET", "/api/team"), api("GET", "/api/audit?limit=200")]);
   if (!t.ok || !log.ok) {
-    msg.textContent = "チーム情報を読めません / Team data unavailable";
+    msg.textContent = L("Team data unavailable", "チーム情報を読めません");
     msg.hidden = false;
     return;
   }
   const brokers = (t.data.brokers || []);
-  $("#team-brokers tbody").innerHTML = brokers.length ? brokers.map((b) => `<tr><td><b>${esc(b.name)}</b></td><td class="num">${esc(b.items)}</td>
-    <td class="num">${esc(b.uses)}</td><td>${esc(b.last_at || "")}</td></tr>`).join("") : `<tr><td colspan="4">まだ承認はありません / No approvals yet</td></tr>`;
-  $("#team-importers tbody").innerHTML = (t.data.importers || []).map((i) => `<tr><td><b>${esc(shortJa(i.name_ja))}</b> <span class="en">${esc(i.code)}</span></td>
-    <td class="num">${esc(i.approved_items)}</td><td>${esc((i.brokers || []).join(", "))}</td>
+  $("#team-brokers tbody").innerHTML = brokers.length ? brokers.map((b) => `<tr><td><b>${esc(brokerName(b.name, b.name_en))}</b></td><td class="num">${esc(b.items)}</td>
+    <td class="num">${esc(b.uses)}</td><td>${esc(b.last_at || "")}</td></tr>`).join("") : `<tr><td colspan="4">${L("No approvals yet", "まだ承認はありません")}</td></tr>`;
+  $("#team-importers tbody").innerHTML = (t.data.importers || []).map((i) => `<tr><td><b>${esc(impName(i))}</b> <span class="en">${esc(i.code)}</span></td>
+    <td class="num">${esc(i.approved_items)}</td><td>${esc((i.brokers || []).map((b) => brokerName(b)).join(", "))}</td>
     <td class="num">${esc(typeof i.outside_invoice_payments === "number" ? i.outside_invoice_payments : (i.outside_invoice_payments || []).length)}</td></tr>`).join("");
   const rows = log.data || [];
-  $("#team-count").textContent = `${rows.length} 件 / entries`;
-  $("#team-log tbody").innerHTML = rows.map((r) => `<tr><td>${esc(r.approved_at || "")}</td><td><b>${esc(r.approved_by || "?")}</b></td>
-    <td>${esc(shortJa(r.importer_name_ja))}</td><td>${esc(r.desc)}</td><td class="num">${esc(r.hs)}</td><td class="num">${esc(r.n)}</td></tr>`).join("");
+  $("#team-count").textContent = L(`${rows.length} entries`, `${rows.length} 件`);
+  $("#team-log tbody").innerHTML = rows.map((r) => `<tr><td>${esc(r.approved_at || "")}</td><td><b>${esc(brokerName(r.approved_by, r.approved_by_en) || "?")}</b></td>
+    <td>${esc(JA() ? shortJa(r.importer_name_ja) : shortEn(r.importer_name_en || r.importer_name_ja))}</td><td>${esc(r.desc)}</td><td class="num">${esc(r.hs)}</td><td class="num">${esc(r.n)}</td></tr>`).join("");
   icons();
 }
 
@@ -882,7 +944,7 @@ $("#country").addEventListener("change", (ev) => {
   state.country = ev.target.value;
   try { localStorage.setItem(COUNTRY_KEY, state.country); } catch (e) { /* private mode */ }
   const p = profileOf(state.country);
-  if (p) toast(`申告国: ${p.name_ja} · ${p.basis} · ${p.filing}`, `Country: ${p.name_en} · ${p.basis} basis · files via ${p.filing}. Applies to the next upload`, "info", 4500);
+  if (p) toast(`申告国: ${p.name_ja} · ${p.basis} · ${p.filing}`, `Country set to ${p.name_en}: ${p.basis} basis, filed via ${p.filing}. Applies to the next upload`, "info", 4500);
 });
 $("#sample-pick").addEventListener("change", (ev) => {
   const id = ev.target.value;
@@ -891,6 +953,16 @@ $("#sample-pick").addEventListener("change", (ev) => {
   if (s) uploadFile({ sample: s.id, thumb: s.thumb, name: s.id }, $("#upload-importer").value);
 });
 $("#graph-reload").addEventListener("click", () => loadGraph($("#graph-importer").value));
+$("#lang-toggle").addEventListener("click", () => {
+  document.documentElement.lang = JA() ? "en" : "ja";
+  try { localStorage.setItem("jizen-lang", document.documentElement.lang); } catch (e) { /* private mode */ }
+  applyLang();
+  renderInbox();
+  if (state.current) renderReview();
+  if (state.view === "team" && !MOCK) loadTeam();
+  if (state.view === "graph") loadGraph($("#graph-importer").value);
+  icons();
+});
 $("#team-reload").addEventListener("click", loadTeam);
 $("#qr-img").addEventListener("error", () => { $("#qr-box").hidden = true; });
 window.addEventListener("hashchange", () => {
@@ -901,6 +973,7 @@ window.addEventListener("hashchange", () => {
 // ---------- boot ----------
 async function boot() {
   if (document.readyState === "loading") await new Promise((r) => document.addEventListener("DOMContentLoaded", r, { once: true }));
+  applyLang();
   icons();
   if (MOCK) { $("#qr-box").hidden = true; document.title = "[MOCK] " + document.title; }
   else { $("#qr-img").src = $("#qr-img").dataset.src; }
@@ -910,19 +983,19 @@ async function boot() {
     he.textContent = `${h.data.graph} · ${h.data.llm}`;
     const degraded = h.data.graph === "memory" || h.data.llm === "fake";
     he.className = "health " + (!h.data.ok ? "bad" : degraded ? "warn" : "ok");
-    he.title = degraded ? "予備モード (オフライン) / fallback mode" : "graph · llm";
+    he.title = degraded ? L("Fallback mode (offline)", "予備モード (オフライン)") : "graph · llm";
   } else { he.textContent = "offline"; he.className = "health bad"; }
   await loadCountries();
   const imps = await api("GET", "/api/importers");
   state.importers = imps.ok && Array.isArray(imps.data) ? imps.data : [];
-  const opts = state.importers.map((i) => `<option value="${esc(i.id)}">${esc(shortJa(i.name_ja))} (${esc(i.code)})</option>`).join("");
+  const opts = state.importers.map((i) => `<option value="${esc(i.id)}" data-en="${esc(shortEn(i.name_en))} (${esc(i.code)})" data-ja="${esc(shortJa(i.name_ja))} (${esc(i.code)})">${esc(impName(i))} (${esc(i.code)})</option>`).join("");
   $("#upload-importer").insertAdjacentHTML("beforeend", opts);
   $("#graph-importer").innerHTML = opts;
   const sm = MOCK ? { ok: false } : await api("GET", "/api/samples");
   state.samples = sm.ok && Array.isArray(sm.data) ? sm.data : [];
   if (state.samples.length) {
     $("#sample-pick").insertAdjacentHTML("beforeend", state.samples.map((x) =>
-      `<option value="${esc(x.id)}">${esc(x.title_ja)} / ${esc(x.title_en)}</option>`).join(""));
+      `<option value="${esc(x.id)}" data-en="${esc(x.title_en)}" data-ja="${esc(x.title_ja)}">${esc(L(x.title_en, x.title_ja))}</option>`).join(""));
     $("#sample-pick").hidden = false;
   }
   await pollList();

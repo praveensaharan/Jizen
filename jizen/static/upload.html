@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c2f45">
-<title>事前 Jizen — 撮影 / Shoot invoice</title>
+<title>Jizen — photograph an invoice</title>
+<script>try { document.documentElement.lang = localStorage.getItem("jizen-lang") === "ja" ? "ja" : "en"; } catch (e) { document.documentElement.lang = "en"; }</script>
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/static/icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
@@ -29,6 +30,12 @@
   html, body { margin: 0; }
   body { font-family: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100dvh; display: flex; flex-direction: column; }
   [hidden] { display: none !important; }
+  html:not([lang="ja"]) .t[lang="ja"], html[lang="ja"] .t[lang="en"] { display: none !important; }
+  .lang-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; border: 1px solid oklch(100% 0 0 / 0.25); background: transparent; color: var(--on-navy); font: 700 13px "Noto Sans JP", system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: none; }
+  .lang-toggle svg.lucide { width: 15px; height: 15px; }
+  .steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .steps3 li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--rule); font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .steps3 b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: var(--on-navy); font: 700 12px "JetBrains Mono", monospace; }
   svg.lucide { width: 1.1em; height: 1.1em; stroke-width: 2; flex: none; vertical-align: -0.18em; }
   header { background: var(--navy); color: var(--on-navy); padding: calc(12px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; gap: 12px; }
   header .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 6px; font-weight: 700; font-size: 13px; letter-spacing: 1px;
@@ -122,36 +129,41 @@
 <body>
 <header>
   <span class="mark" aria-hidden="true">事前</span>
-  <div><strong>Jizen</strong><small>インボイスを撮影 / Photograph the invoice</small></div>
-  <a href="/app"><i data-lucide="scan-search"></i>審査 / Review</a>
+  <div><strong>Jizen</strong><small><span class="t" lang="en">Photograph the invoice</span><span class="t" lang="ja">インボイスを撮影</span></small></div>
+  <a href="/app"><i data-lucide="scan-search"></i><span class="t" lang="en">Review</span><span class="t" lang="ja">審査</span></a>
+  <button class="lang-toggle" id="lang-toggle" type="button"><i data-lucide="languages"></i><span class="t" lang="en">日本語</span><span class="t" lang="ja">English</span></button>
 </header>
 <main>
   <label class="shoot" id="shoot">
     <i class="corners" aria-hidden="true"></i>
     <span class="lens"><i data-lucide="camera"></i></span>
-    <span>撮影する</span>
-    <span class="en">Take a photo of the invoice</span>
+    <span><span class="t" lang="en">Take a photo</span><span class="t" lang="ja">撮影する</span></span>
+    <span class="en"><span class="t" lang="en">of the supplier's invoice</span><span class="t" lang="ja">仕入先のインボイスを撮影</span></span>
     <input type="file" id="file" accept="image/*" capture="environment" hidden>
   </label>
-  <p class="tip"><i data-lucide="info"></i><span>インボイス全体が入るように、まっすぐ撮影してください / Fit the whole invoice in the frame, straight on.</span></p>
+  <ol class="steps3">
+    <li><b>1</b><span><span class="t" lang="en">Photograph the whole invoice, straight on</span><span class="t" lang="ja">インボイス全体をまっすぐ撮影</span></span></li>
+    <li><b>2</b><span><span class="t" lang="en">Two AIs read it and check it (about 10 s)</span><span class="t" lang="ja">2つのAIが読み取り確認 (約10秒)</span></span></li>
+    <li><b>3</b><span><span class="t" lang="en">The broker answers the questions on the laptop</span><span class="t" lang="ja">通関士がノートPCで質問に回答</span></span></li>
+  </ol>
 
   <div class="pickers">
     <div>
-      <label class="field" for="country"><i data-lucide="globe"></i>申告国 <span class="en">/ Country</span></label>
-      <select id="country"><option value="">日本 / Japan</option></select>
+      <label class="field" for="country"><i data-lucide="globe"></i><span class="t" lang="en">Country of import</span><span class="t" lang="ja">申告国</span></label>
+      <select id="country"><option value="" data-en="Japan" data-ja="日本">Japan</option></select>
     </div>
     <div>
-      <label class="field" for="importer"><i data-lucide="building-2"></i>輸入者 <span class="en">/ Importer</span></label>
+      <label class="field" for="importer"><i data-lucide="building-2"></i><span class="t" lang="en">Importer</span><span class="t" lang="ja">輸入者</span></label>
       <select id="importer">
-        <option value="">自動判定 / Auto-detect</option>
+        <option value="" data-en="Auto-detect from the invoice" data-ja="自動判定">Auto-detect from the invoice</option>
       </select>
     </div>
   </div>
 
-  <div class="preview" id="preview" hidden><img id="preview-img" alt="preview"><i class="beam" aria-hidden="true"></i><span class="stamp"><i data-lucide="check"></i>読み取り完了 / Read</span></div>
+  <div class="preview" id="preview" hidden><img id="preview-img" alt="preview"><i class="beam" aria-hidden="true"></i><span class="stamp"><i data-lucide="check"></i><span class="t" lang="en">Read</span><span class="t" lang="ja">読み取り完了</span></span></div>
   <div class="status" id="status" hidden></div>
 </main>
-<footer>すべて架空のデータです / All names are fictional</footer>
+<footer><span class="t" lang="en">Demo: all company names are fictional</span><span class="t" lang="ja">すべて架空のデータです</span></footer>
 <script src="/static/trace.js"></script>
 <script src="/static/upload.js"></script>
 </body>

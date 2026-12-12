@@ -15,7 +15,11 @@
     ["valuation", "課税価格", "Valuation", "graph"],
     ["result", "通関士へ", "Broker", "human"],
   ];
-  const KIND = { model: "AIが提案 / model proposes", graph: "グラフが記憶 / graph remembers", code: "コードが検証 / code proves", human: "人が決める / person decides" };
+  const KIND = { model: ["AIが提案", "AI proposes"], graph: ["グラフが記憶", "graph remembers"], code: ["コードが検証", "code proves"], human: ["人が決める", "a person decides"] };
+  // one language at a time: paired spans, shown by html[lang] (English by default)
+  const NAMES = { "田中": "Tanaka", "佐藤": "Sato", "鈴木": "Suzuki", "山田": "Yamada", "高橋": "Takahashi" };
+  const enNames = (t) => String(t ?? "").replace(/田中|佐藤|鈴木|山田|高橋/g, (m) => NAMES[m]);
+  const T = (en, ja) => `<span class="t" lang="en">${esc(enNames(en))}</span><span class="t" lang="ja">${esc(ja ?? en)}</span>`;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sec = (ms) => (ms / 1000).toFixed(1) + "s";
   const short = (m) => String(m || "").split("/").pop();
@@ -32,12 +36,12 @@
       <div class="jt-top">
         ${opts.image ? `<div class="jt-scan"><img src="${esc(opts.image)}" alt=""><i class="jt-grid"></i><i class="jt-beam"></i><i class="jt-corners"></i></div>` : ""}
         <div class="jt-main">
-          <div class="jt-title"><b>${esc(opts.title_ja || "処理の様子")}</b> <span class="en">/ ${esc(opts.title_en || "What is happening")}</span>
+          <div class="jt-title"><b>${T(opts.title_en || "What is happening", opts.title_ja || "処理の様子")}</b>
             <span class="jt-clock">0.0s</span></div>
           <div class="jt-models"></div>
           <ol class="jt-lanes">${LANES.map(([id, ja, en, kind]) =>
-            `<li class="jt-lane k-${kind}" data-lane="${id}">${IND}<b>${esc(ja)}</b><small>${esc(en)}</small><small class="lm"></small></li>`).join("")}</ol>
-          <div class="jt-legend">${Object.entries(KIND).map(([k, v]) => `<span class="k-${k}"><i></i>${esc(v)}</span>`).join("")}</div>
+            `<li class="jt-lane k-${kind}" data-lane="${id}">${IND}<b>${T(en, ja)}</b><small class="lm"></small></li>`).join("")}</ol>
+          <div class="jt-legend">${Object.entries(KIND).map(([k, v]) => `<span class="k-${k}"><i></i>${T(v[1], v[0])}</span>`).join("")}</div>
         </div>
       </div>
       <ol class="jt-log"></ol>`;
@@ -49,9 +53,9 @@
     if (box.dataset.done) return;
     box.dataset.done = "1";
     box.innerHTML = [
-      ["k-model", "読み取りA / Reader A", m.reader_a], ["k-model", "読み取りB / Reader B", m.reader_b],
-      ["k-model", "検索 / Search", m.embed], ["k-model", "提案 / Classifier", m.pick], ["k-graph", "記憶 / Memory", m.graph],
-    ].map(([k, l, v]) => `<span class="${k}"><small>${esc(l)}</small>${esc(v)}</span>`).join("");
+      ["k-model", ["Reader A", "読み取りA"], m.reader_a], ["k-model", ["Reader B", "読み取りB"], m.reader_b],
+      ["k-model", ["Search", "検索"], m.embed], ["k-model", ["Classifier", "提案"], m.pick], ["k-graph", ["Memory", "記憶"], m.graph],
+    ].map(([k, l, v]) => `<span class="${k}"><small>${T(l[0], l[1])}</small>${esc(v)}</span>`).join("");
   }
 
   function add(el, evs) {
@@ -71,8 +75,8 @@
       }
       const li = document.createElement("li");
       li.className = `k-${e.kind} s-${e.status}`;
-      li.innerHTML = `<time>${sec(e.t_ms)}</time><span class="who">${esc(e.agent_ja)}<small>${esc(e.agent_en)}</small></span>
-        <span class="what">${esc(e.ja)}<span class="en">${esc(e.en)}</span></span>
+      li.innerHTML = `<time>${sec(e.t_ms)}</time><span class="who">${T(e.agent_en, e.agent_ja)}</span>
+        <span class="what">${T(e.en, e.ja)}</span>
         <span class="meta">${e.model ? `<code>${esc(e.model)}</code>` : ""}${e.ms != null ? `<em>${sec(e.ms)}</em>` : ""}</span>`;
       log.appendChild(li);
     }

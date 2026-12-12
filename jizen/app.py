@@ -151,7 +151,7 @@ def create_app(deps: Deps | None = None) -> FastAPI:
         return t.snapshot(0)
 
     @app.get("/api/declarations/{decl_id}/export")
-    def do_export(decl_id: str, format: str = "csv"):
+    def do_export(decl_id: str, format: str = "csv", lang: str = "ja"):
         d, _ = _load(decl_id)
         if d is None:
             raise HTTPException(404, {"code": "not_found"})
@@ -162,7 +162,7 @@ def create_app(deps: Deps | None = None) -> FastAPI:
             return JSONResponse(jexport.to_json(d, req, broker, t.snapshot(0) if t else None),
                                 headers={"Content-Disposition": f'attachment; filename="{base}.json"'})
         if format == "entry":
-            body, name = jexport.to_entry_csv(d, req, broker), f"{base}_entry.csv"
+            body, name = jexport.to_entry_csv(d, req, broker, "en" if lang == "en" else "ja"), f"{base}_entry.csv"
         elif format == "csv":
             body, name = jexport.to_csv(d, req, broker), f"{base}_lines.csv"
         else:
@@ -331,10 +331,12 @@ def create_app(deps: Deps | None = None) -> FastAPI:
 
     @app.get("/api/history/export")
     def hist_exp(format: str = "csv", year: int | None = None, quarter: int | None = None, month: int | None = None,
-                 importer_id: str | None = None, status: str = "all", q: str | None = None, country: str | None = None):
+                 importer_id: str | None = None, status: str = "all", q: str | None = None, country: str | None = None,
+                 lang: str = "ja"):
         if format not in ("csv", "lines", "json"):
             raise HTTPException(400, {"code": "bad_format", "message_en": "format must be csv, lines or json"})
-        body, media, name = hist_export(history, format, **_filters(year, quarter, month, importer_id, status, country), q=(q or None))
+        body, media, name = hist_export(history, format, **_filters(year, quarter, month, importer_id, status, country), q=(q or None),
+                                        lang="en" if lang == "en" else "ja")
         return Response(body, media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'})
 
     @app.get("/dashboard")

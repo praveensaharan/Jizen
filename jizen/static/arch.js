@@ -50,7 +50,7 @@
     { id: "gate", kind: "code", icon: "shield-check", x: 80, y: 578, ja: "緑のルール", en: "Green rule", tech: "Python · status = green | amber | red",
       what: ["Green only if: this importer's approval, both readers agree, the sums hold, and no code conflict.", "緑の条件: 自社の承認・2つの読みが一致・検算OK・税番の矛盾なし。"],
       why: ["A model's pick is never green. Measured: 0 wrong lines passed.", "AIの提案は緑にならない。計測: 誤りの通過は0。"] },
-    { id: "broker", kind: "human", icon: "user-check", x: 310, y: 578, ja: "通関士", en: "Broker (通関士)", tech: "one tap per question · name on every answer",
+    { id: "broker", kind: "human", icon: "user-check", x: 310, y: 578, ja: "通関士", en: "Licensed broker", tech: "one tap per question · name on every answer",
       what: ["Answers only the questions: new items, disagreements, outside-invoice payments.", "質問にだけ答える: 新しい品目・食い違い・インボイス外の支払い。"],
       why: ["The licensed person decides and is accountable.", "決めるのは資格を持つ人。"], remove: "trust_model" },
     { id: "learn", kind: "graph", icon: "book-marked", x: 540, y: 578, ja: "学習", en: "Learn", tech: "Neo4j · MERGE CLASSIFIED_AS {approved_by, last_at, n+1}",

@@ -9,7 +9,7 @@
   "check": "selftest: all probes ok/warn",
   "ok": true,
   "detail": "neo4j=ok; vector=ok; reader_a=ok; reader_b=ok; picker=ok",
-  "ms": 5755
+  "ms": 3488
  },
  {
   "check": "page /",
@@ -66,7 +66,7 @@
   "ms": null
  },
  {
-  "check": "page /architecture: 8 static refs resolve",
+  "check": "page /architecture: 1 static refs resolve",
   "ok": true,
   "detail": "",
   "ms": null
@@ -75,13 +75,13 @@
   "check": "upload g01 → 201, 4 green, cif",
   "ok": true,
   "detail": "HTTP 201",
-  "ms": 110
+  "ms": 139
  },
  {
   "check": "upload without importer code → 422 importer_needed",
   "ok": true,
   "detail": "HTTP 422",
-  "ms": 36
+  "ms": 39
  },
  {
   "check": "same photo + importer_id=kirari → 201",
@@ -93,13 +93,13 @@
   "check": "HEIC phone photo → 201",
   "ok": true,
   "detail": "HTTP 201",
-  "ms": 68
+  "ms": 75
  },
  {
   "check": "EXIF-rotated JPEG → 201 all green",
   "ok": true,
   "detail": "HTTP 201",
-  "ms": 29
+  "ms": 31
  },
  {
   "check": "PDF / non-image → 400 bad_image",
@@ -117,7 +117,7 @@
   "check": "sample kirari-1207 → 4 green + 1 question",
   "ok": true,
   "detail": "HTTP 201 ['green', 'green', 'green', 'green', 'amber']",
-  "ms": 3815
+  "ms": 4708
  },
  {
   "check": "live trace has reader events",
@@ -153,7 +153,7 @@
   "check": "sample minami-0388 → mould + free parts + cif",
   "ok": true,
   "detail": "['addon:free_parts', 'addon:mould', 'cif']",
-  "ms": 46
+  "ms": 44
  },
  {
   "check": "inbox lists the uploads",
@@ -188,8 +188,8 @@
  {
   "check": "HS search (live embedding) finds 7318.15",
   "ok": true,
-  "detail": "731811, 731812, 731813, 731814, 731815",
-  "ms": 9005
+  "detail": "731815, 731816, 731819, 731829, 731811",
+  "ms": 1600
  },
  {
   "check": "graph shows the learned edge",

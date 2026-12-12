@@ -99,6 +99,9 @@ def read_invoice(img: bytes, llm, settings) -> tuple[InvReading | None, InvReadi
     try:
         futs = [pool.submit(_one, img, m, llm, settings) for m in (settings.reader_a, settings.reader_b)]
         done, pending = wait(futs, timeout=max(0.0, deadline - time.monotonic()), return_when=FIRST_COMPLETED)
+        if not done:  # neither reader by the base deadline: wait for the first one up to LONG_CALL_S, never 503 early
+            done, pending = wait(futs, timeout=max(0.0, t0 + LONG_CALL_S - time.monotonic()), return_when=FIRST_COMPLETED)
+            deadline = time.monotonic()
         if done and pending:
             first = next(iter(done))
             try:

@@ -7,28 +7,33 @@
  "sources": [
   {
    "id": "brokers_jp",
-   "title": "Japan Customs: 通関業者の現況 (988 firms, 2,042 offices, 2025-04-01)",
-   "url": "https://www.customs.go.jp/tetsuzuki/c-answer/sonota/9104_jr.htm"
+   "title": "Japan Customs: customs brokers by the numbers (988 firms, 2,042 offices, 2025-04-01)",
+   "url": "https://www.customs.go.jp/tetsuzuki/c-answer/sonota/9104_jr.htm",
+   "title_ja": "Japan Customs: 通関業者の現況 (988 firms, 2,042 offices, 2025-04-01)"
   },
   {
    "id": "staff_jp",
-   "title": "Japan Customs: 通関業従業者数 (通関士 8,372, 2026-04-01)",
-   "url": "https://www.customs.go.jp/tetsuzuki/c-answer/shiken/8101_jr.htm"
+   "title": "Japan Customs: customs brokerage staff (8,372 licensed brokers, 2026-04-01)",
+   "url": "https://www.customs.go.jp/tetsuzuki/c-answer/shiken/8101_jr.htm",
+   "title_ja": "Japan Customs: 通関業従業者数 (通関士 8,372, 2026-04-01)"
   },
   {
    "id": "mof_audit",
-   "title": "MOF 輸入事後調査 令和7事務年度 (3,657 audited, 72.3%, ¥12.7bn; ch.85 30.4%)",
-   "url": "https://www.mof.go.jp/policy/customs_tariff/trade/collection/ka20261111_1.html"
+   "title": "Ministry of Finance: post-clearance audit results, FY2025 (3,657 audited, 72.3%, ¥12.7bn; ch.85 30.4%)",
+   "url": "https://www.mof.go.jp/policy/customs_tariff/trade/collection/ka20261111_1.html",
+   "title_ja": "MOF 輸入事後調査 令和7事務年度 (3,657 audited, 72.3%, ¥12.7bn; ch.85 30.4%)"
   },
   {
    "id": "jcba",
-   "title": "日本通関業連合会 deck for MLIT (volume 6x, revenue flat, SMEs squeezed)",
-   "url": "https://www.mlit.go.jp/seisakutokatsu/freight/content/001911628.pdf"
+   "title": "Japan Customs Brokers Association deck for MLIT (volume 6x, revenue flat, SMEs squeezed)",
+   "url": "https://www.mlit.go.jp/seisakutokatsu/freight/content/001911628.pdf",
+   "title_ja": "日本通関業連合会 deck for MLIT (volume 6x, revenue flat, SMEs squeezed)"
   },
   {
    "id": "mof_lowvalue",
-   "title": "MOF 少額輸入貨物 WG (≈190M permits in 2024, ~90% small parcels)",
-   "url": "https://www.mof.go.jp/about_mof/councils/syogakuyunyuwg/syogakuyunyuwg_gijihaihu/20250612/shiryo1.pdf"
+   "title": "Ministry of Finance, low-value imports working group (≈190M permits in 2024, ~90% small parcels)",
+   "url": "https://www.mof.go.jp/about_mof/councils/syogakuyunyuwg/syogakuyunyuwg_gijihaihu/20250612/shiryo1.pdf",
+   "title_ja": "MOF 少額輸入貨物 WG (≈190M permits in 2024, ~90% small parcels)"
   },
   {
    "id": "cbp_brokers",
@@ -64,15 +69,15 @@
    "priority": 1,
    "name_en": "Licensed broker firm",
    "name_ja": "通関業者",
-   "who_en": "Firms with several 通関士 who prepare declarations for many importers.",
+   "who_en": "Firms with several licensed customs brokers who prepare declarations for many importers.",
    "who_ja": "複数の通関士が多くの輸入者の申告を作成する会社。",
-   "persona_en": "Tanaka, 通関士 at a 20-person broker firm in Yokohama",
+   "persona_en": "Tanaka, a licensed customs broker at a 20-person broker firm in Yokohama",
    "persona_ja": "田中さん: 横浜の従業員20名の通関業者で働く通関士",
    "size": {
     "value": 988,
     "unit_en": "firms",
     "unit_ja": "社",
-    "note_en": "2,042 offices; 8,372 通関士 (2026). Volume up 6x since 2016, revenue flat for 20 years.",
+    "note_en": "2,042 offices; 8,372 licensed customs brokers (2026). Volume up 6x since 2016, revenue flat for 20 years.",
     "note_ja": "営業所2,042、通関士8,372人 (2026年)。2016年から件数6倍、収入は20年横ばい。",
     "source_ids": [
      "brokers_jp",
@@ -80,12 +85,12 @@
      "jcba"
     ]
    },
-   "pain_en": "Six times the volume with the same people; the association calls compliance 危機的.",
+   "pain_en": "Six times the volume with the same people; their own association calls compliance 'critical'.",
    "pain_ja": "同じ人数で6倍の件数。業界団体はコンプライアンス維持を「危機的」と表現。",
    "pain_score": 5,
    "wtp_score": 3,
    "reach_score": 4,
-   "pricing_en": "Per declaration, or per seat for firms; shared memory across 通関士 is the enterprise hook.",
+   "pricing_en": "Per declaration, or per seat for firms; memory shared across a firm's brokers is the enterprise hook.",
    "pricing_ja": "申告ごと、または会社単位の席数課金。通関士間で共有する記憶が企業向けの決め手。"
   },
   {

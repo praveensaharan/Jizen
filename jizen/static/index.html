@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>事前 Jizen — 申告前チェック / Pre-declaration check</title>
+<title>Jizen — check an import declaration before customs does</title>
+<script>try { document.documentElement.lang = localStorage.getItem("jizen-lang") === "ja" ? "ja" : "en"; } catch (e) { document.documentElement.lang = "en"; }</script>
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/static/icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
@@ -20,95 +21,95 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="/" title="ホーム / Home">
+  <a class="brand" href="/" data-title-en="Home" data-title-ja="ホーム">
     <span class="brand-mark" aria-hidden="true">事前</span>
     <div class="brand-text">
       <strong>Jizen</strong>
-      <small>税関の事後調査の前に / The audit before customs' audit</small>
+      <small><span class="t" lang="en">The audit before customs' audit</span><span class="t" lang="ja">税関の事後調査の前に</span></small>
     </div>
   </a>
-  <nav class="tabs" aria-label="メニュー / Menu">
-    <button class="tab active" data-view="review" type="button"><i data-lucide="scan-search"></i><span>審査<small>Review</small></span></button>
-    <button class="tab" data-view="graph" type="button"><i data-lucide="network"></i><span>グラフ<small>Graph</small></span></button>
-    <button class="tab" data-view="team" type="button"><i data-lucide="users"></i><span>チーム<small>Team</small></span></button>
+  <nav class="tabs" data-aria-en="Menu" data-aria-ja="メニュー">
+    <button class="tab active" data-view="review" type="button"><i data-lucide="scan-search"></i><span><span class="t" lang="en">Review</span><span class="t" lang="ja">審査</span></span></button>
+    <button class="tab" data-view="graph" type="button"><i data-lucide="network"></i><span><span class="t" lang="en">Memory graph</span><span class="t" lang="ja">グラフ</span></span></button>
+    <button class="tab" data-view="team" type="button"><i data-lucide="users"></i><span><span class="t" lang="en">Team</span><span class="t" lang="ja">チーム</span></span></button>
     <i class="sep" aria-hidden="true"></i>
-    <a class="tab" href="/dashboard" title="履歴 / Dashboard"><i data-lucide="layout-dashboard"></i><span>履歴<small>Dashboard</small></span></a>
-    <a class="tab" href="/architecture" title="仕組み / Architecture"><i data-lucide="workflow"></i><span>仕組み<small>Architecture</small></span></a>
-    <a class="tab" href="/" title="ホーム / Home"><i data-lucide="house"></i><span>ホーム<small>Home</small></span></a>
+    <a class="tab" href="/dashboard" data-title-en="Dashboard" data-title-ja="履歴"><i data-lucide="layout-dashboard"></i><span><span class="t" lang="en">Dashboard</span><span class="t" lang="ja">履歴</span></span></a>
+    <a class="tab" href="/architecture" data-title-en="How it works" data-title-ja="仕組み"><i data-lucide="workflow"></i><span><span class="t" lang="en">How it works</span><span class="t" lang="ja">仕組み</span></span></a>
+    <a class="tab" href="/" data-title-en="Home" data-title-ja="ホーム"><i data-lucide="house"></i><span><span class="t" lang="en">Home</span><span class="t" lang="ja">ホーム</span></span></a>
   </nav>
   <div class="top-actions">
     <span class="health" id="health" title="graph · llm">…</span>
-    <label class="country" id="country-box" title="申告する国 / Country of import" hidden><i data-lucide="globe"></i>
+    <label class="country" id="country-box" data-title-en="Country of import" data-title-ja="申告する国" hidden><i data-lucide="globe"></i>
       <select id="country"></select>
     </label>
-    <select id="upload-importer" title="輸入者 / Importer">
-      <option value="">輸入者: 自動判定 / auto</option>
+    <select id="upload-importer" data-title-en="Importer" data-title-ja="輸入者">
+      <option value="" data-en="Importer: auto-detect" data-ja="輸入者: 自動判定">Importer: auto-detect</option>
     </select>
-    <label class="btn btn-ghost" title="ファイルから読む / Upload a file">
-      <i data-lucide="upload"></i><span class="lbl">ファイル</span>
+    <label class="btn btn-ghost" data-title-en="Upload an invoice image" data-title-ja="ファイルから読む">
+      <i data-lucide="upload"></i><span class="lbl"><span class="t" lang="en">Upload</span><span class="t" lang="ja">ファイル</span></span>
       <input type="file" id="laptop-file" accept="image/*,.heic,.heif" hidden>
     </label>
+    <button class="lang-toggle" id="lang-toggle" type="button" data-title-en="Switch to Japanese" data-title-ja="英語に切り替え"><i data-lucide="languages"></i><span class="t" lang="en">日本語</span><span class="t" lang="ja">English</span></button>
   </div>
 </header>
 
 <div class="layout">
   <aside class="inbox">
-    <h2><i data-lucide="inbox"></i>受信 <small>/ Inbox</small><span class="count" id="inbox-count"></span></h2>
+    <h2><i data-lucide="inbox"></i><span class="t" lang="en">Inbox</span><span class="t" lang="ja">受信</span><span class="count" id="inbox-count"></span></h2>
     <figure class="qr" id="qr-box">
-      <img data-src="/api/qr" alt="QR" id="qr-img">
-      <figcaption><b><i data-lucide="smartphone"></i>スマホで撮影</b><span>Scan to shoot an invoice with your phone</span></figcaption>
+      <img data-src="/api/qr" alt="QR code for the phone upload page" id="qr-img">
+      <figcaption><b><i data-lucide="smartphone"></i><span class="t" lang="en">Use your phone</span><span class="t" lang="ja">スマホで撮影</span></b><span class="t" lang="en">Scan, photograph an invoice, and it appears here in about 10 s</span><span class="t" lang="ja">読み取ってインボイスを撮影。約10秒でここに表示</span></figcaption>
     </figure>
-    <a class="phone-shoot" href="/upload"><i data-lucide="camera"></i><span>インボイスを撮影<small>Photograph an invoice</small></span><i data-lucide="chevron-right"></i></a>
-    <select id="sample-pick" title="サンプルで試す / Try a sample" hidden>
-      <option value="">サンプルで試す / Try a sample</option>
+    <a class="phone-shoot" href="/upload"><i data-lucide="camera"></i><span><span class="t" lang="en">Photograph an invoice</span><span class="t" lang="ja">インボイスを撮影</span></span><i data-lucide="chevron-right"></i></a>
+    <select id="sample-pick" data-title-en="Try a sample invoice" data-title-ja="サンプルで試す" hidden>
+      <option value="" data-en="Try a sample invoice" data-ja="サンプルで試す">Try a sample invoice</option>
     </select>
-    <ul id="inbox-list" class="inbox-list"><li class="empty">申告はまだありません / No declarations yet</li></ul>
+    <ul id="inbox-list" class="inbox-list"><li class="empty"><span class="t" lang="en">No declarations yet</span><span class="t" lang="ja">申告はまだありません</span></li></ul>
   </aside>
 
   <main class="content">
     <section id="view-review" class="view active">
       <div id="review-empty" class="placeholder">
         <i data-lucide="scan-line"></i>
-        <p>インボイスを撮影すると、ここに表示されます。</p>
-        <p class="en">Photograph an invoice and it appears here.</p>
+        <p><span class="t" lang="en">Photograph an invoice, or try a sample, and it appears here.</span><span class="t" lang="ja">インボイスを撮影するか、サンプルを選ぶと、ここに表示されます。</span></p>
       </div>
       <div id="review" class="review" hidden>
         <section class="imgpane" id="imgpane">
-          <img id="invoice-img" alt="invoice / インボイス">
-          <div class="img-missing"><i data-lucide="image-off"></i><b>画像は保存されていません</b>過去の申告は明細のみ保存しています<br><span>No stored image: past declarations keep the lines only</span></div>
-          <p class="hint"><i data-lucide="zoom-in"></i>クリックで拡大 / Click to zoom</p>
+          <img id="invoice-img" alt="The invoice photo">
+          <div class="img-missing"><i data-lucide="image-off"></i><b><span class="t" lang="en">No stored image</span><span class="t" lang="ja">画像は保存されていません</span></b><span class="t" lang="en">Past declarations keep the lines only.</span><span class="t" lang="ja">過去の申告は明細のみ保存しています。</span></div>
+          <p class="hint"><i data-lucide="zoom-in"></i><span class="t" lang="en">Click to zoom</span><span class="t" lang="ja">クリックで拡大</span></p>
         </section>
         <section class="detail" id="detail"></section>
       </div>
       <footer class="confirmbar" id="confirmbar" hidden>
-        <label class="broker"><i data-lucide="user-check"></i>通関士 / Broker
-          <input type="text" id="broker" value="田中" maxlength="20">
+        <label class="broker"><i data-lucide="user-check"></i><span class="t" lang="en">Licensed broker</span><span class="t" lang="ja">通関士</span>
+          <input type="text" id="broker" value="Tanaka" maxlength="20">
         </label>
         <span class="remaining" id="remaining"></span>
-        <button class="btn btn-primary" id="confirm-btn" type="button" disabled>確定 / Confirm</button>
+        <button class="btn btn-primary" id="confirm-btn" type="button" disabled>Confirm</button>
       </footer>
     </section>
 
     <section id="view-team" class="view">
       <div class="team">
         <div class="team-head">
-          <h2><i data-lucide="users"></i>チーム / Team</h2>
-          <p class="en">誰が何をいつ承認したか。事後調査の日のための記録です。 / Who approved what, and when: the record for the day customs audits you.</p>
-          <button class="btn" id="team-reload" type="button"><i data-lucide="refresh-cw"></i>再読込 / Reload</button>
+          <h2><i data-lucide="users"></i><span class="t" lang="en">Team</span><span class="t" lang="ja">チーム</span></h2>
+          <p class="en"><span class="t" lang="en">Who approved what, and when: the record for the day customs audits you.</span><span class="t" lang="ja">誰が何をいつ承認したか。事後調査の日のための記録です。</span></p>
+          <button class="btn" id="team-reload" type="button"><i data-lucide="refresh-cw"></i><span class="t" lang="en">Reload</span><span class="t" lang="ja">再読込</span></button>
         </div>
         <div class="team-grid">
           <section>
-            <h3><i data-lucide="badge-check"></i>通関士 / Brokers</h3>
-            <table class="team-table" id="team-brokers"><thead><tr><th>通関士 / Broker</th><th class="num">承認品目 / Items</th><th class="num">使用回数 / Uses</th><th>最終 / Last</th></tr></thead><tbody></tbody></table>
+            <h3><i data-lucide="badge-check"></i><span class="t" lang="en">Licensed brokers</span><span class="t" lang="ja">通関士</span></h3>
+            <table class="team-table" id="team-brokers"><thead><tr><th><span class="t" lang="en">Broker</span><span class="t" lang="ja">通関士</span></th><th class="num"><span class="t" lang="en">Items approved</span><span class="t" lang="ja">承認品目</span></th><th class="num"><span class="t" lang="en">Times reused</span><span class="t" lang="ja">使用回数</span></th><th><span class="t" lang="en">Last approval</span><span class="t" lang="ja">最終</span></th></tr></thead><tbody></tbody></table>
           </section>
           <section>
-            <h3><i data-lucide="building-2"></i>輸入者 / Importers</h3>
-            <table class="team-table" id="team-importers"><thead><tr><th>輸入者 / Importer</th><th class="num">承認品目 / Items</th><th>通関士 / Brokers</th><th class="num">インボイス外 / Outside</th></tr></thead><tbody></tbody></table>
+            <h3><i data-lucide="building-2"></i><span class="t" lang="en">Importers</span><span class="t" lang="ja">輸入者</span></h3>
+            <table class="team-table" id="team-importers"><thead><tr><th><span class="t" lang="en">Importer</span><span class="t" lang="ja">輸入者</span></th><th class="num"><span class="t" lang="en">Items approved</span><span class="t" lang="ja">承認品目</span></th><th><span class="t" lang="en">Brokers</span><span class="t" lang="ja">通関士</span></th><th class="num"><span class="t" lang="en">Paid outside invoice</span><span class="t" lang="ja">インボイス外</span></th></tr></thead><tbody></tbody></table>
           </section>
         </div>
         <section>
-          <h3><i data-lucide="scroll-text"></i>監査ログ / Audit log <span class="en" id="team-count"></span></h3>
-          <table class="team-table" id="team-log"><thead><tr><th>承認日 / Approved</th><th>通関士 / By</th><th>輸入者 / Importer</th><th>インボイスの言葉 / Words on invoice</th><th>HS</th><th class="num">n</th></tr></thead><tbody></tbody></table>
+          <h3><i data-lucide="scroll-text"></i><span class="t" lang="en">Audit log</span><span class="t" lang="ja">監査ログ</span> <span class="en" id="team-count"></span></h3>
+          <table class="team-table" id="team-log"><thead><tr><th><span class="t" lang="en">Approved</span><span class="t" lang="ja">承認日</span></th><th><span class="t" lang="en">By</span><span class="t" lang="ja">通関士</span></th><th><span class="t" lang="en">Importer</span><span class="t" lang="ja">輸入者</span></th><th><span class="t" lang="en">Words on the invoice</span><span class="t" lang="ja">インボイスの言葉</span></th><th>HS</th><th class="num"><span class="t" lang="en">Uses</span><span class="t" lang="ja">回数</span></th></tr></thead><tbody></tbody></table>
         </section>
         <p class="graph-msg" id="team-msg" hidden></p>
       </div>
@@ -116,19 +117,19 @@
 
     <section id="view-graph" class="view">
       <div class="graph-toolbar">
-        <label><i data-lucide="building-2"></i>輸入者 / Importer
+        <label><i data-lucide="building-2"></i><span class="t" lang="en">Importer</span><span class="t" lang="ja">輸入者</span>
           <select id="graph-importer"></select>
         </label>
-        <button class="btn" id="graph-reload" type="button"><i data-lucide="refresh-cw"></i>再読込 / Reload</button>
+        <button class="btn" id="graph-reload" type="button"><i data-lucide="refresh-cw"></i><span class="t" lang="en">Reload</span><span class="t" lang="ja">再読込</span></button>
         <ul class="legend">
-          <li><i class="lg importer"></i>輸入者 / Importer</li>
-          <li><i class="lg desc"></i>書かれた言葉 / Words on invoice</li>
-          <li><i class="lg hs6"></i>HS 6桁 / Subheading</li>
-          <li><i class="lg hs4"></i>HS 4桁 / Heading</li>
-          <li><i class="lg hs2"></i>類 / Chapter</li>
-          <li><i class="lg supplier"></i>仕入先 / Supplier</li>
-          <li><i class="lg addon"></i>インボイス外の支払い / Paid outside invoice</li>
-          <li><i class="lg learned"></i>今回の学習 / Just learned</li>
+          <li><i class="lg importer"></i><span class="t" lang="en">Importer</span><span class="t" lang="ja">輸入者</span></li>
+          <li><i class="lg desc"></i><span class="t" lang="en">Words on the invoice</span><span class="t" lang="ja">書かれた言葉</span></li>
+          <li><i class="lg hs6"></i><span class="t" lang="en">HS code (6 digits)</span><span class="t" lang="ja">HS 6桁</span></li>
+          <li><i class="lg hs4"></i><span class="t" lang="en">Heading (4)</span><span class="t" lang="ja">HS 4桁</span></li>
+          <li><i class="lg hs2"></i><span class="t" lang="en">Chapter (2)</span><span class="t" lang="ja">類</span></li>
+          <li><i class="lg supplier"></i><span class="t" lang="en">Supplier</span><span class="t" lang="ja">仕入先</span></li>
+          <li><i class="lg addon"></i><span class="t" lang="en">Paid outside the invoice</span><span class="t" lang="ja">インボイス外の支払い</span></li>
+          <li><i class="lg learned"></i><span class="t" lang="en">Just learned</span><span class="t" lang="ja">今回の学習</span></li>
         </ul>
       </div>
       <div id="graph" class="graph"></div>

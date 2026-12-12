@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T14:28:03+09:00",
+ "generated_at": "2026-12-12T14:56:47+09:00",
  "mode": "live",
  "readers": [
   "Qwen/Qwen3.8-27B",
@@ -7,16 +7,16 @@
  ],
  "headline": {
   "documents": 117,
-  "lines": 338,
+  "lines": 346,
   "false_greens": 0,
   "wrong_values": 0,
-  "number_accuracy": 0.976,
-  "line_recall": 0.964,
-  "flags_expected": 110,
-  "flags_caught": 110,
-  "questions_per_declaration": 3.57,
-  "median_read_s": 6.1,
-  "p90_read_s": 11.2
+  "number_accuracy": 0.973,
+  "line_recall": 0.968,
+  "flags_expected": 111,
+  "flags_caught": 111,
+  "questions_per_declaration": 4.61,
+  "median_read_s": 2.9,
+  "p90_read_s": 6.5
  },
  "groups": [
   {
@@ -46,12 +46,12 @@
    "qty_acc": 1.0,
    "price_acc": 1.0,
    "amount_acc": 1.0,
-   "green": 70,
+   "green": 71,
    "amber": 13,
-   "red": 1,
+   "red": 0,
    "false_greens": 0,
    "wrong_values": 0,
-   "questions_per_declaration": 2.08
+   "questions_per_declaration": 2.04
   },
   {
    "id": "wrong_or_no_document",
@@ -65,10 +65,10 @@
    "amount_acc": null,
    "green": 0,
    "amber": 0,
-   "red": 6,
+   "red": 10,
    "false_greens": 0,
    "wrong_values": 0,
-   "questions_per_declaration": 3.5
+   "questions_per_declaration": 4.5
   },
   {
    "id": "ipp_benchmark",
@@ -99,32 +99,32 @@
    "amount_acc": 0.889,
    "green": 0,
    "amber": 16,
-   "red": 25,
+   "red": 29,
    "false_greens": 0,
    "wrong_values": 0,
-   "questions_per_declaration": 4.0
+   "questions_per_declaration": 4.28
   },
   {
    "id": "real_stress",
    "label_en": "Real photos: JP slips, 1857–1918 bills",
    "label_ja": "実写: 日本の伝票・19世紀の請求書",
    "documents": 11,
-   "lines": 44,
-   "line_recall": 0.841,
-   "qty_acc": 0.68,
-   "price_acc": 0.909,
+   "lines": 52,
+   "line_recall": 0.885,
+   "qty_acc": 0.758,
+   "price_acc": 0.778,
    "amount_acc": 0.762,
    "green": 0,
    "amber": 0,
-   "red": 76,
+   "red": 186,
    "false_greens": 0,
    "wrong_values": 0,
-   "questions_per_declaration": 9.9
+   "questions_per_declaration": 19.09
   },
   {
    "id": "user_data",
-   "label_en": "Your invoices",
-   "label_ja": "お客様のインボイス",
+   "label_en": "Supplier-style invoices, phone photos (generated)",
+   "label_ja": "仕入先形式のインボイス・スマホ撮影 (生成)",
    "documents": 11,
    "lines": 29,
    "line_recall": 1.0,
@@ -148,8 +148,8 @@
    "why_en": "A vision-language model that reads printed and handwritten Latin, Chinese and Japanese text, and the faster of the two readers. It is from a different model family than Reader B, so the two make different mistakes.",
    "why_ja": "印刷・手書きの英字・中国語・日本語を読める視覚言語モデルで、2つの読み取りのうち速い方。読み取りBとは別系統のモデルなので、間違え方が重ならない。",
    "measured": {
-    "numbers_correct": 0.976,
-    "median_read_s": 3.2
+    "numbers_correct": 0.936,
+    "median_read_s": 3.3
    }
   },
   {
@@ -160,12 +160,12 @@
    "why_en": "A second vision model from another vendor (NVIDIA), which never sees Reader A's answer. Jizen only turns a line green when both readers give the same words and numbers, so a misreading by one model becomes a question instead of a silent error.",
    "why_ja": "別のベンダー (NVIDIA) の視覚モデルで、読み取りAの答えを見ない。両方が同じ品名と数字を返した行だけを緑にするので、片方の読み間違いは黙って通らず質問になる。",
    "measured": {
-    "numbers_correct": 0.976,
-    "median_read_s": 8.0,
-    "lines_read_by_both": 296,
-    "disagreements": 32,
-    "disagreements_that_were_real_misreads": 32,
-    "lines_where_both_agreed_on_wrong_numbers": 0
+    "numbers_correct": 0.893,
+    "median_read_s": 2.6,
+    "lines_read_by_both": 326,
+    "disagreements": 58,
+    "disagreements_that_were_real_misreads": 58,
+    "lines_where_both_agreed_on_wrong_numbers": 3
    }
   },
   {

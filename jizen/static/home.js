@@ -229,7 +229,7 @@ async function plans() {
   const ico = { individual: "user", enterprise: "building-2" };
   box.innerHTML = p.plans.map((pl, i) => `<article class="plan reveal in${i ? " d1" : ""}" data-plan="${esc(pl.id)}">
     <span class="plan-ico"><i data-lucide="${ico[pl.id] || "briefcase"}"></i></span>
-    <h3><span class="t" lang="en">${esc(pl.name_en)}</span><span class="t" lang="ja">${esc(pl.name_ja)}</span> <span lang="ja">${esc(pl.name_ja)}</span></h3>
+    <h3><span class="t" lang="en">${esc(pl.name_en)}</span><span class="t" lang="ja">${esc(pl.name_ja)}</span></h3>
     <p class="plan-for"><span class="t" lang="en">${esc(pl.for_en)}</span><span class="t" lang="ja">${esc(pl.for_ja)}</span></p>
     ${pl.start_en ? `<p class="plan-start"><i data-lucide="rocket"></i><span class="t" lang="en">${esc(pl.start_en)}</span><span class="t" lang="ja">${esc(pl.start_ja)}</span></p>` : ""}
     <ul>${(pl.features || []).map((f) => `<li class="${f.next ? "next" : ""}"><i data-lucide="${f.next ? "clock" : "check"}"></i><span><span class="t" lang="en">${esc(f.en)}</span><span class="t" lang="ja">${esc(f.ja)}</span></span>${f.next ? `<em>${L("next", "次に")}</em>` : ""}</li>`).join("")}</ul>
