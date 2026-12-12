@@ -14,8 +14,8 @@
  {
   "check": "selftest: all probes ok/warn",
   "ok": true,
-  "detail": "neo4j=ok(428ms); vector=ok(758ms); reader_a=ok(1581ms); reader_b=ok(1280ms); picker=ok(1026ms)",
-  "ms": 1598
+  "detail": "neo4j=ok(777ms); vector=ok(1511ms); reader_a=ok(1509ms); reader_b=ok(1317ms); picker=ok(1196ms)",
+  "ms": 1547
  },
  {
   "check": "page /",
@@ -72,7 +72,7 @@
   "ms": null
  },
  {
-  "check": "page /architecture: 8 static refs resolve",
+  "check": "page /architecture: 1 static refs resolve",
   "ok": true,
   "detail": "",
   "ms": null
@@ -84,7 +84,7 @@
   "ms": null
  },
  {
-  "check": "page /market: 8 static refs resolve",
+  "check": "page /market: 1 static refs resolve",
   "ok": true,
   "detail": "",
   "ms": null
@@ -115,9 +115,9 @@
  },
  {
   "check": "HS search: steel bolt → 7318.15 in top 5",
-  "ok": false,
-  "detail": "731511, 731512, 731519, 731520, 731581",
-  "ms": 3114
+  "ok": true,
+  "detail": "731815, 731816, 731511, 731600, 731811",
+  "ms": 6679
  },
  {
   "check": "graph minami",
@@ -153,7 +153,7 @@
   "check": "sample kirari-1207: 5 lines, ≥4 green, cif",
   "ok": true,
   "detail": "['green', 'green', 'green', 'green', 'amber'] ['cif']",
-  "ms": 13587
+  "ms": 7499
  },
  {
   "check": "declaration readable",
@@ -177,12 +177,12 @@
   "check": "sample minami-0388: mould + free parts + cif, LED conflict amber",
   "ok": true,
   "detail": "['addon:free_parts', 'addon:mould', 'cif'] LED=['amber']",
-  "ms": 6421
+  "ms": 3918
  },
  {
   "check": "sample set-c in US mode: AC adapter red, mould + free parts flagged",
   "ok": true,
   "detail": "{'USB-C cable 1m': 'green', 'AC adapter 65W': 'red', 'LED module 12V': 'green'} ['addon:free_parts', 'addon:mould', 'fob'] country=US",
-  "ms": 5707
+  "ms": 3102
  }
 ]

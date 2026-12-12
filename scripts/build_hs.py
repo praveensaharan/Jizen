@@ -10,6 +10,7 @@ The two language pages are joined row by row; the script stops if their codes di
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from html import unescape
@@ -132,6 +133,36 @@ def build(raw: Path, chapter: str) -> list[dict]:
     return out
 
 
+def merge_variants(codes: list[dict]) -> list[dict]:
+    """Some codes are printed on two or more rows that differ only in their rate (seasonal duties such as bananas or
+    oranges: "if imported from 1 April to 30 September"). Keep one row per 9-digit code: the description becomes the
+    goods (the parent level), each rate that differs is shown with its condition, and rate_variants keeps every row."""
+    groups: dict[str, list[dict]] = {}
+    for r in codes:
+        groups.setdefault(r["code9"], []).append(r)
+    out = []
+    for c, rs in groups.items():
+        if len(rs) == 1:
+            out.append({**rs[0], "variants": 1, "rate_variants": ""})
+            continue
+        base = dict(rs[0])
+        for lang in ("ja", "en"):
+            parts = base[f"path_{lang}"].split(" > ")
+            if len(parts) > 1:
+                base[f"path_{lang}"] = " > ".join(parts[:-1])
+                base[f"desc_{lang}"] = parts[-2]
+        cond = lambda r, lang: re.sub(r"^If imported during the period (from )?", "", re.sub(r"^[（(]?\d+[）)]?\s*", "", r[f"desc_{lang}"]).strip())
+        for col in RATE_COLS:
+            vals = [r[col] for r in rs]
+            if len(set(vals)) > 1:
+                base[col] = " | ".join(f"{v or '-'} [{cond(r, 'en')}]" for v, r in zip(vals, rs))
+        base["variants"] = len(rs)
+        base["rate_variants"] = json.dumps([{"cond_ja": cond(r, "ja"), "cond_en": cond(r, "en"), **{k: r[k] for k in RATE_COLS}}
+                                            for r in rs], ensure_ascii=False)
+        out.append(base)
+    return out
+
+
 def main() -> None:
     raw, dest, chapters = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]
     rows = [r for ch in chapters for r in build(raw, ch)]
@@ -140,12 +171,12 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    codes = [r for r in rows if r["code9"]]
-    dup = {c for c in (r["code9"] for r in codes) if sum(1 for x in codes if x["code9"] == c) > 1}
+    codes = merge_variants([r for r in rows if r["code9"]])
+    dup = [c for c, n in __import__("collections").Counter(r["code9"] for r in codes).items() if n > 1]
     if dup:
         raise SystemExit(f"duplicate 9-digit codes: {sorted(dup)[:10]}")
     with open(dest / "codes.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols)
+        w = csv.DictWriter(f, fieldnames=cols + ["variants", "rate_variants"])
         w.writeheader()
         w.writerows(codes)
     for ch in chapters:

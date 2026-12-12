@@ -351,6 +351,37 @@ function nationalHtml(d) {
   return `<div class="natl">${ic("hash")}<span>${esc(L(p.code_name_en, p.code_name_ja))}: ${L("to confirm", "要確認")}</span></div>`;
 }
 
+// ---------- start a check: sample tiles, upload a file, or the phone ----------
+function sampleParts(s) {
+  const title = L(s.title_en, s.title_ja) || s.id;
+  const m = title.match(/^\s*(\d+)[.．、]?\s*(.*)$/);
+  const rest = m ? m[2] : title;
+  const cut = rest.split(/[:：]\s*/);
+  return { n: m ? m[1] : "", who: cut.length > 1 ? cut[0] : "", what: cut.length > 1 ? cut.slice(1).join(": ") : rest };
+}
+function startPanelHtml() {
+  const tiles = (state.samples || []).map((s) => {
+    const p = sampleParts(s);
+    return `<button class="sample-tile" type="button" data-action="run-sample" data-sample="${esc(s.id)}">
+      ${s.thumb ? `<img src="${esc(s.thumb)}" alt="" loading="lazy">` : ""}
+      <span><b>${p.n ? `<i class="sn">${esc(p.n)}</i>` : ""}${esc(p.who)}</b><small>${esc(p.what)}</small></span>
+      <span class="go">${ic("play")}${L("Run", "実行")}</span></button>`;
+  }).join("");
+  return `<div class="start">
+    <h3>${ic("sparkles")}${L("Start a check", "チェックを始める")}</h3>
+    <p class="start-lead">${L("Pick a sample invoice to see Jizen read and check it in about 10 seconds, or use your own.", "サンプルを選ぶと約10秒で読み取りとチェックを確認できます。自分のインボイスでも試せます。")}</p>
+    ${tiles ? `<div class="sample-grid">${tiles}</div>` : ""}
+    <div class="start-other">
+      <label class="start-card" for="laptop-file">${ic("upload")}<span><b>${L("Upload an invoice image", "画像をアップロード")}</b><small>${L("JPEG, PNG or HEIC from this computer", "このPCのJPEG・PNG・HEIC")}</small></span></label>
+      <a class="start-card" href="/upload" target="_blank" rel="noopener">${ic("smartphone")}<span><b>${L("Use your phone", "スマホで撮影")}</b><small>${L("Scan the QR code in the inbox, or open /upload", "受信欄のQRを読むか /upload を開く")}</small></span></a>
+    </div>
+  </div>`;
+}
+function renderStartInline() {
+  const el = $("#start-inline");
+  if (el) { el.innerHTML = state.samples && state.samples.length ? startPanelHtml() : ""; icons(); }
+}
+
 // ---------- inbox ----------
 function renderInbox() {
   const ul = $("#inbox-list");
@@ -526,7 +557,14 @@ function renderReview() {
     <span class="mini green">${ic("circle-check")}${counts.green} OK</span>
     ${counts.amber ? `<span class="mini amber">${ic("circle-help")}${counts.amber} ${L(counts.amber === 1 ? "question" : "questions", "要確認")}</span>` : ""}
     ${counts.red ? `<span class="mini red">${ic("octagon-alert")}${counts.red} ${L("need a code", "要対応")}</span>` : ""}</span></h3>`;
-  html += d.lines.map((l) => lineHtml(d, l, st(), ro, anim)).join("");
+  // questions first, then the lines Jizen already confirmed as slim rows, so the broker sees only what needs them
+  const okLines = d.lines.filter((l) => l.status === "green");
+  const openLines = d.lines.filter((l) => l.status !== "green");
+  html += openLines.map((l) => lineHtml(d, l, st(), ro, anim)).join("");
+  if (okLines.length) {
+    html += `<p class="ok-head ${st()}">${ic("circle-check")}${L(`${okLines.length} line${okLines.length === 1 ? "" : "s"} already confirmed from this importer's approved history`, `${okLines.length}件は承認履歴と一致 (確認済み)`)}</p>`;
+    html += okLines.map((l) => okLineHtml(d, l, st())).join("");
+  }
   if (state.result && state.result.decl_id === d.decl_id) html += resultHtml(state.result);
   det.innerHTML = html;
   det.classList.toggle("enter", anim && !REDUCE);
@@ -574,6 +612,17 @@ function numsHtml(d, l, anim) {
   </div>`;
 }
 const STATUS_ICON = { green: "circle-check", amber: "circle-help", red: "octagon-alert" };
+function okLineHtml(d, l, cls) {
+  const a = l.aligned, c = topCand(l) || {};
+  const who = c.approved_by ? L(`approved by ${brokerName(c.approved_by)} ${mmdd(c.approved_at)}`, `承認 ${brokerName(c.approved_by)} ${mmdd(c.approved_at)}`) : "";
+  return `<div class="line-card green compact ${cls}">
+    <span class="chip green">${ic("circle-check")}OK</span>
+    <span class="ok-desc"><span class="rowno">#${l.idx + 1}</span>${esc(a.desc)}${a.handwritten ? `<span class="badge-hand">${ic("pen-line")}${L("handwritten", "手書き")}</span>` : ""}</span>
+    <span class="ok-nums">${esc(fmtNum(a.qty))} ${esc(a.unit || "")} × ${esc(fmtMoney(a.unit_price))} = ${esc(fmtMoney(a.amount))}</span>
+    <span class="ok-yen">${fmtYen(l.value_jpy)}</span>
+    <span class="ok-code">${esc(fmtHS(c.hs || ""))}<small>${esc(who)}</small></span>
+  </div>`;
+}
 function lineHtml(d, l, cls, ro, anim) {
   const a = l.aligned;
   const chosen = state.choices[l.idx];
@@ -620,7 +669,7 @@ function lineHtml(d, l, cls, ro, anim) {
     </div>`;
   }
   const chipCls = chosen ? "chosen" : l.status;
-  return `<div class="line-card ${esc(l.status)}${chosen ? " decided" : ""} ${cls}">
+  return `<div class="line-card ${esc(l.status)}${needs ? " needs" : ""}${chosen ? " decided" : ""} ${cls}">
     <div class="line-grid">
       <div><span class="chip ${esc(chipCls)}">${ic(chosen ? "check" : STATUS_ICON[l.status])}${chosen ? L("Chosen", "選択済") : esc(L(sen, sja))}</span></div>
       <div>
@@ -913,12 +962,18 @@ document.addEventListener("click", async (ev) => {
   if (t.classList.contains("tab")) return setView(t.dataset.view);
   if (t.classList.contains("inbox-item")) { if (state.view !== "review") setView("review"); return openDecl(t.dataset.id); }
   const a = t.dataset.action;
-  if (a === "flag") { state.flagAns[t.dataset.flag] = t.dataset.ans; renderReview(); }
+  if (a === "flag") { const first = !state.flagAns[t.dataset.flag]; state.flagAns[t.dataset.flag] = t.dataset.ans; renderReview(); if (first) nextOpen(); }
   else if (a === "choose") {
     const idx = Number(t.dataset.idx);
     state.choices[idx] = state.choices[idx] === t.dataset.hs ? undefined : t.dataset.hs;
     if (!state.choices[idx]) delete state.choices[idx];
     renderReview();
+    if (state.choices[idx]) nextOpen();
+  }
+  else if (a === "new-check") { showOverlay(`${startPanelHtml()}<div class="foot"><button class="btn" type="button" data-action="close-overlay">${ic("x")}${L("Close", "閉じる")}</button></div>`, true); }
+  else if (a === "run-sample") {
+    const s = (state.samples || []).find((x) => x.id === t.dataset.sample);
+    if (s) { hideOverlay(); uploadFile({ sample: s.id, thumb: s.thumb, name: s.id }, $("#upload-importer").value); }
   }
   else if (a === "opensearch") { state.searchOpen[Number(t.dataset.idx)] = true; renderReview(); const i = document.querySelector(`input[data-search="${t.dataset.idx}"]`); if (i) i.focus(); }
   else if (a === "search") doSearch(Number(t.dataset.idx));
@@ -928,6 +983,12 @@ document.addEventListener("click", async (ev) => {
   else if (a === "show-trace") { if (state.current) showTrace(state.current.decl_id); }
   else if (a === "goto-graph") setView("graph");
 });
+// after an answer, bring the next unanswered item into view (or the Confirm button when all are answered)
+function nextOpen() {
+  const next = document.querySelector("#detail .flag-card:not(.answered), #detail .line-card.needs:not(.decided)");
+  const opts = { behavior: REDUCE ? "auto" : "smooth", block: "center" };
+  setTimeout(() => { if (next) next.scrollIntoView(opts); else $("#confirm-btn").focus({ preventScroll: true }); }, 120);
+}
 document.addEventListener("keydown", (ev) => {
   const t = ev.target;
   if (ev.key === "Enter" && t.matches && t.matches("input[data-search]")) { ev.preventDefault(); doSearch(Number(t.dataset.search)); }
@@ -958,6 +1019,7 @@ $("#lang-toggle").addEventListener("click", () => {
   try { localStorage.setItem("jizen-lang", document.documentElement.lang); } catch (e) { /* private mode */ }
   applyLang();
   renderInbox();
+  renderStartInline();
   if (state.current) renderReview();
   if (state.view === "team" && !MOCK) loadTeam();
   if (state.view === "graph") loadGraph($("#graph-importer").value);
@@ -998,6 +1060,7 @@ async function boot() {
       `<option value="${esc(x.id)}" data-en="${esc(x.title_en)}" data-ja="${esc(x.title_ja)}">${esc(L(x.title_en, x.title_ja))}</option>`).join(""));
     $("#sample-pick").hidden = false;
   }
+  renderStartInline();
   await pollList();
   setInterval(pollList, POLL_MS);
   const want = new URLSearchParams(location.search).get("sample");

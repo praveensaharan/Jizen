@@ -53,3 +53,11 @@ Test data and runners for Jizen. Nothing here changes Jizen code, and nothing to
 
 ## Results for the UI
 Every live run (or `run_regression.py --summary-only`) writes `summary.json`, plus a copy at `jizen/static/content/results.json` (served at `/static/content/results.json`). Curated findings live in `findings.json`.
+
+## Experiments
+`run_regression.py --cache-dir <dir> --out-suffix _name` writes only `report_name.json`. It doesn't touch the golden snapshot, the summary or the public file. Set `NO_THINK_MODELS=...` to test models with reasoning switched off. Kept caches:
+- `cache_prompt_v1/`: the first prompt;
+- `cache_prompt_v2_think/`: the charges prompt with reader B thinking;
+- `cache_exp_nothink_ab/`: both readers without thinking.
+
+`cache/` holds the current production setting: reader B without thinking, since 14:52.

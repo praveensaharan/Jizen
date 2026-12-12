@@ -234,3 +234,38 @@ def test_search_box_ranking_prefers_codes_both_searches_found(monkeypatch):
                         + [(c, 0.45) for c in ("731814", "731815", "731816")])
     hits = [c for c, _ in R.search_hs("stainless steel hex bolt", G(), E(), None, headings_first=True)]
     assert hits[0] == "731815" and hits[1:3] == ["731511", "731814"]  # agreement first, then headings interleaved
+
+
+def test_national_layer_lookup_memory_question_and_recheck(tmp_path, monkeypatch):
+    import csv as _csv
+    from jizen import national as N
+    if not N.children("731815"):
+        pytest.skip("no Japanese tariff data")
+    assert N.decide("850760", None)["step"] == "only"                       # one child: a lookup, not a guess
+    ask = N.decide("731815", None)
+    assert ask["step"] == "ask" and ask["code9"] is None and len(ask["options"]) >= 2
+    assert N.decide("731815", "731815011") == {**N.decide("731815", "731815011"), "code9": "731815011", "step": "memory"}
+    assert N.decide("731815", "999999999")["step"] == "ask"                 # an approval the edition doesn't have is asked again
+    # a new edition splits 7318.15-011 into -012/-013: the saved approval must be re-checked
+    old, new = tmp_path / "e1", tmp_path / "e2"
+    for d in (old, new):
+        d.mkdir()
+    rows = [r for rows in N.load().values() for r in rows if r["hs6"] == "731815"]
+    head = ["hs6", "code9", "desc_ja", "desc_en", "path_en", "general", "unit1", "unit2", "other_laws"]
+
+    def write(path, codes):
+        with open(path / "codes.csv", "w", encoding="utf-8", newline="") as f:
+            w = _csv.writer(f)
+            w.writerow(head)
+            for c, en in codes:
+                w.writerow(["731815", c, "", en, "", "", "NO", "KG", ""])
+    write(old, [(r["code9"], r["desc_en"]) for r in rows])
+    write(new, [("731815012", "Of stainless steel, small"), ("731815013", "Of stainless steel, large")]
+          + [(r["code9"], r["desc_en"]) for r in rows if r["code9"] != "731815011"])
+    monkeypatch.setattr(N, "ROOT", tmp_path)
+    N.load.cache_clear()
+    d = N.diff("e1", "e2")
+    assert d["removed"] == ["731815011"] and d["split"] == ["731815011"] and {"731815012", "731815013"} <= set(d["added"])
+    rc = N.recheck([{"importer_id": "minami", "desc": "Stainless hex bolt M6x20", "hs": "7318.15", "code9": "7318.15-011"}], "e1", "e2")
+    assert rc[0]["reason"] == "split" and {"731815012", "731815013"} <= set(rc[0]["new_options"])
+    N.load.cache_clear()

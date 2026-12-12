@@ -543,14 +543,14 @@ def _ratio(a, b):
     return round(a / b, 3) if b else None
 
 
-def reader_stats(records: list[dict]) -> dict:
+def reader_stats(records: list[dict], exclude: frozenset = frozenset()) -> dict:
     """Per-reader accuracy on lines both readers saw, and what the two-reader check caught."""
     cases = {c["id"]: c for c in load_cases()}
     out = {"paired_lines": 0, "a_numbers_ok": 0, "b_numbers_ok": 0, "disagreements": 0, "disagreements_with_a_real_misread": 0,
-           "both_wrong_agreeing": 0, "a_median_s": None, "b_median_s": None}
+           "both_wrong_agreeing": 0, "both_wrong_agreeing_but_red": 0, "a_median_s": None, "b_median_s": None}
     ms = {"a": [], "b": []}
     for r in records:
-        if r.get("category") == "sequence" or r["id"] not in cases:
+        if r.get("category") == "sequence" or r["id"] not in cases or r.get("category") in exclude:
             continue
         for k, v in (r.get("reader_ms") or {}).items():
             if v:
@@ -583,6 +583,7 @@ def reader_stats(records: list[dict]) -> dict:
             out["disagreements"] += dis
             out["disagreements_with_a_real_misread"] += dis and not (a_ok and b_ok and da and db)
             out["both_wrong_agreeing"] += (not dis) and not a_ok and not b_ok
+            out["both_wrong_agreeing_but_red"] += (not dis) and not a_ok and not b_ok and best["status"] == "red"
     for k in ("a", "b"):
         v = sorted(ms[k])
         out[f"{k}_median_s"] = round(v[len(v) // 2] / 1000, 1) if v else None
@@ -594,7 +595,7 @@ def _models(records: list[dict]) -> list[dict]:
     if not p.is_file():
         return []
     ms = json.loads(p.read_text(encoding="utf-8"))
-    rs = reader_stats(records)
+    rs = reader_stats(records, frozenset({"real_stress"}))  # modern documents; 19th-century cursive is reported in its group
     for m in ms:
         if m["id"] == "reader_a":
             m["measured"] = {"numbers_correct": _ratio(rs["a_numbers_ok"], rs["paired_lines"]), "median_read_s": rs["a_median_s"]}
@@ -602,7 +603,10 @@ def _models(records: list[dict]) -> list[dict]:
             m["measured"] = {"numbers_correct": _ratio(rs["b_numbers_ok"], rs["paired_lines"]), "median_read_s": rs["b_median_s"],
                              "lines_read_by_both": rs["paired_lines"], "disagreements": rs["disagreements"],
                              "disagreements_that_were_real_misreads": rs["disagreements_with_a_real_misread"],
-                             "lines_where_both_agreed_on_wrong_numbers": rs["both_wrong_agreeing"]}
+                             "lines_where_both_agreed_on_wrong_numbers": rs["both_wrong_agreeing"],
+                             "of_which_stopped_by_another_check": rs["both_wrong_agreeing_but_red"],
+                             "scope_en": "modern invoices and receipts (19th-century bills excluded)",
+                             "scope_ja": "現代のインボイス・レシート (19世紀の請求書は除く)"}
     return ms
 
 
@@ -692,8 +696,8 @@ def _patch_nothink(models: set[str]) -> None:
     tl = threading.local()
     orig_extra, orig_complete = L.NebiusLLM._extra_params, L._OpenAICompatLLM._complete
 
-    def _extra_params(self):
-        p = dict(orig_extra(self))
+    def _extra_params(self, *a, **k):  # jizen now passes the model too; accept both signatures
+        p = dict(orig_extra(self, *a, **k))
         if getattr(tl, "model", None) in models:
             p["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
         return p

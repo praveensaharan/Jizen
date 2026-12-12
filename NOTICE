@@ -20,9 +20,12 @@ This repository includes, or is derived from, the following third-party material
    (c) 2011-2017 Almende B.V., (c) 2017-2019 visjs contributors.
    Licence: dual Apache-2.0 / MIT (either may be used). The licence header is kept in the file.
 
-4. Japan tariff schedule extracts: data/hs/codes.csv and data/hs/tariff_rows.csv
-   Built by scripts/build_hs.py from Japan Customs, 実行関税率表 (2026-12-03 edition),
-   https://www.customs.go.jp/tariff/ (see data/hs/README.md). Terms of use: to verify.
+4. Japan tariff schedule extracts: data/hs/codes.csv and data/hs/tariff_rows.csv (chapters 73 and 85), and
+   data/hs/2026_12_03/ (all 96 chapters: codes.csv, tariff_rows.csv, manifest.json with each source URL and sha256)
+   Built by scripts/build_hs.py and scripts/tariff_build.py from Japan Customs, 実行関税率表 (2026-12-03 edition),
+   https://www.customs.go.jp/tariff/ (see data/hs/README.md). Our research notes say Japan Customs publishes this
+   data under the Public Data License 1.0 (PDL1.0, commercial reuse allowed); to verify on the site before reuse.
+   The downloaded pages themselves (data/hs/raw/) are not in this repository; scripts/tariff_fetch.py re-downloads them.
 
 Fonts (Noto Sans JP, JetBrains Mono) are loaded from Google Fonts at run time and are not bundled.
 All companies, people and invoices in the data are fictional.

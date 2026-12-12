@@ -384,6 +384,37 @@
     return c.sources;
   }
 
+  // ---------- at a glance: Jizen against the three closest tools, six rows (from the same matrix data) ----------
+  const GLANCE_PLAYERS = [["jizen", "Jizen", "Jizen"], ["nec", "NEC", "NEC"], ["shippio", "Shippio", "Shippio"], ["digicust", "Digicust (EU)", "Digicust (EU)"]];
+  const GLANCE_ROWS = [
+    ["reads_invoice", "Reads the invoice", "インボイスを読む"],
+    ["hs_suggest", "Suggests HS codes", "HSコードを提案"],
+    ["filing", "Files directly to customs", "税関へ直接申告"],
+    ["approval_memory", "Remembers approvals (who, when)", "承認を記憶 (誰が・いつ)"],
+    ["outside_invoice", "Checks money paid outside the invoice", "インボイス外の支払いを確認"],
+    ["two_readers", "Independent second reader", "独立した2つ目の読み取り"],
+  ];
+  function renderGlance(c) {
+    const el = $("#glance");
+    if (!el || !c.matrix) return;
+    const rows = Object.fromEntries(c.matrix.rows.map((r) => [r.competitor_id, r.scores]));
+    const players = GLANCE_PLAYERS.filter(([id]) => rows[id]);
+    const mark = (v) => v === 2 ? `<span class="gm gm-2">${ic("check")}<span>${T("Yes", "あり")}</span></span>`
+      : v === 1 ? `<span class="gm gm-1"><i class="half" aria-hidden="true"></i><span>${T("Partly", "一部")}</span></span>`
+      : `<span class="gm gm-0">${ic("x")}<span>${T("No", "なし")}</span></span>`;
+    // rows only Jizen has: every competitor here scores 0 (no public claim)
+    const only = (id) => (rows.jizen || {})[id] === 2 && players.every(([p]) => p === "jizen" || !(rows[p] || {})[id]);
+    const shared = GLANCE_ROWS.filter(([id]) => !only(id)), unique = GLANCE_ROWS.filter(([id]) => only(id));
+    const tr = ([id, en, ja], i) => `<tr style="--d:${i * 70}ms"><th scope="row">${T(en, ja)}</th>${players.map(([p]) => `<td class="${p === "jizen" ? "gl-us" : ""}">${mark((rows[p] || {})[id] ?? 0)}</td>`).join("")}</tr>`;
+    el.innerHTML = `<h3 class="mk-sub">${ic("table-2")}${T("At a glance", "ひと目で比較")}</h3>
+      <div class="table-wrap"><table class="glance-t">
+        <thead><tr><th scope="col"><span class="sr">${T("What it does", "できること")}</span></th>${players.map(([p, en, ja]) => `<th scope="col" class="${p === "jizen" ? "gl-us" : ""}">${T(en, ja)}</th>`).join("")}</tr></thead>
+        <tbody>${shared.map(tr).join("")}</tbody>
+        ${unique.length ? `<tbody class="gl-only"><tr class="gl-only-h"><td colspan="${players.length + 1}">${ic("sparkles")}${T("No competitor publicly claims these", "公開情報で同じ機能を示す競合はありません")}</td></tr>${unique.map((r, i) => tr(r, shared.length + i)).join("")}</tbody>` : ""}
+      </table></div>
+      <p class="mk-fine">${ic("info")}<span>${T("From each product's public pages and press, 2026-12-12. \u201cNo\u201d means no public claim, not proof the feature is missing. The full table with seven tools is below.", "各社の公開情報 (2026-12-12) に基づく。「なし」は公開情報に記載がないという意味で、機能がないことの証明ではありません。7社の全体表は下にあります。")}</span></p>`;
+  }
+
   // ---------- challenges at scale ----------
   const SEV = { high: { en: "High", ja: "高", icon: "triangle-alert" }, med: { en: "Medium", ja: "中", icon: "circle-alert" }, low: { en: "Low", ja: "低", icon: "info" } };
   const WHEN = [["now", "Now", "今すぐ", "Before the first paying customer", "最初の有料顧客の前に"], ["6m", "Within 6 months", "6か月以内", "As the first firms go live", "最初の数社が本番利用するころ"], ["12m+", "12 months and later", "12か月以降", "Many countries, many firms", "多国・多数の会社へ"]];
@@ -480,6 +511,9 @@
     const a = ms.reader_a, b = ms.reader_b;
     if (!a || !b || !b.measured || !b.measured.lines_read_by_both) return "";
     const ma = a.measured || {}, mb = b.measured;
+    const agreed = mb.lines_where_both_agreed_on_wrong_numbers || 0;
+    const stopped = mb.of_which_stopped_by_another_check ?? (agreed ? 0 : 0);
+    const passed = Math.max(0, agreed - stopped);
     const cell = (m, label) => `<div class="tr-reader"><span class="tr-l">${label}</span><code>${esc(m.model)}</code>
       <span class="tr-n">${m.measured && m.measured.numbers_correct != null ? `${(m.measured.numbers_correct * 100).toFixed(1)}%` : "–"}</span><small>${T("numbers right on its own", "単独での数値正解率")}${m.measured && m.measured.median_read_s != null ? ` · ${m.measured.median_read_s} s` : ""}</small></div>`;
     return `<section class="tr reveal" aria-labelledby="tr-title">
@@ -487,10 +521,12 @@
       <div class="tr-grid">
         ${cell(a, T("Reader A", "読み取りA"))}
         ${cell(b, T("Reader B", "読み取りB"))}
-        <div class="tr-both"><span class="tr-n" data-count="${mb.lines_where_both_agreed_on_wrong_numbers}">${mb.lines_where_both_agreed_on_wrong_numbers}</span>
-          <span>${T(`times both agreed on a wrong number, in ${mb.lines_read_by_both} lines read by both`, `両方が読んだ${mb.lines_read_by_both}行のうち、2つがそろって誤った数字を返した回数`)}</span>
-          <small>${T(`They disagreed ${mb.disagreements} times; each time one of them had misread (${mb.disagreements_that_were_real_misreads} of ${mb.disagreements}). A disagreement becomes a question, so green needs both.`, `意見が割れた${mb.disagreements}回は、毎回どちらかの読み間違い (${mb.disagreements_that_were_real_misreads}/${mb.disagreements})。不一致は質問になるので、緑には両方の一致が必要。`)}</small></div>
+        <div class="tr-both"><span class="tr-n" data-count="${passed}">${passed}</span>
+          <span>${T(`wrong numbers got past both readers and the checks, in ${mb.lines_read_by_both} lines read by both`, `両方が読んだ${mb.lines_read_by_both}行のうち、2つの読み取りと検算をすり抜けた誤った数字`)}</span>
+          <small>${T(`They disagreed ${mb.disagreements} times; each time one of them had misread (${mb.disagreements_that_were_real_misreads} of ${mb.disagreements}), so it became a question. Both agreed on a wrong number ${agreed} ${agreed === 1 ? "time" : "times"}${agreed ? `, and ${stopped === agreed ? (agreed === 1 ? "it was" : `all ${agreed} were`) : `${stopped} were`} stopped by the arithmetic check (red)` : ""}. A line is green only when both agree and the numbers add up.`,
+            `意見が割れた${mb.disagreements}回は毎回どちらかの読み間違い (${mb.disagreements_that_were_real_misreads}/${mb.disagreements}) で、質問になりました。両方が同じ誤りをしたのは${agreed}回${agreed ? `で、${stopped === agreed ? `${agreed}回とも` : `うち${stopped}回が`}計算チェックで赤になりました` : ""}。緑になるのは、両方が一致し、計算も合う行だけです。`)}</small></div>
       </div>
+      ${mb.scope_en ? `<p class="tr-scope">${ic("info")}${T(`Reader numbers measured on ${mb.scope_en}.`, `読み取りの数値の対象: ${mb.scope_ja || mb.scope_en}。`)}</p>` : ""}
       <ul class="tr-why">${(r.models || []).map((m) => `<li><b>${esc(m.model)}</b><span>${T(m.role_en, m.role_ja)}</span><p>${T(m.why_en, m.why_ja)}</p></li>`).join("")}</ul>
     </section>`;
   }
@@ -526,6 +562,7 @@
     const fail = (sel) => { if (!$(sel)) return; $(sel).innerHTML = `<p class="res-empty">${ic("circle-alert")}${T("This part could not be loaded. Reload the page.", "読み込めませんでした。再読み込みしてください。")}</p>`; };
     if (cu && $("#segments")) renderSegments(cu); else fail("#segments");
     renderChain();
+    if (co) renderGlance(co);
     const s1 = co && $("#ahead-lag") ? renderCompetitors(co) : (fail("#matrix"), []);
     const s2 = sc && $("#scale-board") ? renderScale(sc) : (fail("#scale-board"), []);
     renderResults(re);

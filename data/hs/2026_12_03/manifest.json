@@ -1,0 +1,1656 @@
+{
+ "edition": "2026_12_03",
+ "edition_date": "2026-12-03",
+ "source": "https://www.customs.go.jp/tariff/2026_12_03/index.htm (Japanese) and /english/tariff/2026_12_03/ (English)",
+ "licence": "Japan Customs, Public Data License 1.0 (PDL1.0)",
+ "built_at": "2026-12-12T06:34:39+00:00",
+ "chapters_listed": 96,
+ "chapters_built": 96,
+ "chapters_failed": {},
+ "totals": {
+  "rows": 15439,
+  "headings": 1227,
+  "subheadings": 5611,
+  "codes9": 9651,
+  "seasonal_codes": 8,
+  "subheadings_without_9digit": 0
+ },
+ "checks": {
+  "duplicate_code9": [],
+  "malformed_code9": [],
+  "filled_share": {
+   "desc_ja": 1.0,
+   "desc_en": 1.0,
+   "general": 0.999,
+   "wto": 0.98,
+   "units": 1.0,
+   "other_laws": 0.57
+  }
+ },
+ "per_chapter": {
+  "01": {
+   "rows": 81,
+   "headings": 6,
+   "subheadings": 34,
+   "codes9": 52,
+   "seasonal_codes": 0
+  },
+  "02": {
+   "rows": 195,
+   "headings": 10,
+   "subheadings": 66,
+   "codes9": 126,
+   "seasonal_codes": 0
+  },
+  "03": {
+   "rows": 673,
+   "headings": 9,
+   "subheadings": 225,
+   "codes9": 454,
+   "seasonal_codes": 0
+  },
+  "04": {
+   "rows": 353,
+   "headings": 10,
+   "subheadings": 33,
+   "codes9": 197,
+   "seasonal_codes": 0
+  },
+  "05": {
+   "rows": 56,
+   "headings": 9,
+   "subheadings": 15,
+   "codes9": 32,
+   "seasonal_codes": 0
+  },
+  "06": {
+   "rows": 28,
+   "headings": 4,
+   "subheadings": 16,
+   "codes9": 20,
+   "seasonal_codes": 0
+  },
+  "07": {
+   "rows": 224,
+   "headings": 14,
+   "subheadings": 73,
+   "codes9": 141,
+   "seasonal_codes": 0
+  },
+  "08": {
+   "rows": 178,
+   "headings": 14,
+   "subheadings": 70,
+   "codes9": 108,
+   "seasonal_codes": 8
+  },
+  "09": {
+   "rows": 144,
+   "headings": 10,
+   "subheadings": 39,
+   "codes9": 80,
+   "seasonal_codes": 0
+  },
+  "10": {
+   "rows": 107,
+   "headings": 8,
+   "subheadings": 26,
+   "codes9": 62,
+   "seasonal_codes": 0
+  },
+  "11": {
+   "rows": 171,
+   "headings": 9,
+   "subheadings": 27,
+   "codes9": 99,
+   "seasonal_codes": 0
+  },
+  "12": {
+   "rows": 139,
+   "headings": 14,
+   "subheadings": 50,
+   "codes9": 87,
+   "seasonal_codes": 0
+  },
+  "13": {
+   "rows": 36,
+   "headings": 2,
+   "subheadings": 11,
+   "codes9": 23,
+   "seasonal_codes": 0
+  },
+  "14": {
+   "rows": 24,
+   "headings": 2,
+   "subheadings": 5,
+   "codes9": 16,
+   "seasonal_codes": 0
+  },
+  "15": {
+   "rows": 161,
+   "headings": 21,
+   "subheadings": 53,
+   "codes9": 95,
+   "seasonal_codes": 0
+  },
+  "16": {
+   "rows": 242,
+   "headings": 5,
+   "subheadings": 42,
+   "codes9": 141,
+   "seasonal_codes": 0
+  },
+  "17": {
+   "rows": 82,
+   "headings": 4,
+   "subheadings": 17,
+   "codes9": 49,
+   "seasonal_codes": 0
+  },
+  "18": {
+   "rows": 74,
+   "headings": 6,
+   "subheadings": 11,
+   "codes9": 40,
+   "seasonal_codes": 0
+  },
+  "19": {
+   "rows": 236,
+   "headings": 5,
+   "subheadings": 19,
+   "codes9": 137,
+   "seasonal_codes": 0
+  },
+  "20": {
+   "rows": 503,
+   "headings": 9,
+   "subheadings": 52,
+   "codes9": 281,
+   "seasonal_codes": 0
+  },
+  "21": {
+   "rows": 191,
+   "headings": 6,
+   "subheadings": 16,
+   "codes9": 104,
+   "seasonal_codes": 0
+  },
+  "22": {
+   "rows": 95,
+   "headings": 9,
+   "subheadings": 24,
+   "codes9": 55,
+   "seasonal_codes": 0
+  },
+  "23": {
+   "rows": 67,
+   "headings": 9,
+   "subheadings": 23,
+   "codes9": 40,
+   "seasonal_codes": 0
+  },
+  "24": {
+   "rows": 34,
+   "headings": 4,
+   "subheadings": 16,
+   "codes9": 21,
+   "seasonal_codes": 0
+  },
+  "25": {
+   "rows": 109,
+   "headings": 29,
+   "subheadings": 67,
+   "codes9": 71,
+   "seasonal_codes": 0
+  },
+  "26": {
+   "rows": 68,
+   "headings": 21,
+   "subheadings": 37,
+   "codes9": 40,
+   "seasonal_codes": 0
+  },
+  "27": {
+   "rows": 235,
+   "headings": 15,
+   "subheadings": 42,
+   "codes9": 136,
+   "seasonal_codes": 0
+  },
+  "28": {
+   "rows": 345,
+   "headings": 50,
+   "subheadings": 180,
+   "codes9": 225,
+   "seasonal_codes": 0
+  },
+  "29": {
+   "rows": 741,
+   "headings": 42,
+   "subheadings": 410,
+   "codes9": 525,
+   "seasonal_codes": 0
+  },
+  "30": {
+   "rows": 88,
+   "headings": 6,
+   "subheadings": 45,
+   "codes9": 61,
+   "seasonal_codes": 0
+  },
+  "31": {
+   "rows": 34,
+   "headings": 5,
+   "subheadings": 24,
+   "codes9": 25,
+   "seasonal_codes": 0
+  },
+  "32": {
+   "rows": 88,
+   "headings": 15,
+   "subheadings": 45,
+   "codes9": 57,
+   "seasonal_codes": 0
+  },
+  "33": {
+   "rows": 64,
+   "headings": 7,
+   "subheadings": 29,
+   "codes9": 43,
+   "seasonal_codes": 0
+  },
+  "34": {
+   "rows": 48,
+   "headings": 7,
+   "subheadings": 24,
+   "codes9": 30,
+   "seasonal_codes": 0
+  },
+  "35": {
+   "rows": 35,
+   "headings": 7,
+   "subheadings": 15,
+   "codes9": 21,
+   "seasonal_codes": 0
+  },
+  "36": {
+   "rows": 23,
+   "headings": 6,
+   "subheadings": 13,
+   "codes9": 15,
+   "seasonal_codes": 0
+  },
+  "37": {
+   "rows": 50,
+   "headings": 7,
+   "subheadings": 30,
+   "codes9": 34,
+   "seasonal_codes": 0
+  },
+  "38": {
+   "rows": 217,
+   "headings": 27,
+   "subheadings": 108,
+   "codes9": 142,
+   "seasonal_codes": 0
+  },
+  "39": {
+   "rows": 323,
+   "headings": 26,
+   "subheadings": 131,
+   "codes9": 208,
+   "seasonal_codes": 0
+  },
+  "40": {
+   "rows": 155,
+   "headings": 17,
+   "subheadings": 80,
+   "codes9": 101,
+   "seasonal_codes": 0
+  },
+  "41": {
+   "rows": 287,
+   "headings": 11,
+   "subheadings": 37,
+   "codes9": 155,
+   "seasonal_codes": 0
+  },
+  "42": {
+   "rows": 69,
+   "headings": 5,
+   "subheadings": 20,
+   "codes9": 40,
+   "seasonal_codes": 0
+  },
+  "43": {
+   "rows": 47,
+   "headings": 4,
+   "subheadings": 12,
+   "codes9": 30,
+   "seasonal_codes": 0
+  },
+  "44": {
+   "rows": 538,
+   "headings": 21,
+   "subheadings": 128,
+   "codes9": 327,
+   "seasonal_codes": 0
+  },
+  "45": {
+   "rows": 11,
+   "headings": 4,
+   "subheadings": 7,
+   "codes9": 7,
+   "seasonal_codes": 0
+  },
+  "46": {
+   "rows": 39,
+   "headings": 2,
+   "subheadings": 11,
+   "codes9": 23,
+   "seasonal_codes": 0
+  },
+  "47": {
+   "rows": 41,
+   "headings": 7,
+   "subheadings": 21,
+   "codes9": 25,
+   "seasonal_codes": 0
+  },
+  "48": {
+   "rows": 180,
+   "headings": 22,
+   "subheadings": 101,
+   "codes9": 121,
+   "seasonal_codes": 0
+  },
+  "49": {
+   "rows": 35,
+   "headings": 11,
+   "subheadings": 18,
+   "codes9": 20,
+   "seasonal_codes": 0
+  },
+  "50": {
+   "rows": 70,
+   "headings": 7,
+   "subheadings": 9,
+   "codes9": 39,
+   "seasonal_codes": 0
+  },
+  "51": {
+   "rows": 108,
+   "headings": 13,
+   "subheadings": 38,
+   "codes9": 63,
+   "seasonal_codes": 0
+  },
+  "52": {
+   "rows": 641,
+   "headings": 12,
+   "subheadings": 124,
+   "codes9": 381,
+   "seasonal_codes": 0
+  },
+  "53": {
+   "rows": 44,
+   "headings": 10,
+   "subheadings": 23,
+   "codes9": 28,
+   "seasonal_codes": 0
+  },
+  "54": {
+   "rows": 409,
+   "headings": 8,
+   "subheadings": 72,
+   "codes9": 232,
+   "seasonal_codes": 0
+  },
+  "55": {
+   "rows": 495,
+   "headings": 16,
+   "subheadings": 110,
+   "codes9": 281,
+   "seasonal_codes": 0
+  },
+  "56": {
+   "rows": 130,
+   "headings": 9,
+   "subheadings": 30,
+   "codes9": 84,
+   "seasonal_codes": 0
+  },
+  "57": {
+   "rows": 60,
+   "headings": 5,
+   "subheadings": 24,
+   "codes9": 37,
+   "seasonal_codes": 0
+  },
+  "58": {
+   "rows": 158,
+   "headings": 11,
+   "subheadings": 37,
+   "codes9": 92,
+   "seasonal_codes": 0
+  },
+  "59": {
+   "rows": 61,
+   "headings": 11,
+   "subheadings": 24,
+   "codes9": 36,
+   "seasonal_codes": 0
+  },
+  "60": {
+   "rows": 170,
+   "headings": 6,
+   "subheadings": 44,
+   "codes9": 100,
+   "seasonal_codes": 0
+  },
+  "61": {
+   "rows": 243,
+   "headings": 17,
+   "subheadings": 106,
+   "codes9": 158,
+   "seasonal_codes": 0
+  },
+  "62": {
+   "rows": 355,
+   "headings": 17,
+   "subheadings": 104,
+   "codes9": 212,
+   "seasonal_codes": 0
+  },
+  "63": {
+   "rows": 134,
+   "headings": 10,
+   "subheadings": 52,
+   "codes9": 82,
+   "seasonal_codes": 0
+  },
+  "64": {
+   "rows": 182,
+   "headings": 6,
+   "subheadings": 25,
+   "codes9": 99,
+   "seasonal_codes": 0
+  },
+  "65": {
+   "rows": 24,
+   "headings": 6,
+   "subheadings": 8,
+   "codes9": 13,
+   "seasonal_codes": 0
+  },
+  "66": {
+   "rows": 10,
+   "headings": 3,
+   "subheadings": 6,
+   "codes9": 6,
+   "seasonal_codes": 0
+  },
+  "67": {
+   "rows": 13,
+   "headings": 4,
+   "subheadings": 8,
+   "codes9": 8,
+   "seasonal_codes": 0
+  },
+  "68": {
+   "rows": 94,
+   "headings": 15,
+   "subheadings": 50,
+   "codes9": 59,
+   "seasonal_codes": 0
+  },
+  "69": {
+   "rows": 51,
+   "headings": 13,
+   "subheadings": 30,
+   "codes9": 32,
+   "seasonal_codes": 0
+  },
+  "70": {
+   "rows": 121,
+   "headings": 19,
+   "subheadings": 71,
+   "codes9": 80,
+   "seasonal_codes": 0
+  },
+  "71": {
+   "rows": 135,
+   "headings": 18,
+   "subheadings": 55,
+   "codes9": 78,
+   "seasonal_codes": 0
+  },
+  "72": {
+   "rows": 568,
+   "headings": 29,
+   "subheadings": 167,
+   "codes9": 346,
+   "seasonal_codes": 0
+  },
+  "73": {
+   "rows": 266,
+   "headings": 26,
+   "subheadings": 124,
+   "codes9": 169,
+   "seasonal_codes": 0
+  },
+  "74": {
+   "rows": 115,
+   "headings": 16,
+   "subheadings": 49,
+   "codes9": 71,
+   "seasonal_codes": 0
+  },
+  "75": {
+   "rows": 40,
+   "headings": 8,
+   "subheadings": 17,
+   "codes9": 23,
+   "seasonal_codes": 0
+  },
+  "76": {
+   "rows": 74,
+   "headings": 16,
+   "subheadings": 35,
+   "codes9": 44,
+   "seasonal_codes": 0
+  },
+  "78": {
+   "rows": 34,
+   "headings": 4,
+   "subheadings": 8,
+   "codes9": 20,
+   "seasonal_codes": 0
+  },
+  "79": {
+   "rows": 28,
+   "headings": 6,
+   "subheadings": 9,
+   "codes9": 16,
+   "seasonal_codes": 0
+  },
+  "80": {
+   "rows": 13,
+   "headings": 4,
+   "subheadings": 5,
+   "codes9": 8,
+   "seasonal_codes": 0
+  },
+  "81": {
+   "rows": 108,
+   "headings": 12,
+   "subheadings": 56,
+   "codes9": 70,
+   "seasonal_codes": 0
+  },
+  "82": {
+   "rows": 96,
+   "headings": 15,
+   "subheadings": 64,
+   "codes9": 69,
+   "seasonal_codes": 0
+  },
+  "83": {
+   "rows": 51,
+   "headings": 11,
+   "subheadings": 36,
+   "codes9": 37,
+   "seasonal_codes": 0
+  },
+  "84": {
+   "rows": 871,
+   "headings": 86,
+   "subheadings": 538,
+   "codes9": 612,
+   "seasonal_codes": 0
+  },
+  "85": {
+   "rows": 522,
+   "headings": 48,
+   "subheadings": 296,
+   "codes9": 360,
+   "seasonal_codes": 0
+  },
+  "86": {
+   "rows": 36,
+   "headings": 9,
+   "subheadings": 23,
+   "codes9": 23,
+   "seasonal_codes": 0
+  },
+  "87": {
+   "rows": 158,
+   "headings": 16,
+   "subheadings": 98,
+   "codes9": 114,
+   "seasonal_codes": 0
+  },
+  "88": {
+   "rows": 39,
+   "headings": 6,
+   "subheadings": 26,
+   "codes9": 28,
+   "seasonal_codes": 0
+  },
+  "89": {
+   "rows": 39,
+   "headings": 8,
+   "subheadings": 25,
+   "codes9": 26,
+   "seasonal_codes": 0
+  },
+  "90": {
+   "rows": 254,
+   "headings": 32,
+   "subheadings": 143,
+   "codes9": 174,
+   "seasonal_codes": 0
+  },
+  "91": {
+   "rows": 81,
+   "headings": 14,
+   "subheadings": 48,
+   "codes9": 52,
+   "seasonal_codes": 0
+  },
+  "92": {
+   "rows": 33,
+   "headings": 7,
+   "subheadings": 17,
+   "codes9": 22,
+   "seasonal_codes": 0
+  },
+  "93": {
+   "rows": 34,
+   "headings": 7,
+   "subheadings": 18,
+   "codes9": 22,
+   "seasonal_codes": 0
+  },
+  "94": {
+   "rows": 114,
+   "headings": 6,
+   "subheadings": 54,
+   "codes9": 74,
+   "seasonal_codes": 0
+  },
+  "95": {
+   "rows": 59,
+   "headings": 6,
+   "subheadings": 39,
+   "codes9": 43,
+   "seasonal_codes": 0
+  },
+  "96": {
+   "rows": 105,
+   "headings": 20,
+   "subheadings": 49,
+   "codes9": 67,
+   "seasonal_codes": 0
+  },
+  "97": {
+   "rows": 29,
+   "headings": 6,
+   "subheadings": 19,
+   "codes9": 19,
+   "seasonal_codes": 0
+  }
+ },
+ "files": {
+  "e_01.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_01.htm",
+   "sha256": "35600e170e919819e40901c5f7ce97bd92cf1a89d85ca8b861d5cc11d80dc0df",
+   "bytes": 213987
+  },
+  "e_02.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_02.htm",
+   "sha256": "d9839bba4ff7d9bc12ce7a37b76c1a780ca5aeb65dbbcd709c1dc7ff5a92e898",
+   "bytes": 523497
+  },
+  "e_03.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_03.htm",
+   "sha256": "c29c577cb0f5f83347ce31ef5df25d5c2d4acfe78f10cfd371dfc0d33ea1e91b",
+   "bytes": 1718779
+  },
+  "e_04.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_04.htm",
+   "sha256": "6b58df99274bbf0ab44d97347f8d2317ee36ea19c2cb4bd7105cfe2d2d984520",
+   "bytes": 923258
+  },
+  "e_05.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_05.htm",
+   "sha256": "c4cb1e2e9fe9723d110f0b0a3967946705514f4eb8a859a83ead2dc79caf2f20",
+   "bytes": 150624
+  },
+  "e_06.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_06.htm",
+   "sha256": "b15cd387c5740a499006366419aaf2f4dcf7052b7d04e485d5f35b620aff7aeb",
+   "bytes": 78067
+  },
+  "e_07.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_07.htm",
+   "sha256": "b81fe020af0ea62c3bb6fe10ca9a0b92d972404e5c0cec8925a1d4509fa27ebe",
+   "bytes": 574484
+  },
+  "e_08.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_08.htm",
+   "sha256": "7e28202a5655edd833d3cc66bbf65709f4f3795b5bb3960193d906e978a31e1e",
+   "bytes": 461167
+  },
+  "e_09.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_09.htm",
+   "sha256": "e7f788478934f048398314df2201b4bf5149b02e4e415a70f1f315f0d82d0c77",
+   "bytes": 369821
+  },
+  "e_10.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_10.htm",
+   "sha256": "6a8d7b30d4ed6f96d23cd716bd86656592da093b526371ce402099b42e83925b",
+   "bytes": 287009
+  },
+  "e_11.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_11.htm",
+   "sha256": "b4297052f9f410556699bc0dfe33daed535f9b9373456672f8bce553ea8e3708",
+   "bytes": 451378
+  },
+  "e_12.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_12.htm",
+   "sha256": "e19529e7ee72d9c938eee05bfbe30982fc310311da11c0914bca9579f23a9249",
+   "bytes": 361556
+  },
+  "e_13.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_13.htm",
+   "sha256": "a089b6b504c721a8fd1618c508f23edf4b0ee9a7ff87423562311cfe9d19c4a6",
+   "bytes": 97235
+  },
+  "e_14.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_14.htm",
+   "sha256": "80974fa54e03108c4e82faecaf8f5f8dd56e54213d92129ce4898c59b19730e3",
+   "bytes": 67590
+  },
+  "e_15.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_15.htm",
+   "sha256": "5a5109b7a228341d28d495103bfabcfaee9a29846533ad51c5cde5ecfd0d8818",
+   "bytes": 418240
+  },
+  "e_16.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_16.htm",
+   "sha256": "d429ce9b51aedc3066a3c13bb1b12c124085cba8d7b94ab16e1f4bbe0c689e1b",
+   "bytes": 623618
+  },
+  "e_17.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_17.htm",
+   "sha256": "20b001f13cded723db82f0ead7831c3746220fd0614edfee1592bdc4ffa6b288",
+   "bytes": 219625
+  },
+  "e_18.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_18.htm",
+   "sha256": "173c46bb5ddc5e2a6ec0ce1d170d7acec453dda1c126deaba772fbda931aad53",
+   "bytes": 195000
+  },
+  "e_19.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_19.htm",
+   "sha256": "9331b4fcce832890f6d8502a80eae34c5661e8c250165445d0327b69cfe557dc",
+   "bytes": 614115
+  },
+  "e_20.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_20.htm",
+   "sha256": "ea04fa16c7a7402b71f9592954d6311daae26bae2f1468ac98ddbbcedcc12d44",
+   "bytes": 1275879
+  },
+  "e_21.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_21.htm",
+   "sha256": "78f6926563e0f1c7c6132f909dff5beaf74ae8368e8ea34a2f968ba4492ff1f5",
+   "bytes": 492612
+  },
+  "e_22.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_22.htm",
+   "sha256": "a2ef1d65256d30eea0fd0194367fe3954cf98a3294e0ee89db0228967d707c8c",
+   "bytes": 253205
+  },
+  "e_23.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_23.htm",
+   "sha256": "57872648e87ae618d3594a6b09b535a61ea17e438b7761e148da6f721e480c91",
+   "bytes": 180438
+  },
+  "e_24.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_24.htm",
+   "sha256": "c4bb05130a6a51f54994375dabffc5930ec5540164c82aabc0e68e3f99b0ce36",
+   "bytes": 92565
+  },
+  "e_25.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_25.htm",
+   "sha256": "c6fe6e9f698f3cfe80ed83b2b0b63b9f23b81d9d515e9df825d4482d8ab0fbc9",
+   "bytes": 293260
+  },
+  "e_26.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_26.htm",
+   "sha256": "8168708c0f845bd476338eee0fdcc914b0ac16fd65cf35ca288de35bdf965ec7",
+   "bytes": 183890
+  },
+  "e_27.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_27.htm",
+   "sha256": "72297a7b98371ed74e14aeeba8b3c76bdd204e9c302ce3b5705467f81469339f",
+   "bytes": 606360
+  },
+  "e_28.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_28.htm",
+   "sha256": "aa431f2f3a2e5962de37c1a18d1c5fa2a8b876e6a425cddd254ae6ae2409b43f",
+   "bytes": 895098
+  },
+  "e_29.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_29.htm",
+   "sha256": "e711b31f44a798faee3f26f4b108ef58fd78a1aae36b9cbc4179e345baf73b70",
+   "bytes": 1909036
+  },
+  "e_30.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_30.htm",
+   "sha256": "7068b702d566464f0148d12f0b02d099d6d63e09f77d71d89b3009c06ce8dd5a",
+   "bytes": 234054
+  },
+  "e_31.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_31.htm",
+   "sha256": "195eb95c010c2ac2b535df9a287bab31cb8d5b769dbf9d095924248540718d2f",
+   "bytes": 94352
+  },
+  "e_32.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_32.htm",
+   "sha256": "235b26b0fb29f1d31ffffd5d0b7523987d9528a31ed4decb9c103625fed8c433",
+   "bytes": 235480
+  },
+  "e_33.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_33.htm",
+   "sha256": "5325bf4a6a41beb7f11206a6852e1bcd7c0c00ee5795f6b18b10488749b7399a",
+   "bytes": 171110
+  },
+  "e_34.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_34.htm",
+   "sha256": "917cf4cb95ed7627d39eca60fee05db2d0506e202fc9a9aedfbc5288574ee0b1",
+   "bytes": 131433
+  },
+  "e_35.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_35.htm",
+   "sha256": "d1592b508f7f876cf5180038a173089c5b44e102c0795befa3e67e107f3ba0d6",
+   "bytes": 97262
+  },
+  "e_36.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_36.htm",
+   "sha256": "7a8fd65e0268ac3ebb106b231e75be3e1bc6d625e575b0ad5b6b6fbb3db54e51",
+   "bytes": 65898
+  },
+  "e_37.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_37.htm",
+   "sha256": "e65c60eedabd5d26d4cb37d80626a7fad14eb4076f0471e92d33e66db82201ce",
+   "bytes": 135152
+  },
+  "e_38.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_38.htm",
+   "sha256": "f1fd88cf9dcb82c2779e5b39355182ccecfca7f3bf1a8810dbceebf739b3fd0c",
+   "bytes": 570674
+  },
+  "e_39.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_39.htm",
+   "sha256": "1886449d942288b266f90569cc5ba4284be1a6208084597add70ad0b3a4829c6",
+   "bytes": 832866
+  },
+  "e_40.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_40.htm",
+   "sha256": "331face0e5864244f2138c6399bdbb38145010116693d04b223e7453f1c19ec3",
+   "bytes": 403509
+  },
+  "e_41.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_41.htm",
+   "sha256": "79f81a220710ed2b75fe4a8df1967aa175d1fcd57f333f7d1502d8d0025a9aab",
+   "bytes": 727124
+  },
+  "e_42.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_42.htm",
+   "sha256": "4b6cc236d3393895f3d01d2da59328fc24e031cb669f944893db81cdca4ce12a",
+   "bytes": 182972
+  },
+  "e_43.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_43.htm",
+   "sha256": "154929312a8d8372b7708862c28761008f8998d0cf349c4417a6ccfad2cbad4d",
+   "bytes": 124411
+  },
+  "e_44.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_44.htm",
+   "sha256": "52bf4bb0c7730b3e04464990420482fd257c9e8eb9e64715a41face901b7fbc6",
+   "bytes": 1369672
+  },
+  "e_45.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_45.htm",
+   "sha256": "90da6b33dab25e89fc6a01be9483bbac2fcd3eb513792689560541541d312eab",
+   "bytes": 34923
+  },
+  "e_46.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_46.htm",
+   "sha256": "eb74e9a13e0da0fce9dbc2e00a542f8cb22b3c2a2dd4a52f93b1a77ee7e49b54",
+   "bytes": 104721
+  },
+  "e_47.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_47.htm",
+   "sha256": "933d2f02cc559c823005db8b69dc195a347ec6e09b00a3c202d434e5ae17044e",
+   "bytes": 111243
+  },
+  "e_48.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_48.htm",
+   "sha256": "4bcd2a5a84a68b8e62cbc69dd9035ef4488aaca29f9b0e833c6421a11beecbf4",
+   "bytes": 472655
+  },
+  "e_49.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_49.htm",
+   "sha256": "bf67946af564fa9d3c2998f67a9d2d1304d5e1872e13e29d2967391f3e7a7db2",
+   "bytes": 98084
+  },
+  "e_50.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_50.htm",
+   "sha256": "e2beb9b763c375ad7c097af969f0162124053bfdb337c891295c308d4f6e589c",
+   "bytes": 182867
+  },
+  "e_51.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_51.htm",
+   "sha256": "c2d3f39e19845c485a2aca588796206156edf5024a245c14eee0a2ae03c5e597",
+   "bytes": 282884
+  },
+  "e_52.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_52.htm",
+   "sha256": "e5371b70d799581aa3af679264823cad9153f818c8289f7dc451ae0a5a58106d",
+   "bytes": 1652200
+  },
+  "e_53.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_53.htm",
+   "sha256": "a8260bc181db6adfb6460985a7596ff52176632b9e4398a183158e29e05e62b6",
+   "bytes": 120162
+  },
+  "e_54.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_54.htm",
+   "sha256": "33c056aa8b43a6f9bd92f85cd3fb9d8f08495c616cadda5e28de1d797a875605",
+   "bytes": 1044314
+  },
+  "e_55.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_55.htm",
+   "sha256": "2b69cc096ce20019dc9ff0b72be30547f239deac27469659e38da456f438ed3f",
+   "bytes": 1268123
+  },
+  "e_56.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_56.htm",
+   "sha256": "c202c2c2535a13dc77b3a61b982c7d8efd4de243ce48d9eb86edb67d493e6a73",
+   "bytes": 336484
+  },
+  "e_57.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_57.htm",
+   "sha256": "27d09f2ae7e732934ae142389466219943da63d972ebbf46639c3627bfbc3f70",
+   "bytes": 158535
+  },
+  "e_58.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_58.htm",
+   "sha256": "fa3beb046bccae94230a5043de89fca814cfe1be96c406f245970f5ef8de498b",
+   "bytes": 408943
+  },
+  "e_59.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_59.htm",
+   "sha256": "aa35a008c60f15c67a8f6518e669a5e5f1a3f6f8dbbc36f1250d47e98bf6f55d",
+   "bytes": 163945
+  },
+  "e_60.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_60.htm",
+   "sha256": "307790f6099c1072644fdcb1e161fa3bc4aa456ff2bd0a58692b6eff924f92e6",
+   "bytes": 434097
+  },
+  "e_61.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_61.htm",
+   "sha256": "2ed2fa6abf3f96100bab96a28e80be3cfe348d7873be3fd91e8696b6b6464e1b",
+   "bytes": 626713
+  },
+  "e_62.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_62.htm",
+   "sha256": "4b285717afcc49a62b105e4b29602c3f4065061d3b7e25da8d42159ce6a25ef3",
+   "bytes": 903314
+  },
+  "e_63.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_63.htm",
+   "sha256": "11cb1862070eee7f1b8b4d62c664500120c960d7b3ce0a4d2b54a3c58cee7f16",
+   "bytes": 347829
+  },
+  "e_64.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_64.htm",
+   "sha256": "77bed46093877b27923d80eb50ebaaa76c8bf6b3568b4372c8251e8c884a1763",
+   "bytes": 465644
+  },
+  "e_65.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_65.htm",
+   "sha256": "d780fb4be8772f4aad46bcb580a673364eeefe029661cd82f27c07b29c989365",
+   "bytes": 68239
+  },
+  "e_66.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_66.htm",
+   "sha256": "ed0bb435b4eb401218c792c52a2346ab6aceebeee742fe3b2928d602349a5a6e",
+   "bytes": 32023
+  },
+  "e_67.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_67.htm",
+   "sha256": "838aac9e211f061b0c0d13762c2613c9b4818b978254eaccf38dfa3d5d6f7455",
+   "bytes": 40227
+  },
+  "e_68.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_68.htm",
+   "sha256": "78dc327218ac299c4590ea3a15cf05178b6bb9144ba667dd4fd6f728c8f1746c",
+   "bytes": 249848
+  },
+  "e_69.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_69.htm",
+   "sha256": "5ef2a233b3a0109677a539ca73fb4e6fefc0cff6caaa86fa8d41518055f19935",
+   "bytes": 140150
+  },
+  "e_70.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_70.htm",
+   "sha256": "b0842540aa0f4edb7153d26292657b70db5b23c34e75806792c0e1a2f7fa3223",
+   "bytes": 319678
+  },
+  "e_71.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_71.htm",
+   "sha256": "85940fe29445096862a7163001fc2e03cd01646140c30c526e2e5cecd56cdc1e",
+   "bytes": 352323
+  },
+  "e_72.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_72.htm",
+   "sha256": "caf5978996b9df3332d954900f1bca8d4d4abccf326c1f4d6259de92c38fa04e",
+   "bytes": 1450593
+  },
+  "e_74.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_74.htm",
+   "sha256": "79f6db4f29b666384bcee860bf6943a36f3b26ecccdf1eb53ca5016ddacad6cd",
+   "bytes": 303262
+  },
+  "e_75.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_75.htm",
+   "sha256": "919182bde5a83161a9a52633417d93d816e4c0ab89d155410935d59a8a936854",
+   "bytes": 109742
+  },
+  "e_76.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_76.htm",
+   "sha256": "fb570f6a1d98ef476ad73d9b3eaf7e1caf4dc99e55d97d0975fb67f342c889df",
+   "bytes": 198744
+  },
+  "e_78.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_78.htm",
+   "sha256": "9b3a6566b2a568734cfae5304488a67c43bb9329e1008d87a389c957e10efd5f",
+   "bytes": 93320
+  },
+  "e_79.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_79.htm",
+   "sha256": "648d62148e2cc56a9ef4b5be0a4fdad12a24df5daed5c7d814a596393ddfe560",
+   "bytes": 78826
+  },
+  "e_80.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_80.htm",
+   "sha256": "c192093e1ffec877f61fe8c8c4389f40846d16209fc9b20f01900a7769815c07",
+   "bytes": 39665
+  },
+  "e_81.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_81.htm",
+   "sha256": "211e60a30ca8b41c91b22ce3d91c12e3e0da95831f11e339c349d6abd72fda4a",
+   "bytes": 281575
+  },
+  "e_82.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_82.htm",
+   "sha256": "f931abd9ccaa539de7ea83aaf0fcd7bc018bfa4a9bd0482153514564a21c6aee",
+   "bytes": 255321
+  },
+  "e_83.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_83.htm",
+   "sha256": "acf72efb1e18112822ede97578108a97ab2d40ce68f12f632eb0215c54278da3",
+   "bytes": 140199
+  },
+  "e_84.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_84.htm",
+   "sha256": "a5e9fea546941b4a2031efcb3e7b91b6901e5d2a4113e3446fa5729618fce89c",
+   "bytes": 2251825
+  },
+  "e_86.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_86.htm",
+   "sha256": "05dba741e7411b99532e71b4296628a1a0be0f4f7e71ab74a4ff2ed94af557ca",
+   "bytes": 100312
+  },
+  "e_87.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_87.htm",
+   "sha256": "4750fccafaa73169c5d337314800a28274df68cc31d29ec1660f00ab416ce8cb",
+   "bytes": 413895
+  },
+  "e_88.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_88.htm",
+   "sha256": "9ee8d8644548fc0c017b5340810e7b9a84aaf9432587c63ead6d675207289cbb",
+   "bytes": 107037
+  },
+  "e_89.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_89.htm",
+   "sha256": "5b5ca2a3ac15989ade4c68190850701a1c8e213abc6f274e0e78091e951bccf9",
+   "bytes": 107426
+  },
+  "e_90.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_90.htm",
+   "sha256": "93fa71d41b062b77e9094ea98ce85da43632905b6727876a8956a4bdc5c9d8d3",
+   "bytes": 663516
+  },
+  "e_91.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_91.htm",
+   "sha256": "0b8e7d061ffc07bf5a27ca1e31193277e15f3cad1d40d68c820a8d320433e70a",
+   "bytes": 215225
+  },
+  "e_92.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_92.htm",
+   "sha256": "84ee1853ae16cec65bf833ae6951e11c3295a311d1da3ca3e1a40e4f19f268b8",
+   "bytes": 91942
+  },
+  "e_93.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_93.htm",
+   "sha256": "1aca3dc1a156e7b37d6d24167f602bfa1306bd72fc854a8f81dc77e99069b239",
+   "bytes": 94564
+  },
+  "e_94.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_94.htm",
+   "sha256": "5e0209aa40f7d6bce00ccf93acaaaa7a94ec00b3db17b36f7d69913a2e83b2bd",
+   "bytes": 295518
+  },
+  "e_95.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_95.htm",
+   "sha256": "43d30987763dad0108b227f30a1e2b79afe4067c09712c7242d0db68113d5ce9",
+   "bytes": 157756
+  },
+  "e_96.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_96.htm",
+   "sha256": "fbd553be9d0dd892baf2a12dd8a0408ad9e514049fd90f05ca840bfffe1983da",
+   "bytes": 280527
+  },
+  "e_97.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/data/e_97.htm",
+   "sha256": "7fdc87d3c276b86ef99224d9bf04d2eed268e5c85f427b7b9b6e6001ef110878",
+   "bytes": 81334
+  },
+  "index_en.htm": {
+   "url": "https://www.customs.go.jp/english/tariff/2026_12_03/index.htm",
+   "sha256": "444436226cdcc2ff8939fa13b168a2c9acad5748ce964f82eae52d0d9a7c3a13",
+   "bytes": 38139
+  },
+  "index_ja.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/index.htm",
+   "sha256": "e6d837a096e8256a67fac25a3f8b7b7b2eb416857eaa36591a3f6630bc6c4a67",
+   "bytes": 50923
+  },
+  "j_01.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_01.htm",
+   "sha256": "5c2776809342b4f8809ecfb9ebb341c93bb7df1a22220d37662df28c9da3c13a",
+   "bytes": 210933
+  },
+  "j_02.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_02.htm",
+   "sha256": "00b2a3d1c84096ffbd34df2c4bbb60606cca6afa73ab3ac2dd37577e1b773b5c",
+   "bytes": 508738
+  },
+  "j_03.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_03.htm",
+   "sha256": "c5afd037ff65f6d5ccc26db21afb545f8f56a3fb1cc5aa9da2c0457e1f64f656",
+   "bytes": 1705359
+  },
+  "j_04.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_04.htm",
+   "sha256": "ca36c2c4b3cc12eaeaf12ee94e3992610fbd06e912157a5a3f2e417b5bf7c093",
+   "bytes": 903219
+  },
+  "j_05.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_05.htm",
+   "sha256": "9754c3a6de4cbb18dc3d1fe1da9d3f118a7daa9ca926164ee0a2ba3000f361b9",
+   "bytes": 149144
+  },
+  "j_06.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_06.htm",
+   "sha256": "83417a92a3132921f5368e07e798fe96a371fe725350faa4905f4ae8533b52a6",
+   "bytes": 77534
+  },
+  "j_07.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_07.htm",
+   "sha256": "7647ad35d4738b318b3b838987b64bb29c61140c2103e42f703223f89f4604d2",
+   "bytes": 567899
+  },
+  "j_08.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_08.htm",
+   "sha256": "339da8f38185965bc543963270e2a2d470d59e7f639a890c9beae4a41ec5ee30",
+   "bytes": 456999
+  },
+  "j_09.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_09.htm",
+   "sha256": "705f931c95b85fbd0cbce50c7b4044a3277346a557bf4b53ca34efc1cf31922d",
+   "bytes": 366217
+  },
+  "j_10.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_10.htm",
+   "sha256": "123cbdf22086cf7283ece6ffaa611b4b6c235406c5551b2c3b80bd71602abc2c",
+   "bytes": 281584
+  },
+  "j_11.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_11.htm",
+   "sha256": "eb7c14f2fd3d5004d1f31fe67ebaff09e3223e015fec857dbfb673fad9790b0c",
+   "bytes": 442282
+  },
+  "j_12.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_12.htm",
+   "sha256": "d209e229771074f08f0851d4da686a0c5b145d3b37acc70f6b321843932c8dee",
+   "bytes": 357344
+  },
+  "j_13.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_13.htm",
+   "sha256": "9b8e9748b69d2824d53871ebeef6b09b6f4252bd1f397b9c50ca682ed29c2635",
+   "bytes": 96368
+  },
+  "j_14.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_14.htm",
+   "sha256": "1193b3c7338ad7b05d8190975f2af33dfb3909a026fed6b7f13ac13fdab706bc",
+   "bytes": 66823
+  },
+  "j_15.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_15.htm",
+   "sha256": "bc6a048165bb141518beee6bbec60ff8d79c65942eb590456d191a94ab6d3906",
+   "bytes": 413405
+  },
+  "j_16.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_16.htm",
+   "sha256": "397315be8dd3f5930b711601027598ea8c027216ff2ce05a90ee565f00b006c2",
+   "bytes": 614523
+  },
+  "j_17.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_17.htm",
+   "sha256": "6cf32e4d6f664fc213ba2f52e5765d5616a05d3abe79de859e56cca15e5e8ad3",
+   "bytes": 216119
+  },
+  "j_18.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_18.htm",
+   "sha256": "299401a358e8891450322879ad60d53bfd64a1ee78e4df958f004e805beb2163",
+   "bytes": 191951
+  },
+  "j_19.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_19.htm",
+   "sha256": "3e5868404ca89c8916212d87655fc190357b43f59ef71d2840fac492fa0c3533",
+   "bytes": 602944
+  },
+  "j_20.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_20.htm",
+   "sha256": "51f769ec4658107ce935799ee2829149c75cc89b09120c0c7ed799608eb72e1e",
+   "bytes": 1260406
+  },
+  "j_21.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_21.htm",
+   "sha256": "4ccf0695f379771996c72a9b1ffaa9fcba13ae5f4641dd003214773cbeae83be",
+   "bytes": 485313
+  },
+  "j_22.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_22.htm",
+   "sha256": "cce0cda0d77f9d2fb82e70e0757d05900f18943a405ac6e26dff14a451be0bda",
+   "bytes": 249304
+  },
+  "j_23.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_23.htm",
+   "sha256": "2ad65f17a22e9ddffe204621558377434ffc1c8384ff2ce5af829ea25ef37cee",
+   "bytes": 178156
+  },
+  "j_24.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_24.htm",
+   "sha256": "cbc08a185271ab0d224e52d9e0682dfdf276257946687458ef87a1f87451afb5",
+   "bytes": 91579
+  },
+  "j_25.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_25.htm",
+   "sha256": "80e618bb088b5f4f5fd00ec3da0dce98aad29440fe82820768f13a68658c8bc9",
+   "bytes": 290480
+  },
+  "j_26.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_26.htm",
+   "sha256": "bef1781e9d3c86712b633d01a099b0af603b9c872a81e3be7cdbe05d0dc33328",
+   "bytes": 182019
+  },
+  "j_27.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_27.htm",
+   "sha256": "f0d17943ddb245ed416b0e0948d40d321b9de3f06f1c6cc34495cda684f8cb76",
+   "bytes": 597254
+  },
+  "j_28.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_28.htm",
+   "sha256": "c589de73cbe1723401a5fdd23fe51145646d40daa7a65f52fa931ed657f44f91",
+   "bytes": 884873
+  },
+  "j_29.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_29.htm",
+   "sha256": "67e3e2f53165b4dd279e21a9e23b3bded13146b47519d9d7c083719c99d59788",
+   "bytes": 1890584
+  },
+  "j_30.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_30.htm",
+   "sha256": "c499a7a1ec8a64b24f482469fb13a503d99ea70f6ecc3c81f78d877fab25519e",
+   "bytes": 231105
+  },
+  "j_31.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_31.htm",
+   "sha256": "d279364ae52bc9a98c6ef9b66a5fbc60cfc73c492808e17e92525589d6da50bd",
+   "bytes": 93470
+  },
+  "j_32.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_32.htm",
+   "sha256": "7509f92256828d295d39f80d74a311b64ef4a64ded8612c30acc76e3637a4293",
+   "bytes": 232547
+  },
+  "j_33.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_33.htm",
+   "sha256": "6bc23db562c38ed3f531626ed606b9ba4a4c065e160ec94567a269576d2a6e5c",
+   "bytes": 169266
+  },
+  "j_34.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_34.htm",
+   "sha256": "9830a32339e6522419ad85de2b21413fabac58b3891e84f479c7cf883111aa84",
+   "bytes": 129638
+  },
+  "j_35.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_35.htm",
+   "sha256": "c1cebb0db80b1b6975a4d1689a545f7eb9bf1bfafc978baf0d9c1e11ada3a8bd",
+   "bytes": 96324
+  },
+  "j_36.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_36.htm",
+   "sha256": "732f23a28ea5a90621f4fd27ed01dcd101fa884e454dadc509e8a1987b30a0c6",
+   "bytes": 65217
+  },
+  "j_37.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_37.htm",
+   "sha256": "76edc1fa894f2b88bac37b0edabea4201fdd8f560b93ecca48faf430775df212",
+   "bytes": 134217
+  },
+  "j_38.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_38.htm",
+   "sha256": "1b17bc37acb544bff0e386cab801e57fa25ef487de14bb23c081b1d7b187e8ed",
+   "bytes": 563800
+  },
+  "j_39.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_39.htm",
+   "sha256": "50d39cd121ab2aab4ad46ed90e4901c620b087d63504514e987835c3c1492e42",
+   "bytes": 824273
+  },
+  "j_40.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_40.htm",
+   "sha256": "1a827072a1dfbce88378647ac4d856df12379b5970e6273f2e5d01349ac8a004",
+   "bytes": 399437
+  },
+  "j_41.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_41.htm",
+   "sha256": "dd8f1ca58aeb6d3ef4538182c9f38898ee76452144c26b6b58b31cbc87c3cfde",
+   "bytes": 719544
+  },
+  "j_42.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_42.htm",
+   "sha256": "a0853f73c52120029d8de90844a7ae9383888ab28e16a5bc3496d0d3e71a4baa",
+   "bytes": 180042
+  },
+  "j_43.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_43.htm",
+   "sha256": "1493d65c6816843921f17be89ab76c78ecc898cc90ff22c4c4b4653da5f5cc7b",
+   "bytes": 123322
+  },
+  "j_44.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_44.htm",
+   "sha256": "9147bd0ad10b06d7fd7f92c297c1efea5017af88007ec7428e2d61b75a7e7ab6",
+   "bytes": 1355604
+  },
+  "j_45.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_45.htm",
+   "sha256": "5c18bc14c07916c1f9b88edd4ac135b6ca1e0350abc8f1052e02e7f3fa7d75e8",
+   "bytes": 34837
+  },
+  "j_46.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_46.htm",
+   "sha256": "d0b7e4c961fd5c8eeb93cc9844c376720dc99f71accea76444b1b971b47db660",
+   "bytes": 103621
+  },
+  "j_47.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_47.htm",
+   "sha256": "a14f9cd57e67e12549055da47dee3afb9fd71f6b1b39b1066a7185d5c57bc520",
+   "bytes": 110163
+  },
+  "j_48.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_48.htm",
+   "sha256": "e918b72a78579f537e92f5f0d5b47da7dd5a205e2ba25ce502384d186f289e02",
+   "bytes": 467423
+  },
+  "j_49.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_49.htm",
+   "sha256": "710f8ee9c543c27ddc229ba1fda62f518454fa63e3fe19274decc1090e98ada9",
+   "bytes": 97222
+  },
+  "j_50.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_50.htm",
+   "sha256": "11229f8f5a853a9083e2b96be82e56026db6a6bed0f6799d72ef5649610cbb36",
+   "bytes": 180931
+  },
+  "j_51.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_51.htm",
+   "sha256": "840b45732da6bb281272e7cf179220cab342aac4c3e164e6dbc08038774ca855",
+   "bytes": 280031
+  },
+  "j_52.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_52.htm",
+   "sha256": "4c97a8bb52324ce06b5ae987adbeacfc0bfb7d9eb874e109026747eb7665be07",
+   "bytes": 1630345
+  },
+  "j_53.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_53.htm",
+   "sha256": "8dd1dd839ac5505115d130a2abfabb20cae9d952602dfb388c3f637139e8432a",
+   "bytes": 119050
+  },
+  "j_54.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_54.htm",
+   "sha256": "2b1b87db56ed9e7ac10d8ff0c9be110f0d32ad5cf493ef6e7b164f38ed278ac7",
+   "bytes": 1030058
+  },
+  "j_55.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_55.htm",
+   "sha256": "7141371b389aa48ae1bea40be99f0ea7aa85b317e45a0f58bf9727abaa83b03e",
+   "bytes": 1250562
+  },
+  "j_56.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_56.htm",
+   "sha256": "0ce4408042aa841ff56d413e8600c2b53f644c5696f4af68370327ce26bf4de9",
+   "bytes": 333611
+  },
+  "j_57.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_57.htm",
+   "sha256": "de944173c0eed5d324d53fd8194d763530f46f284227b8927f74e47f06e25779",
+   "bytes": 157333
+  },
+  "j_58.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_58.htm",
+   "sha256": "4dc10ffbc5ea7240404509643e99aa8b0a00700e9e1daaaef508ba96fcf0e7de",
+   "bytes": 404222
+  },
+  "j_59.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_59.htm",
+   "sha256": "0ac768a471ef099306c55c8aea7b701805b14a55105cb9937068762ccc18c732",
+   "bytes": 162658
+  },
+  "j_60.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_60.htm",
+   "sha256": "3680b31e157924ba85545bd4362716c80437f89a5071e135eac04ea1b6f4fa4c",
+   "bytes": 430031
+  },
+  "j_61.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_61.htm",
+   "sha256": "69adda90427ef0e7de2388c2b5f9631f8bed376b965f2be8a760b2056de65c62",
+   "bytes": 621462
+  },
+  "j_62.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_62.htm",
+   "sha256": "e6dd42de7599d8899011168140dc22eb1d934630e3e76cea7e4f987e0d7d974e",
+   "bytes": 893401
+  },
+  "j_63.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_63.htm",
+   "sha256": "ea89bf382175e2d07202b494d758ce49d7a98906e28e599ee8cd0028f055e4ec",
+   "bytes": 345017
+  },
+  "j_64.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_64.htm",
+   "sha256": "78325f86ad2c983345d9804359221259ec9fbc32ecdee04901c5e1b596f2a0f0",
+   "bytes": 459856
+  },
+  "j_65.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_65.htm",
+   "sha256": "9f643ee32242f06d5656c2c68919bce9c6cf43458c6c7041884918421bf44e34",
+   "bytes": 67880
+  },
+  "j_66.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_66.htm",
+   "sha256": "cf409c83d9091d2f52fa99bcae5cd9bde07813c2555ceafc47e723d38c1db201",
+   "bytes": 31782
+  },
+  "j_67.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_67.htm",
+   "sha256": "8638e26281a891fcd40004924a7e261398bb686347e391f89c17a0355f9a8d92",
+   "bytes": 39851
+  },
+  "j_68.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_68.htm",
+   "sha256": "8f8eab47c673b35122479751dcdb71234d98ecc6677c34073cadb4c918f4451d",
+   "bytes": 247340
+  },
+  "j_69.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_69.htm",
+   "sha256": "577283708bfa05370be1712e8b2a2a90372fcdf0010d677037db03d2b5dd331c",
+   "bytes": 138325
+  },
+  "j_70.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_70.htm",
+   "sha256": "d1929812e6faa08aca38acdf1ca88374ef324e8636dee525ff774d6821b5b0ef",
+   "bytes": 316254
+  },
+  "j_71.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_71.htm",
+   "sha256": "1c392887ac68f5b2b105672021ab23f3d2d290902d7619236c3f04d5a1afcc3b",
+   "bytes": 348493
+  },
+  "j_72.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_72.htm",
+   "sha256": "a3790d9a0de12d9be002b0bea8c0d2a6c59fb79902f0095f160821d9f3090d05",
+   "bytes": 1433387
+  },
+  "j_74.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_74.htm",
+   "sha256": "b47807309e4cc597a0eedc46cf32d27d991b757f2894471dbed30f63ecff518a",
+   "bytes": 299035
+  },
+  "j_75.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_75.htm",
+   "sha256": "6080d7fe167900e275e5bb57d61efeccf4af621846c69b747dc72f5b991edcd0",
+   "bytes": 108756
+  },
+  "j_76.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_76.htm",
+   "sha256": "7034fa4ce93652e56852e123692ac2150eca7afe8a0eb9df0782085410ec26e9",
+   "bytes": 196971
+  },
+  "j_78.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_78.htm",
+   "sha256": "7d83b288096c9d412102cc541c144f64643295062218492ff81d85c2860794eb",
+   "bytes": 92203
+  },
+  "j_79.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_79.htm",
+   "sha256": "d4416d2a60a0a9736cf8a54b1dbaf790eed354a09085c0f56029eaa838ee4959",
+   "bytes": 77863
+  },
+  "j_80.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_80.htm",
+   "sha256": "417b4d671581afc2e8f540aa80c156c02bde79ee787cc1f5538c4736a6545545",
+   "bytes": 39518
+  },
+  "j_81.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_81.htm",
+   "sha256": "43f40d00baa2ab1fde5984e697997653cfd304572468e0584a5673be802f9d84",
+   "bytes": 278121
+  },
+  "j_82.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_82.htm",
+   "sha256": "9e5b31c7f5635b56fbf1ef3699acd9738787a51d27415a133a468e9d5dcb08f2",
+   "bytes": 252698
+  },
+  "j_83.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_83.htm",
+   "sha256": "5a38352d0fe888a83ec19c9b8f87214145533c5b9cdc65ec510143dba868bf6d",
+   "bytes": 138507
+  },
+  "j_84.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_84.htm",
+   "sha256": "61c14ba7d1c227cdd4379446277fda040e2511552f5fcfb1abfb6ffd0f976d99",
+   "bytes": 2220710
+  },
+  "j_86.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_86.htm",
+   "sha256": "25ffc165be892ff682b76336ef4142f6e185388871580cce2678fca111d45036",
+   "bytes": 99145
+  },
+  "j_87.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_87.htm",
+   "sha256": "6fb2719ebeec0aa325d421b8ea49092571fffa49565d029fe06521ca8b19a78c",
+   "bytes": 409324
+  },
+  "j_88.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_88.htm",
+   "sha256": "b8f0013220f4607c46842bd75192192197531be9d29df839a8fb6903a60d188a",
+   "bytes": 105839
+  },
+  "j_89.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_89.htm",
+   "sha256": "3fa821145e142dc8fd6c87f340e92cac03127eb1d545869b981a7cb794edeb46",
+   "bytes": 106230
+  },
+  "j_90.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_90.htm",
+   "sha256": "ee670d4c72064c0a77a7cb92203a5ccced2a98ee4d3631dcc0f8f4caa28e9002",
+   "bytes": 653266
+  },
+  "j_91.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_91.htm",
+   "sha256": "80d8eda78886976b417ba807641a47fd2bb2f60b17128aa654ff78d11f6eb246",
+   "bytes": 213059
+  },
+  "j_92.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_92.htm",
+   "sha256": "f27264c6263d9f7a262a34a9b1ee65df804e011b63235b677a15eda9dad0461f",
+   "bytes": 90796
+  },
+  "j_93.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_93.htm",
+   "sha256": "80b5a4174fb2ee68aaf92cd57b69a5e4c08f94b646abf6be1e8493bae0108f1e",
+   "bytes": 93569
+  },
+  "j_94.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_94.htm",
+   "sha256": "f911f46a2496c265cd264592d786e665c994c8f62251ac081f9aa1452ffcb5b4",
+   "bytes": 292469
+  },
+  "j_95.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_95.htm",
+   "sha256": "ba9c9f7e4444dcd39873c4a908156bbc4309beb46a6f6dd31cb7fe3a5dbcaeee",
+   "bytes": 156028
+  },
+  "j_96.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_96.htm",
+   "sha256": "3c732859c4dc544f305aa2ce501db394a551fd1b4e6db58494cc05d1a1263c6e",
+   "bytes": 277327
+  },
+  "j_97.htm": {
+   "url": "https://www.customs.go.jp/tariff/2026_12_03/data/j_97.htm",
+   "sha256": "4e799e5c85705e0bfbb60210c0cdc1f79029cdaeb2cbc0fe0e9c727f4380f1e0",
+   "bytes": 80464
+  }
+ }
+}

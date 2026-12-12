@@ -8,8 +8,8 @@
  {
   "check": "selftest: all probes ok/warn",
   "ok": true,
-  "detail": "neo4j=ok; vector=ok; reader_a=ok; reader_b=ok; picker=ok",
-  "ms": 3488
+  "detail": "neo4j=ok; vector=warn; reader_a=ok; reader_b=ok; picker=ok",
+  "ms": 12680
  },
  {
   "check": "page /",
@@ -75,31 +75,31 @@
   "check": "upload g01 → 201, 4 green, cif",
   "ok": true,
   "detail": "HTTP 201",
-  "ms": 139
+  "ms": 50
  },
  {
   "check": "upload without importer code → 422 importer_needed",
   "ok": true,
   "detail": "HTTP 422",
-  "ms": 39
+  "ms": 42
  },
  {
   "check": "same photo + importer_id=kirari → 201",
   "ok": true,
   "detail": "HTTP 201",
-  "ms": 43
+  "ms": 46
  },
  {
   "check": "HEIC phone photo → 201",
   "ok": true,
   "detail": "HTTP 201",
-  "ms": 75
+  "ms": 68
  },
  {
   "check": "EXIF-rotated JPEG → 201 all green",
   "ok": true,
   "detail": "HTTP 201",
-  "ms": 31
+  "ms": 29
  },
  {
   "check": "PDF / non-image → 400 bad_image",
@@ -117,12 +117,12 @@
   "check": "sample kirari-1207 → 4 green + 1 question",
   "ok": true,
   "detail": "HTTP 201 ['green', 'green', 'green', 'green', 'amber']",
-  "ms": 4708
+  "ms": 11520
  },
  {
   "check": "live trace has reader events",
   "ok": true,
-  "detail": "24 events",
+  "detail": "22 events",
   "ms": null
  },
  {
@@ -188,8 +188,8 @@
  {
   "check": "HS search (live embedding) finds 7318.15",
   "ok": true,
-  "detail": "731815, 731816, 731819, 731829, 731811",
-  "ms": 1600
+  "detail": "731811, 731600, 731700, 731812, 731813",
+  "ms": 9005
  },
  {
   "check": "graph shows the learned edge",

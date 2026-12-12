@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T14:56:47+09:00",
+ "generated_at": "2026-12-12T15:09:19+09:00",
  "mode": "live",
  "readers": [
   "Qwen/Qwen3.8-27B",
@@ -145,11 +145,11 @@
    "model": "Qwen/Qwen3.8-27B",
    "role_en": "Reader A: transcribes the invoice photo",
    "role_ja": "読み取りA: インボイス写真を書き起こす",
-   "why_en": "A vision-language model that reads printed and handwritten Latin, Chinese and Japanese text, and the faster of the two readers. It is from a different model family than Reader B, so the two make different mistakes.",
-   "why_ja": "印刷・手書きの英字・中国語・日本語を読める視覚言語モデルで、2つの読み取りのうち速い方。読み取りBとは別系統のモデルなので、間違え方が重ならない。",
+   "why_en": "A vision-language model that reads printed and handwritten Latin, Chinese and Japanese text. It is from a different model family than Reader B, so the two make different mistakes.",
+   "why_ja": "印刷・手書きの英字・中国語・日本語を読める視覚言語モデル。読み取りBとは別系統のモデルなので、間違え方が重ならない。",
    "measured": {
-    "numbers_correct": 0.936,
-    "median_read_s": 3.3
+    "numbers_correct": 0.972,
+    "median_read_s": 3.1
    }
   },
   {
@@ -160,12 +160,15 @@
    "why_en": "A second vision model from another vendor (NVIDIA), which never sees Reader A's answer. Jizen only turns a line green when both readers give the same words and numbers, so a misreading by one model becomes a question instead of a silent error.",
    "why_ja": "別のベンダー (NVIDIA) の視覚モデルで、読み取りAの答えを見ない。両方が同じ品名と数字を返した行だけを緑にするので、片方の読み間違いは黙って通らず質問になる。",
    "measured": {
-    "numbers_correct": 0.893,
+    "numbers_correct": 0.976,
     "median_read_s": 2.6,
-    "lines_read_by_both": 326,
-    "disagreements": 58,
-    "disagreements_that_were_real_misreads": 58,
-    "lines_where_both_agreed_on_wrong_numbers": 3
+    "lines_read_by_both": 290,
+    "disagreements": 24,
+    "disagreements_that_were_real_misreads": 24,
+    "lines_where_both_agreed_on_wrong_numbers": 3,
+    "of_which_stopped_by_another_check": 3,
+    "scope_en": "modern invoices and receipts (19th-century bills excluded)",
+    "scope_ja": "現代のインボイス・レシート (19世紀の請求書は除く)"
    }
   },
   {

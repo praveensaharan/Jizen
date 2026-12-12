@@ -485,3 +485,58 @@ h3.section .sub { font-weight: 400; font-size: 12.5px; color: var(--muted); }
   .top-actions select, .country select { max-width: 104px !important; }
   #upload-importer { max-width: 104px; }
 }
+
+/* ---------- easier to operate (2026-12-12 15:20): a clear entry point, slim confirmed lines, calmer header ---------- */
+.new-check { display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); margin: 10px 12px 2px; padding: 10px 12px; border: 0; border-radius: 10px;
+  background: var(--navy); color: var(--on-navy); cursor: pointer; text-align: left; box-shadow: var(--shadow-1); transition: transform .18s var(--ease), box-shadow .2s var(--ease); }
+.new-check:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.new-check svg.lucide { width: 22px; height: 22px; flex: none; }
+.new-check b, .new-check > span > span.t { font-weight: 700; font-size: 15px; }
+.new-check small { display: block; font-size: 11.5px; color: var(--on-navy-soft); font-weight: 500; }
+.imp-pick { display: block; margin: 8px 12px 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.imp-pick select { display: block; width: 100%; margin-top: 3px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rule-strong); background: var(--card); font-size: 13px; color: var(--ink); }
+.start { text-align: left; max-width: 880px; margin: 18px auto 0; }
+.start h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 20px; color: var(--ink); }
+.start h3 svg.lucide { color: var(--sel); }
+.start-lead { margin: 0 0 14px; font-size: 14.5px; color: var(--muted); }
+.sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sample-tile { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule);
+  background: var(--card); cursor: pointer; text-align: left; color: var(--ink); transition: transform .18s var(--ease), box-shadow .22s var(--ease), border-color .18s; }
+.sample-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); border-color: var(--sel); }
+.sample-tile img { width: 52px; height: 68px; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--rule); background: #fff; }
+.sample-tile b { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.sample-tile .sn { font: 700 11px var(--mono); font-style: normal; background: var(--navy); color: var(--on-navy); border-radius: 50%; width: 20px; height: 20px; display: inline-grid; place-items: center; flex: none; }
+.sample-tile small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.sample-tile .go { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--sel); white-space: nowrap; }
+.start-other { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.start-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--rule-strong); background: var(--paper); cursor: pointer; color: var(--ink); text-decoration: none; }
+.start-card:hover { border-color: var(--sel); border-style: solid; }
+.start-card svg.lucide { width: 22px; height: 22px; color: var(--sel); flex: none; }
+.start-card b { display: block; font-size: 14px; }
+.start-card small { display: block; font-size: 12px; color: var(--muted); }
+.overlay-card .start { margin-top: 0; }
+.placeholder .start { margin-top: 26px; }
+.placeholder { padding: 40px 32px; overflow-y: auto; height: 100%; }
+/* lines Jizen already confirmed: one slim row each */
+.ok-head { display: flex; align-items: center; gap: 8px; margin: 18px 0 8px; font-size: 13.5px; font-weight: 600; color: var(--ok); }
+.ok-head svg.lucide { width: 16px; height: 16px; }
+.line-card.compact { display: grid; grid-template-columns: auto minmax(0, 1.6fr) minmax(0, 1.2fr) auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px 14px; margin-bottom: 6px; box-shadow: none; }
+.line-card.compact .chip { flex-direction: row; gap: 4px; padding: 3px 9px; min-width: 0; font-size: 12.5px; }
+.line-card.compact .chip svg.lucide { width: 14px; height: 14px; margin: 0; }
+.ok-desc { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; }
+.ok-nums { font: 13px var(--mono); color: var(--muted); }
+.ok-yen { font: 700 14px var(--mono); }
+.ok-code { font: 700 15px var(--mono); }
+.ok-code small { display: block; font: 500 11.5px "Noto Sans JP", system-ui, sans-serif; color: var(--ok); }
+.line-card.needs { border-width: 1px 1px 1px 5px; }
+@media (max-width: 1100px) { .line-card.compact { grid-template-columns: auto minmax(0, 1fr) auto; } .ok-nums, .ok-code small { display: none; } }
+@media (max-width: 760px) { .sample-grid, .start-other { grid-template-columns: minmax(0, 1fr); } .line-card.compact { grid-template-columns: auto minmax(0, 1fr); } .ok-yen { display: none; } }
+.imp-pick select { max-width: none !important; }
+.ok-desc .rowno { margin-right: 6px; font: 500 11.5px var(--mono); color: var(--muted); }
+.inbox .qr { margin-top: 8px; }
+/* the inline "Start a check" panel sits inside .placeholder: undo the placeholder's big centred icon and large text for it */
+.placeholder .start svg.lucide { margin: 0; stroke-width: 2; }
+.placeholder .start h3 svg.lucide { width: 20px; height: 20px; color: var(--sel); }
+.placeholder .start .start-card svg.lucide { width: 22px; height: 22px; color: var(--sel); }
+.placeholder .start .sample-tile .go svg.lucide { width: 14px; height: 14px; color: var(--sel); }
+.placeholder .start p.start-lead { font-size: 14.5px; margin: 0 0 14px; }

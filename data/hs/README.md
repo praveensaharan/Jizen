@@ -27,3 +27,17 @@ Rebuild the CSVs with `python3 -I scripts/build_hs.py data/hs/raw data/hs 73 85`
 ## Caveats
 - A WTO rate in brackets, e.g. `(無税)` or `(4.8%)`, is understood to mean the general or temporary rate is the same or lower and applies instead. **Verify** this before writing the duty rule.
 - The notes PDFs are the HS2022 edition the index links to. The schedule itself is the 2026-12-03 edition.
+
+## All chapters, by edition (added 2026-12-12)
+Every chapter of an edition now lives in its own folder, so editions can be compared.
+
+| Step | Command | Output |
+|---|---|---|
+| Download (polite: one page at a time, 1.5 s apart; resumable) | `python3 -I scripts/tariff_fetch.py 2026_12_03` | `raw/2026_12_03/{j,e}_NN.htm`, `index_*.htm`, `chapters.txt`, `fetch_log.json` (url, sha256) |
+| Clean | `python3 -I scripts/tariff_build.py 2026_12_03` | `2026_12_03/tariff_rows.csv`, `codes.csv`, `manifest.json` (counts, checks, failures) |
+| Compare editions | `python3 -I scripts/tariff_diff.py 2026_12_03/codes.csv <new>/codes.csv --approvals approvals.csv --out diff.json` | split / renumbered / removed / added / changed codes, and the saved approvals to re-check, each with a question and options |
+
+`codes.csv` has one row per 9-digit code. Extra columns: `units` (unit I and II joined; many codes only use II, e.g. `KG`),
+`variants` and `rate_variants`: a few codes are printed on two rows whose duty depends on the season (bananas, oranges, grapes);
+they are merged into one code, each differing rate is shown with its period, e.g. `40% [1st April to 30th September] | 50% [1st October to 31st March]`,
+and `rate_variants` keeps every row as JSON. The top-level `codes.csv` / `tariff_rows.csv` (chapters 73 and 85 only) are the earlier build and are kept for reference.

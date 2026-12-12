@@ -431,3 +431,44 @@
 .tr-why p { margin: 6px 0 0; color: var(--color-ink-2); line-height: 1.55; }
 @media (max-width: 60rem) { .tr-grid { grid-template-columns: 1fr 1fr; } .tr-both { grid-column: 1 / -1; } .tr-why { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 40rem) { .tr-why { grid-template-columns: minmax(0, 1fr); } }
+.tr-scope { display: flex; align-items: center; gap: 6px; margin: var(--space-sm) 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+.tr-scope svg { width: 14px; height: 14px; }
+
+/* at a glance: Jizen against the three closest tools */
+.glance { margin-bottom: var(--space-2xl); }
+.glance .mk-sub { margin-top: 0; }
+.glance-t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-md); }
+.glance-t th, .glance-t td { padding: 14px 16px; border-bottom: 1px solid var(--color-rule); text-align: center; }
+.glance-t thead th { font-size: var(--text-sm); font-weight: 700; color: var(--color-ink-2); background: var(--color-card); }
+.glance-t tbody th { text-align: left; font-weight: 700; min-width: 220px; }
+.glance-t .gl-us { background: color-mix(in oklab, var(--color-accent-soft) 60%, var(--color-card)); }
+.glance-t thead .gl-us { color: var(--color-accent); font-size: var(--text-md); }
+.gm { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 700; white-space: nowrap; }
+.gm svg { width: 18px; height: 18px; flex: none; }
+.gm-2 { background: var(--color-pass-t); color: var(--color-graph); }
+.gm-1 { background: var(--color-warn-t); color: var(--color-model); }
+.gm-0 { background: var(--color-paper-2); color: var(--color-muted); }
+.gl-us .gm-2 { background: var(--color-graph); color: var(--color-paper); }
+.gl-us .gm-0 { background: var(--color-card); }
+.gl-only-h td { padding: 10px 16px; text-align: left; background: var(--color-ink); color: var(--color-paper); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.01em; }
+.gl-only-h td svg { width: 16px; height: 16px; margin-right: 8px; vertical-align: -3px; color: oklch(78% 0.14 60); }
+.gl-only tr:not(.gl-only-h) th { background: color-mix(in oklab, var(--color-ink) 4%, var(--color-card)); }
+.gl-only tr:not(.gl-only-h) td:not(.gl-us) { background: color-mix(in oklab, var(--color-ink) 4%, var(--color-card)); }
+.glance-t tbody:last-child tr:last-child > * { border-bottom: 0; }
+.js .glance.reveal tbody tr { opacity: 0; transform: translateY(6px); }
+.js .glance.reveal.in tbody tr { opacity: 1; transform: none; transition: opacity var(--dur-long) var(--ease-out) var(--d, 0ms), transform var(--dur-long) var(--ease-out) var(--d, 0ms); }
+.js .glance.reveal.in tbody tr.gl-only-h { transition-delay: 300ms; }
+@media (max-width: 40rem) {
+  .glance-t th, .glance-t td { padding: 10px 8px; }
+  .glance-t tbody th { min-width: 150px; font-size: var(--text-sm); }
+  .gm { padding: 4px; } .gm > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gl-only-h td { position: sticky; left: 0; }
+}
+.gm .half { display: inline-block; width: 14px; height: 14px; margin: 2px; border-radius: 50%; border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.gl-only-h td svg { display: inline-block; }
+@media (max-width: 40rem) {
+  .glance-t th, .glance-t td { padding: 10px 4px; }
+  .glance-t tbody th { min-width: 0; width: 36%; padding-left: 10px; }
+  .glance-t thead th { font-size: var(--text-xs); }
+  .glance-t thead .gl-us { font-size: var(--text-sm); }
+}
