@@ -5,7 +5,7 @@
 
 Jizen helps a licensed customs broker check an import declaration the way customs will audit it. Two AI models read a photo of the supplier's invoice independently. A Neo4j graph remembers what each importer's broker approved before, and any money the importer paid the supplier outside the invoice. A person answers only what is new.
 
-**Live demo:** https://jizen-894526891132.asia-northeast1.run.app · **Slides:** [Jizen presentation (PDF)](docs/Jizen-presentation.pdf) · Built by **Team Jizen** · All companies and people in the demo are fictional.
+**Live demo:** https://jizen-894526891132.asia-northeast1.run.app · **Slides:** [Jizen presentation (PDF, 21 slides)](docs/Jizen-presentation.pdf) · Built by **Team Jizen** · All companies and people in the demo are fictional.
 
 ![Jizen review screen: the invoice photo on the left; on the right, a ¥1,800,000 mould paid outside the invoice, asked as one question](docs/images/review.png)
 
@@ -13,7 +13,7 @@ Jizen helps a licensed customs broker check an import declaration the way custom
 
 ## Contents
 
-[The problem](#the-problem) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Screenshots](#screenshots) · [Results](#results) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Tests](#tests) · [Project structure](#project-structure) · [API](#api) · [Limits](#honest-limits) · [Roadmap](#roadmap) · [Credits](#team-and-credits)
+[The problem](#the-problem) · [Who it is for](#who-it-is-for) · [How it works](#how-it-works) · [Screenshots](#screenshots) · [Results](#results) · [How we compare](#how-we-compare) · [Architecture](#architecture) · [Japan 9-digit tariff data](#japan-9-digit-tariff-data) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Tests](#tests) · [Project structure](#project-structure) · [API](#api) · [Limits](#honest-limits) · [Roadmap](#roadmap) · [Credits](#team-and-credits)
 
 ## The problem
 
@@ -67,9 +67,13 @@ Otherwise the line is **amber** (one tap resolves it) or **red** (no candidate, 
 
 ## Screenshots
 
+![Phone to laptop: the phone page with a Take a photo button, and the same invoice checked on the laptop seconds later](docs/images/phone-to-laptop.png)
+
+![The review app, working: inbox, the invoice photo, and a ¥1,800,000 mould paid outside the invoice asked as one question, with a Confirm bar](docs/images/app-working.png)
+
 | | |
 |---|---|
-| ![Home page](docs/images/home.png) **Home:** the problem, how it works, and live samples. | ![Live trace](docs/images/trace.png) **Behind the scenes:** each model, graph query and check, live. |
+| ![Home page](docs/images/home.png) **Home:** the whole story on one page, in English: the problem, who's who, how it works, proof, customers, competitors, scale and plans. | ![Live trace](docs/images/trace.png) **Behind the scenes:** each model, graph query and check, live. |
 | ![Graph](docs/images/graph.png) **Graph:** words on the invoice → approved HS code, with who approved it; red dashed edges are payments outside the invoice. | ![Dashboard](docs/images/dashboard.png) **Dashboard:** every past declaration, totals by month, quarter and year, with export. |
 | ![Architecture](docs/images/architecture.png) **Architecture:** an interactive data-flow diagram; switch a part off to see what breaks. | ![Customers and competitors](docs/images/market.png) **Customers and competitors:** who pays, who else is in the market, and what breaks at scale, with sources (on the home page). |
 
@@ -81,15 +85,15 @@ Otherwise the line is **amber** (one tap resolves it) or **red** (no candidate, 
 
 | Measure | Result |
 |---|---|
-| Documents / invoice lines | 117 / 338 |
+| Documents / invoice lines | 117 / 346 |
 | Wrong lines marked green | **0** |
 | Wrong yen values | **0** |
-| Outside-invoice and freight checks caught | **110 of 110** |
-| Numbers read exactly | 97.6% |
-| Median read time | 6.1 s (90th percentile 11.2 s) |
-| Questions per declaration | 3.6 |
+| Outside-invoice and freight checks caught | **111 of 111** |
+| Numbers read exactly | 97.3% |
+| Median read time | 2.9 s (90th percentile 6.5 s) |
+| Questions per declaration | 4.6 |
 
-The set covers synthetic invoices (clean and photo-damaged), a public benchmark with synthetic handwriting, 29 public real-world photos and phone photos of the demo invoices. Answer keys for the real photos were transcribed by an AI and spot-checked; they are not yet verified by a person, and no broker's own invoices have been tested.
+The set covers synthetic invoices (clean and photo-damaged), a public benchmark with synthetic handwriting, 29 public real-world photos, 11 generated supplier-style phone photos (`testset/user_data/make_user_photos.py`: euro decimal commas, RMB, NT$, a pen-added line, a wrong total, a missing consignee code) and phone photos of the demo invoices. Two readers from two vendors: on 290 lines read by both they agreed on a wrong number 3 times, and the arithmetic check turned all 3 red. Answer keys for the real photos were transcribed by an AI and spot-checked; they are not yet verified by a person, and no broker's own invoices have been tested.
 
 **Take one part away** (6 demo invoices, 24 lines, live models; `scripts/ablation_jizen.py`):
 
@@ -102,6 +106,39 @@ The set covers synthetic invoices (clean and photo-damaged), a public benchmark 
 | Everything: copy the supplier's HS code | 24 | 0 | **6** | ¥4,240,000 |
 | The person: let the AI decide | 24 | 0 | **8 of 24** | ¥4,240,000 |
 
+## How we compare
+
+From each product's public pages and press (2026-12-12). "No" means no public claim, not proof the feature is missing. The full seven-tool table, with sources, is on the home page.
+
+| | Jizen | NEC | Shippio | Digicust (EU) |
+|---|---|---|---|---|
+| Reads the invoice | Yes | Yes | Yes | Yes |
+| Suggests HS codes | Yes | Yes | Partly | Yes |
+| Files directly to customs | No | Partly | Partly | Yes |
+| Remembers approvals (who, when) | Yes | Partly | Partly | Partly |
+| **Checks money paid outside the invoice** | **Yes** | No | No | No |
+| **Independent second reader** | **Yes** | No | No | No |
+
+The last two rows: no competitor publicly claims these.
+
+## Architecture
+
+![Architecture: phone or laptop, a FastAPI app on Google Cloud Run (Tokyo), four models on Nebius Token Factory that propose, Neo4j Aura that remembers, and a licensed broker who decides; answers are written back to Neo4j](docs/images/stack.png)
+
+The interactive version is on the home page: press Play to follow one scan through every part, or switch a part off to see what breaks.
+
+## Japan 9-digit tariff data
+
+Japan declares 9 digits (6 HS digits + 3 national). The full applied tariff schedule is now downloaded, cleaned and versioned by edition:
+
+| Step | Command | Result |
+|---|---|---|
+| Download one edition (polite: one page every 1.5 s, resumable, sha256 logged) | `python3 -I scripts/tariff_fetch.py 2026_12_03` | 96 chapters, Japanese and English pages (chapter 77 is reserved) |
+| Clean | `python3 -I scripts/tariff_build.py 2026_12_03` | `data/hs/2026_12_03/codes.csv`: **9,651** nine-digit codes under 5,611 subheadings, with Japanese and English descriptions, general / WTO / GSP / LDC and every EPA rate, units, other-law codes, and a manifest of counts and checks |
+| Compare two editions | `python3 -I scripts/tariff_diff.py OLD/codes.csv NEW/codes.csv --approvals approvals.csv` | codes split, renumbered, removed, added or changed, and the saved approvals to re-check, each with one question and the new options |
+
+Seasonal duties (bananas, oranges, grapes) are kept as one code with each rate labelled by its period. Status: the data and the edition diff are done; storing approvals at 9 digits in Neo4j (e.g. "Minami's bolt = 7318.15-011, approved by Tanaka"), the "which one?" question when a code splits, and the edition re-check are being wired in next. A model's pick will still never be green.
+
 ## Tech stack
 
 | Layer | What we use |
@@ -111,7 +148,8 @@ The set covers synthetic invoices (clean and photo-damaged), a public benchmark 
 | Memory | **Neo4j:** the HS tree with a native vector index, approvals with provenance, outside-invoice payments |
 | Backend | Python, FastAPI, Pydantic |
 | Frontend | Vanilla HTML, CSS and JavaScript; Lucide icons; vis-network for the graph |
-| Deploy | Docker on Google Cloud Run |
+| Deploy | Docker on Google Cloud Run (Tokyo, asia-northeast1) |
+| Tariff data | Japan Customs applied tariff schedule, 2026-12-03 edition (`data/hs/`) |
 
 ## Quick start
 
@@ -163,7 +201,8 @@ With no keys at all, Jizen runs on an in-memory graph and a fake model, which is
 │   ├── SPEC.md             # behaviour and API
 │   └── PITCH.md            # the pitch and demo script
 ├── itsumono/               # the read-twice engine Jizen grew out of (config, LLM, images)
-├── scripts/                # seeding, embeddings, ablation, form generation
+├── scripts/                # seeding, embeddings, ablation, form generation, tariff fetch / build / diff
+├── data/hs/                # Japan tariff schedule: 9-digit codes by edition (2026_12_03/)
 ├── tests/                  # pytest suite
 ├── testset/                # synthetic regression invoices and answer keys
 ├── out/                    # generated synthetic demo invoices
@@ -189,7 +228,7 @@ Full details in [`jizen/SPEC.md`](jizen/SPEC.md) and [`jizen/HISTORY_API.md`](ji
 
 ## Honest limits
 
-- 6-digit HS only: Japan's 9-digit national codes and duty rates are not included yet.
+- Approvals are stored at 6 digits today. The 9-digit table with duty and EPA rates is cleaned for all 96 chapters but not yet used by the app.
 - The exchange rate is a fixed demo rate.
 - Data is synthetic and the companies are fictional; the HS nomenclature is the public HS2022 list.
 - It suggests and checks. The licensed customs broker decides and signs.
@@ -197,7 +236,7 @@ Full details in [`jizen/SPEC.md`](jizen/SPEC.md) and [`jizen/HISTORY_API.md`](ji
 ## Roadmap
 
 - **Weekly customs exchange rate** from Japan Customs' published CSV, in place of the demo rate.
-- **Japan 9-digit codes, duty and EPA rates** from the official tariff schedule, then duty, consumption-tax, EPA and other-law questions.
+- **Japan 9-digit codes, duty and EPA rates:** the data is done (above); next, 9-digit approvals, the split question and the edition re-check, then duty, consumption-tax, EPA and other-law questions.
 - **Published customs rulings** as a second tier of suggestions (never green on their own).
 - **Accounting link** (freee, MoneyForward) to find payments made outside the invoice in the importer's own books.
 - **Direct filing**: prepare the import declaration through the Cyber Port NACCS API; the broker still sends it.
